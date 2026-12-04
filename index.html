@@ -218,7 +218,7 @@ function sellUnit(index){
 }
 $('sell').onclick=()=>sellUnit(selected);
 const swapFees={5:100,6:150,7:250};
-const promotion={6:{fee:150,percent:30},7:{fee:300,percent:20}};
+const promotion={5:{fee:100,percent:40},6:{fee:150,percent:30},7:{fee:300,percent:20}};
 $('swap').onclick=()=>{
  const u=g.units[selected];if(!active()||!u)return;
  const fee=swapFees[u.rank],target=Number($('swapTo').value);
