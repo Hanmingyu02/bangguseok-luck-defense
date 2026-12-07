@@ -11,7 +11,17 @@
 .stock-quantity{font:700 14px monospace}.stock-sell{font-size:13px;padding:4px 8px}.stock-locked{font-size:12px;color:#526258;padding:0 7px}
 .bulk{display:grid;grid-template-columns:auto 1fr auto;gap:5px;align-items:center;background:#edf1e7;padding:8px;border-radius:5px;font-size:14px}.bulk select{font:inherit;min-height:44px;min-width:0;border:1px solid #85938a;border-radius:4px;color:inherit;background:#fbfcf4}.bulk button{font-size:14px;padding:6px 9px}.bulk small{grid-column:1/-1;color:#526258}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{display:grid;justify-content:center;text-align:center;gap:0;padding:6px 2px}.actions button span{white-space:nowrap}
 body{background:#151b29;color:#e2e3e6;background-image:linear-gradient(135deg,#202838,#151b29 50%)}header{background:#171c2b;border-color:#6caaa9}header>div{height:64px}.bar h2,.cardhead h2,.guide h2{color:#f1e6d5}.bar small,.tag,.info,.entry small,.footnote,.bulk small,.stock-locked{color:#b5c2ca}.panel,.entry,.dialog{background:#222b3b;border-color:#49566a;color:#e7e6de;box-shadow:0 3px #111725}.arena{border-color:#657183;background:#1a2031;box-shadow:0 6px 20px #101524}.hud,.floor{background:#1d2636}.hud b,.wallet{color:#ffda94}.wallet{background:#493c31}.cardhead,.stock-row{border-color:#425062}.bulk,.unit,.holdings p,.stock-pick[aria-pressed="true"]{background:#2c3849;color:#e0e6e9}.stock-pick{color:#e5e8e9}.stock-pick:hover:enabled{background:#364857}button,.bulk select{background:#303d50;color:#e2e7ea;border-color:#58687b}.summon,.primary{background:#e9bb75;color:#282331;border-color:#f0d095;box-shadow:0 2px #735f50}.meter{background:#334354}.meter i{background:#79c8ca}.hud{border-bottom:1px solid #5d6278}.entry{border-top-color:var(--tone)}.dialog p{color:#c0ced8}.holdings p{color:#c4ced6}
-.reserve,.common-sale{display:flex;align-items:center;gap:8px;font-size:14px}.reserve{justify-content:space-between;margin:0 0 12px}.reserve input{width:6em;min-height:44px;padding:5px 8px;background:#202b3a;color:#f5e8cd;border:1px solid #64758b;border-radius:4px;font:inherit}.common-sale{grid-column:1/-1;min-height:44px;cursor:pointer}.common-sale input{width:18px;height:18px;accent-color:#e8bd7c}#swapTo{min-height:44px;background:#303d50;color:#eee;border-radius:5px;padding:4px}</style>
+.reserve,.common-sale{display:flex;align-items:center;gap:8px;font-size:14px}.reserve{justify-content:space-between;margin:0 0 12px}.reserve input{width:6em;min-height:44px;padding:5px 8px;background:#202b3a;color:#f5e8cd;border:1px solid #64758b;border-radius:4px;font:inherit}.common-sale{grid-column:1/-1;min-height:44px;cursor:pointer}.common-sale input{width:18px;height:18px;accent-color:#e8bd7c}#swapTo{min-height:44px;background:#303d50;color:#eee;border-radius:5px;padding:4px}
+/* Crop decorative map margins on phones without stretching sprites. */
+@media(max-width:760px){
+ main{width:100%}
+ .bar,.guide,.panel{margin-inline:10px}
+ .bar{margin-block:9px 7px}
+ .arena{border-inline:0;border-radius:0}
+ .scene{aspect-ratio:320/214;overflow:hidden}
+ .scene canvas{position:absolute;top:50%;left:50%;width:120%;max-width:none;transform:translate(-50%,-50%)}
+}
+</style>
 <header><div><h1><canvas class="brand" id="logo" width="24" height="24"></canvas>방구석 운빨 디펜스</h1><span class="best">최고 라운드 <b id="best">–</b></span></div></header>
 <main><div class="bar"><h2>달이끼 숲길 <small>무한 라운드</small></h2><span class="tag" id="state">전투 준비</span></div><div class="layout"><section><div class="arena"><div class="hud"><span>라운드 <b id="round"></b></span><span>몬스터 <b id="count"></b> / <span id="cap"></span></span><span>처치 <b id="kills"></b></span></div><div class="scene"><canvas id="map" width="384" height="244" aria-label="달이끼 숲 전장. 수호대를 누르면 능력치와 사거리를 확인합니다."></canvas><div id="overlay" class="overlay" hidden><div class="dialog"><h2 id="title"></h2><p id="summary"></p><button id="resume" class="primary">계속하기</button></div></div></div><div class="meter"><i id="progress"></i></div><div class="floor"><span id="timer"></span><select id="speed" aria-label="게임 배속"><option value="2">2배속</option><option value="4">4배속</option><option value="8">8배속</option><option value="16">16배속</option><option value="32">32배속</option><option value="64">64배속</option></select><button id="pause">전투 시작</button></div></div></section>
 <aside class="panel"><div class="cardhead"><h2>수호대 지휘소</h2><b class="wallet" id="gold"></b></div><div class="actions"><button id="summon" class="summon">1기 소환 <span>10 M</span></button><button id="summonMax" class="summon">최대 소환 <span id="maxCost"></span></button></div><label class="reserve">최대 소환 시 남길 미네랄 <span><input id="reserve" type="number" inputmode="numeric" min="0" step="1" value="0" placeholder="0"> M</span></label><div class="row info"><span id="army"></span><span id="gas"></span></div><section class="holdings" aria-labelledby="stock-title"><h3 id="stock-title">보유 병력</h3><div class="bulk"><label for="keep">남길 종족</label><select id="keep"><option value="0">히드라</option><option value="1">드라군</option><option value="2">고스트</option></select><button id="bulkSell">나머지 판매</button><label class="common-sale"><input type="checkbox" id="sellCommon"><span id="commonLabel">일반 히드라도 판매</span></label><small id="bulkPreview"></small></div><div id="stock"></div><p id="emptyStock">소환한 유닛이 여기에 표시됩니다.</p></section><h3 class="label">종족 강화</h3><div id="upgrades"></div><div id="tickets"></div><h3 class="label">선택한 유닛</h3><div class="unit"><canvas id="portrait" width="24" height="24"></canvas><div><strong id="unitname"></strong><div id="stats" class="info"></div></div></div><div id="orders"><button id="move">이동</button><button id="sell">판매</button><select id="swapTo" aria-label="교환할 종족"><option value="0">히드라</option><option value="1">드라군</option><option value="2">고스트</option></select><button id="promote">승급</button><button id="swap">교환</button><button id="skill">기술</button></div><p id="notice" class="info" role="status"></p><button id="restart">다시 시작</button></aside></div><section class="guide"><div class="row"><h2>소환 등급표</h2><span class="info">소환 확률</span></div><div class="roster" id="roster"></div><p class="footnote">10킬마다 미네랄 +5 · 일반 라운드 140초 · 보스 320초 · 적 150마리 누적 시 패배 · 96라운드부터 제한 시간 안에 전멸시키세요. 101라운드 돌파 후에는 110라운드부터 10라운드마다 보스가 등장합니다.</p></section></main>
@@ -263,26 +273,28 @@ function step(dt){if(g.mode!=='play')return;g.time+=dt;
 
  const strict=bossCount(g.round)||g.round>=96,remaining=g.enemies.some(e=>bossCount(g.round)?e.round===g.round:true);
  if(strict&&g.born===q&&!remaining){reward();nextRound()}else if(g.time>=period()){if(strict&&remaining)finish('end','제한 시간 안에 '+(bossCount(g.round)?'보스를':'라인의 적을 모두')+' 처치하지 못했습니다.');else nextRound()}}
-// Presentation runs in real time even when the simulation advances at 64x.
+// Keep visual effects bounded at high speeds without changing combat timing.
 const effectLimit=48;
 function cueAttack(unit,enemy){
  const clock=g.effectTime;
  if(clock<(unit.nextPose??0))return;
- unit.nextPose=clock+.20;unit.poseAt=clock;
+ const rate=Math.sqrt(g.speed/2),fast=g.speed>=32;
+ const poseDuration=Math.max(.065,.20/rate);
+ unit.nextPose=clock+poseDuration;unit.poseAt=clock;unit.poseDuration=poseDuration;
  const dx=enemy.x-unit.x,dy=enemy.y-unit.y,length=Math.hypot(dx,dy)||1;
  unit.aimX=dx/length;unit.aimY=dy/length;
  if(clock<(unit.nextEffect??0))return;
- unit.nextEffect=clock+(unit.rank>=5?.34:.27);
+ unit.nextEffect=clock+Math.max(.11,(unit.rank>=5?.34:.27)/rate);
  if(g.shots.length>=effectLimit){
   const replace=g.shots.findIndex(s=>s.rank<unit.rank);
   if(replace<0)return;
   g.shots.splice(replace,1);
  }
  g.shots.push({x:unit.x,y:unit.y,ex:enemy.x,ey:enemy.y,type:unit.type,rank:unit.rank,
-  start:clock,duration:unit.rank>=7?.64:unit.rank>=5?.48:.30});
+  start:clock,duration:Math.max(.055,(unit.rank>=7?.64:unit.rank>=5?.48:.30)/rate),fast});
 }
 function drawFighter(unit){
- const phase=Math.min(1,(g.effectTime-(unit.poseAt??-1))/.20);
+ const phase=Math.min(1,(g.effectTime-(unit.poseAt??-1))/(unit.poseDuration??.20));
  const kick=Math.sin(phase*Math.PI)*(unit.type===0?2.6:unit.type===1?-1.5:-2.9);
  const x=unit.x+(unit.aimX||0)*kick,y=unit.y+(unit.aimY||0)*kick;
  ctx.save();ctx.translate(x,y);ctx.scale(unit.aimX<0?-1:1,1);
@@ -301,7 +313,7 @@ function drawShot(s){
  if(p<0||p>=1)return;
  const dx=s.ex-s.x,dy=s.ey-s.y,d=Math.hypot(dx,dy);
  const light=types[s.type].color,accent=colors[s.rank],rare=s.rank>=5;
- const flight=s.type===2?.26:.58,t=Math.min(1,p/flight),x=d*t;
+ const flight=s.type===2 ? .26 : (s.fast ? .34 : .58),t=Math.min(1,p/flight),x=d*t;
  ctx.save();ctx.translate(s.x,s.y);ctx.rotate(Math.atan2(dy,dx));
  if(p<flight){
   if(s.type===0){
