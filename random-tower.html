@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101826">
+<title>랜덤 타워 디펜스 | 방구석 오락실</title>
+<style>
+:root{color-scheme:dark;--bg:#101826;--panel:#182536;--line:#3a4a62;--muted:#b5bfcf;--ink:#f8f1df;--gold:#ffcf7b;--mint:#8ce4c3;--danger:#ff9d97;--mono:ui-monospace,SFMono-Regular,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% 1%,#203647 0,transparent 50%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button,a{touch-action:manipulation}a{color:var(--mint)}button{font:inherit;color:var(--ink);background:#253850;border:1px solid #516382;border-radius:7px;min-height:44px;font-weight:700;padding:6px 9px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{border-color:var(--gold);filter:brightness(1.1)}button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(920px,calc(100% - 32px));margin-inline:auto}header{border-bottom:1px solid var(--line)}header .wrap{min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:8px}header a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:750}.mode{font:700 11px/1.3 var(--mono);letter-spacing:.09em;color:var(--muted)}
+main{padding:20px 0 32px}h1,h2,p{margin:0}h1{font-size:clamp(27px,5vw,45px);letter-spacing:-.07em;line-height:1.15}.lede{font-size:14px;color:var(--muted);margin:7px 0 15px}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;margin:0 0 8px}.topstats div{background:#24344a;border-radius:5px;min-width:0;padding:5px 2px;color:var(--muted);font-size:11px}.topstats strong{display:block;color:var(--ink);font:800 clamp(13px,3vw,18px)/1.2 var(--mono);white-space:nowrap}.topstats .coins{color:var(--gold)}.topstats .life{color:var(--danger)}
+.board{width:100%;aspect-ratio:1;position:relative;padding:2px;background:#0d161f;border:1px solid #5b7482;border-radius:5px;overflow:hidden}.cells{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:2px}.cell,.path{min-width:0;min-height:0;margin:0;display:grid;place-items:center;position:relative}.cell{padding:0;border:1px solid #344c56;background:#1a303c;border-radius:3px;color:#476874;line-height:1}.cell.empty::after{content:"+";font:600 clamp(12px,3.4vw,22px)/1 var(--mono)}.cell.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#3c3a34;color:var(--gold)}.cell.filled{background:#253646;color:var(--type);font:900 clamp(13px,4vw,24px)/1 var(--mono)}.cell.grade1{border-color:#86c8ff}.cell.grade2{border-color:#ddb0ff}.cell b{position:absolute;right:2px;bottom:2px;font:800 9px/1 var(--mono);color:var(--gold)}.path{background:#344657;color:#a8bdc6;font:800 clamp(11px,3.1vw,17px)/1 var(--mono)}.path.endpoint{background:#3e535a;color:var(--gold)}canvas{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);pointer-events:none;z-index:1}.result{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#101826dc;text-align:center;padding:12px}.result h2{font-size:clamp(18px,7vw,32px);letter-spacing:-.04em;color:var(--gold)}.result p{margin:8px 0 14px;color:var(--muted)}
+.sidebar{display:grid;gap:10px}.roundline{color:var(--mint);font:700 13px/1.4 var(--mono)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.primary{background:var(--gold);color:#282339;border-color:#ffdc9d}.status{min-height:45px;background:#101e2d;border:1px solid #3a5266;border-radius:5px;padding:7px 9px;font-size:13px;color:#dfebf4}.selection{font-weight:780;font-size:14px;min-height:21px}.detail{color:var(--muted);font-size:12px;min-height:18px}.legend{display:flex;flex-wrap:wrap;gap:5px 12px;padding-top:7px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.legend i{color:var(--mint);font-style:normal;font-weight:800}.hint{margin-top:12px;color:var(--muted);font-size:13px}.utility{display:grid;grid-template-columns:1fr 1fr;gap:7px}.utility button{font-size:13px}.best{font-size:12px;color:var(--muted)}
+@media(max-width:660px){.wrap{width:calc(100% - 20px)}main{padding-top:15px}.layout{grid-template-columns:1fr;gap:8px}.panel{padding:8px}.lede{font-size:12px;margin:5px 0 9px}.board{max-width:510px;margin-inline:auto}.sidebar{gap:7px}.mode{font-size:10px}.hint{margin-top:8px}.actions button{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./lobby.html">‹ 오락실 로비</a><span class="mode">MAP 02 · 모바일 / PC</span></div></header>
+<main class="wrap">
+<h1>랜덤 타워 디펜스</h1>
+<p class="lede">빈 칸에 랜덤 타워를 세우고, 세 개의 굽이를 지나오는 적을 막으세요.</p>
+<div class="layout">
+<section class="panel" aria-label="전장">
+<div class="topstats">
+<div>웨이브<strong id="wave">0 / 20</strong></div><div>체력<strong class="life" id="life">18</strong></div><div>코인<strong class="coins" id="coins">90</strong></div><div>처치<strong id="kills">0</strong></div>
+</div>
+<div class="board">
+<div class="cells" id="cells" role="group" aria-label="타워 설치 칸"></div><canvas id="field" width="640" height="640" aria-hidden="true"></canvas>
+<div class="result" id="result" hidden><div><h2 id="resultTitle"></h2><p id="resultText"></p><button type="button" class="primary" id="retry">새 게임</button></div></div>
+</div>
+</section>
+<section class="panel sidebar" aria-label="전투 조작">
+<p class="roundline" id="phase">배치 준비</p>
+<div class="actions"><button type="button" class="primary" id="build">랜덤 설치 · 30</button><button type="button" id="start">웨이브 시작</button></div>
+<div><p class="selection" id="selected">선택한 칸 없음</p><p class="detail" id="detail">전장의 빈 칸을 눌러 설치 위치를 고르세요.</p></div>
+<div class="actions"><button type="button" id="upgrade">강화</button><button type="button" id="sell">판매</button></div>
+<div class="utility"><button type="button" id="speed">속도 1×</button><button type="button" id="reset">다시 시작</button></div>
+<p class="status" id="notice" role="status" aria-live="polite">코인 30개로 랜덤 타워를 설치할 수 있어요.</p>
+<p class="best" id="best">최고 기록 없음</p>
+<div class="legend" aria-label="타워 종류"><span><i>✦</i> 연사</span><span><i>◆</i> 저격</span><span><i>✿</i> 폭발</span><span><i>❄</i> 냉각</span></div>
+</section>
+</div>
+<p class="hint">일반 70% · 레어 25% · 전설 5%. 웨이브 사이에 코인을 모아 굽이 근처 타워를 강화해 보세요. 5웨이브마다 보스가 등장합니다.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),ctx=$('field').getContext('2d'),N=8,tile=80,MAX_WAVE=20,COST=30;
+const way=[[0,1],[5,1],[5,3],[1,3],[1,5],[6,5],[6,6],[7,6]];
+const path=[way[0]];
+for(let i=1;i<way.length;i++){const [x,y]=way[i],prev=way[i-1],dx=Math.sign(x-prev[0]),dy=Math.sign(y-prev[1]);for(let a=prev[0]+dx,b=prev[1]+dy;;a+=dx,b+=dy){path.push([a,b]);if(a===x&&b===y)break}}
+const paths=new Map(path.map(([x,y],i)=>[y*N+x,i]));
+const specs=[
+ {name:'연사 타워',icon:'✦',color:'#8ce4c3',damage:4,cd:.30,range:1.60,info:'가까운 적을 빠르게 공격'},
+ {name:'저격 타워',icon:'◆',color:'#ffcd83',damage:15,cd:.95,range:2.55,info:'먼 거리에서 강한 한 발'},
+ {name:'폭발 타워',icon:'✿',color:'#ff9f9a',damage:8,cd:.75,range:1.70,info:'주변 적에게도 범위 피해'},
+ {name:'냉각 타워',icon:'❄',color:'#a8d6ff',damage:5,cd:.56,range:1.75,info:'적의 이동 속도를 낮춤'}
+];
+const grades=['일반','레어','전설'],bonus=[1,1.44,2.05],key='arcade-rtd-best-v1';
+let state,selected=-1,focusIndex=-1,best=0,last=0,hits=[];
+try{best=Number(localStorage.getItem(key))||0}catch{}
+const cells=[];
+for(let i=0;i<N*N;i++){
+ const pathStep=paths.get(i),cell=document.createElement(pathStep===undefined?'button':'span');
+ if(pathStep===undefined){cell.type='button';cell.className='cell empty';cell.addEventListener('click',()=>{selected=i;focusIndex=i;sync()});cell.addEventListener('keydown',e=>{
+  const v={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(!v)return;e.preventDefault();
+  for(let x=i%N+v[0],y=Math.floor(i/N)+v[1];x>=0&&x<N&&y>=0&&y<N;x+=v[0],y+=v[1])if(cells[y*N+x]){focusIndex=y*N+x;sync();cells[focusIndex].focus();break}
+ });cells[i]=cell;if(focusIndex<0)focusIndex=i}
+ else{cell.className='path';cell.setAttribute('aria-hidden','true');if(pathStep===0||pathStep===path.length-1){cell.classList.add('endpoint');cell.textContent=pathStep===0?'▶':'◎'}}
+ $('cells').append(cell);
+}
+const say=txt=>{$('notice').textContent=txt};
+function initial(){state={phase:'ready',wave:0,coins:90,life:18,kills:0,speed:1,towers:new Map(),enemies:[],pending:0,next:0,spawned:0};selected=-1;hits=[];say('빈 칸을 눌러 첫 타워를 설치하세요.');sync();draw()}
+function nextCost(t){return 30+(t.level-1)*22+t.grade*8}
+function saleValue(t){return Math.floor(t.spent*.55)}
+function sync(){
+ const s=state,t=s.towers.get(selected),playable=['ready','running','paused'].includes(s.phase);
+ $('wave').textContent=s.wave+' / '+MAX_WAVE;$('coins').textContent=s.coins;$('life').textContent=s.life;$('kills').textContent=s.kills;
+ $('phase').textContent=({ready:'배치 준비',running:'웨이브 진행 중',paused:'일시정지',won:'디펜스 성공',lost:'디펜스 실패'})[s.phase];
+ $('start').textContent=s.phase==='running'?'일시정지':s.phase==='paused'?'이어서 플레이':s.wave?'다음 웨이브':'웨이브 시작';
+ $('start').disabled=!playable||(s.phase==='ready'&&!s.towers.size);
+ $('build').disabled=!playable||selected<0||!!t||s.coins<COST;
+ $('upgrade').disabled=!playable||!t||t.level>=5||s.coins<nextCost(t);
+ $('upgrade').textContent=t?t.level>=5?'최대 강화':'강화 · '+nextCost(t):'강화';
+ $('sell').disabled=!playable||!t;$('sell').textContent=t?'판매 · +'+saleValue(t):'판매';
+ $('speed').textContent='속도 '+s.speed+'×';$('speed').disabled=!playable;
+ $('best').textContent=best?'최고 기록 · '+best+'웨이브 클리어':'최고 기록 없음';
+ $('selected').textContent=t?grades[t.grade]+' '+specs[t.kind].name+' Lv.'+t.level:selected<0?'선택한 칸 없음':'빈 칸 · '+(Math.floor(selected/N)+1)+'행 '+(selected%N+1)+'열';
+ $('detail').textContent=t?specs[t.kind].info+' · 공격 '+(specs[t.kind].damage*bonus[t.grade]*Math.pow(1.34,t.level-1)).toFixed(1):'전장의 빈 칸을 눌러 설치 위치를 고르세요.';
+ for(let i=0;i<cells.length;i++){
+  const c=cells[i];if(!c)continue;const u=s.towers.get(i),label=(Math.floor(i/N)+1)+'행 '+(i%N+1)+'열 ';
+  c.className='cell '+(u?'filled grade'+u.grade:'empty')+(i===selected?' selected':'');
+  c.tabIndex=i===focusIndex?0:-1;
+  c.setAttribute('aria-pressed',String(i===selected));c.setAttribute('aria-label',label+(u?grades[u.grade]+' '+specs[u.kind].name+' 레벨 '+u.level:'빈 칸'));
+  const signature=u?u.kind+'/'+u.level:'empty';if(c.dataset.sig!==signature){c.replaceChildren();c.dataset.sig=signature;if(u){c.append(specs[u.kind].icon);c.style.setProperty('--type',specs[u.kind].color);const b=document.createElement('b');b.textContent=u.level;c.append(b)}}
+ }
+ $('result').hidden=playable;
+ if(!playable){$('resultTitle').textContent=s.phase==='won'?'20웨이브 클리어!':'방어선이 무너졌어요';$('resultText').textContent='웨이브 '+s.wave+' · 처치 '+s.kills+'기'}
+}
+function record(n){if(n>best){best=n;try{localStorage.setItem(key,String(n))}catch{}}}
+$('build').onclick=()=>{if($('build').disabled)return;const gradeRoll=Math.random(),grade=gradeRoll<.70?0:gradeRoll<.95?1:2,kind=Math.floor(Math.random()*4);
+ state.coins-=COST;state.towers.set(selected,{kind,grade,level:1,cd:0,spent:COST});
+ say(grades[grade]+' '+specs[kind].name+' 설치 완료!');sync()};
+$('upgrade').onclick=()=>{if($('upgrade').disabled)return;const t=state.towers.get(selected),c=nextCost(t);state.coins-=c;t.spent+=c;t.level++;say('공격력을 강화했어요.');sync()};
+$('sell').onclick=()=>{if($('sell').disabled)return;const t=state.towers.get(selected);state.coins+=saleValue(t);state.towers.delete(selected);say('타워를 판매했어요.');sync()};
+$('start').onclick=()=>{
+ if($('start').disabled)return;
+ if(state.phase==='running'){state.phase='paused';say('일시정지했어요. 배치나 강화는 계속할 수 있어요.')}
+ else if(state.phase==='paused'){state.phase='running';say('웨이브를 이어갑니다.')}
+ else{state.wave++;state.phase='running';state.spawned=0;state.pending=6+Math.floor(state.wave*.7)+(state.wave%5===0?1:0);state.next=.10;
+ say(state.wave%5===0?'보스 웨이브! 마지막에 보스가 등장합니다.':state.wave+'번째 웨이브를 시작합니다.')}
+ sync()};
+$('speed').onclick=()=>{state.speed={1:2,2:4,4:1}[state.speed];sync()};
+$('retry').onclick=initial;$('reset').onclick=()=>{if(!state.wave&&!state.towers.size||window.confirm('이번 게임을 초기화할까요?'))initial()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.phase==='running'){state.phase='paused';sync()}});
+function at(progress){const i=Math.max(0,Math.min(path.length-2,Math.floor(progress))),f=Math.max(0,Math.min(1,progress-i)),a=path[i],b=path[i+1];return [a[0]+(b[0]-a[0])*f+.5,a[1]+(b[1]-a[1])*f+.5]}
+function spawn(){
+ const w=state.wave,boss=w%5===0&&state.pending===1,runner=!boss&&w>=3&&state.spawned%4===2;
+ const hp=Math.ceil(18*Math.pow(1.205,w-1)*(boss?5.1:runner?.72:1));
+ state.enemies.push({p:0,hp,max:hp,slow:0,speed:(boss?.72:runner?1.48:1.01)*(1+w*.013),boss,runner});state.spawned++;
+}
+function step(dt){
+ const s=state;
+ if(s.phase!=='running')return;
+ s.next-=dt;if(s.pending>0&&s.next<=0){spawn();s.pending--;s.next=.82}
+ let dirty=false;
+ for(const e of s.enemies){e.p+=e.speed*(e.slow>0?.57:1)*dt;e.slow=Math.max(0,e.slow-dt);if(e.p>=path.length-1){e.leak=true;s.life=Math.max(0,s.life-(e.boss?5:1));dirty=true}else [e.x,e.y]=at(e.p)}
+ if(s.life===0){s.phase='lost';say('새 게임에서 다른 위치에 타워를 배치해 보세요.');sync();return}
+ for(const [i,t] of s.towers){
+  t.cd=Math.max(0,t.cd-dt);if(t.cd>0)continue;
+  const x=i%N+.5,y=Math.floor(i/N)+.5,d=specs[t.kind],reach=d.range+.065*(t.level-1);
+  let target=null;for(const e of s.enemies)if(!e.leak&&e.hp>0&&(target===null||e.p>target.p)&&(x-e.x)**2+(y-e.y)**2<=reach*reach)target=e;
+  if(!target)continue;
+  const dmg=d.damage*bonus[t.grade]*Math.pow(1.34,t.level-1);
+  target.hp-=dmg;if(t.kind===3)target.slow=1.8;
+  if(t.kind===2)for(const e of s.enemies)if(e!==target&&!e.leak&&e.hp>0&&(target.x-e.x)**2+(target.y-e.y)**2<=.83**2)e.hp-=dmg*.60;
+  hits.push({x,y,ex:target.x,ey:target.y,color:d.color,ttl:.13});if(hits.length>80)hits.shift();
+  t.cd=d.cd;
+ }
+ s.enemies=s.enemies.filter(e=>{if(e.leak)return false;if(e.hp>0)return true;s.kills++;s.coins+=e.boss?30:4;dirty=true;return false});
+ if(!s.pending&&!s.enemies.length){
+  record(s.wave);
+  if(s.wave===MAX_WAVE){s.phase='won';say('모든 웨이브를 막아냈어요!')}
+  else{s.phase='ready';const prize=15+Math.floor(s.wave*.7);s.coins+=prize;say(s.wave+'웨이브 정리 완료 · 보너스 '+prize+'코인')}
+  dirty=true;
+ }
+ if(dirty)sync();
+}
+function draw(){
+ ctx.clearRect(0,0,N*tile,N*tile);
+ const t=state.towers.get(selected);
+ if(t){const x=(selected%N+.5)*tile,y=(Math.floor(selected/N)+.5)*tile;ctx.strokeStyle='rgba(255,207,123,.55)';ctx.lineWidth=2;ctx.setLineDash([6,7]);ctx.beginPath();ctx.arc(x,y,(specs[t.kind].range+.065*(t.level-1))*tile,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
+ for(const h of hits){ctx.strokeStyle=h.color;ctx.globalAlpha=Math.min(1,h.ttl/.13);ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(h.x*tile,h.y*tile);ctx.lineTo(h.ex*tile,h.ey*tile);ctx.stroke()}
+ ctx.globalAlpha=1;
+ for(const e of state.enemies){
+  if(!Number.isFinite(e.x)||e.leak||e.hp<=0)continue;const x=e.x*tile,y=e.y*tile,r=e.boss?20:11;
+  ctx.fillStyle='#121a27';ctx.fillRect(x-r-2,y-r-2,2*r+4,2*r+4);ctx.fillStyle=e.slow>0?'#acd9fa':e.boss?'#ffb477':e.runner?'#f68df0':'#ff8d8d';ctx.fillRect(x-r,y-r,2*r,2*r);
+  ctx.fillStyle='#17212c';ctx.fillRect(x-r*.55,y-r*.18,r*.32,r*.25);ctx.fillRect(x+r*.22,y-r*.18,r*.32,r*.25);
+  ctx.fillStyle='#182334';ctx.fillRect(x-r,y-r-8,2*r,4);ctx.fillStyle='#b8e7ac';ctx.fillRect(x-r,y-r-8,2*r*Math.max(0,e.hp/e.max),4);
+ }
+}
+function frame(now){
+ const elapsed=last?Math.min(.1,Math.max(0,(now-last)/1000)):0;last=now;
+ hits=hits.filter(h=>(h.ttl-=elapsed)>0);
+ let d=elapsed*state.speed;while(d>0&&state.phase==='running'){const slice=Math.min(d,.04);step(slice);d-=slice}
+ draw();requestAnimationFrame(frame)
+}
+initial();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

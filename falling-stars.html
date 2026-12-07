@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101826">
+<title>하떨별 · 방구석 오락실</title>
+<style>
+:root{color-scheme:dark;--bg:#101826;--panel:#182536;--edge:#3a4a62;--ink:#f8f1df;--muted:#b5bfcf;--mint:#8ce4c3;--gold:#ffcf7b;--violet:#c2adff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 5%,#25364e 0,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button,a{font:inherit}button{cursor:pointer;color:var(--ink);background:#26374d;border:1px solid #56718b;border-radius:8px;min-height:44px;font-weight:750}button:disabled{cursor:default;opacity:.55}button:hover:not(:disabled){border-color:var(--mint)}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.wrap{width:min(950px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid #8295ac38}header .wrap{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:8px}header a{text-decoration:none;font-weight:800}.mono{font:700 11px/1.25 ui-monospace,monospace;letter-spacing:.07em}header .mono,.eyebrow{color:var(--gold)}main{padding:20px 0 25px}h1,h2,p{margin:0}h1{font-size:clamp(31px,5vw,52px);line-height:1.05;letter-spacing:-.06em}h2{font-size:21px;letter-spacing:-.04em}.eyebrow{margin-bottom:5px}.intro{margin:5px 0 13px;color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.play,.brief{background:var(--panel);border:1px solid var(--edge);border-radius:12px;min-width:0;overflow:hidden}.hud{display:grid;grid-template-columns:repeat(4,1fr);padding:7px 5px;text-align:center;gap:2px;font-size:11px;color:var(--muted)}.hud b{display:block;color:var(--ink);font:800 18px ui-monospace,monospace}#health{color:var(--mint)}#minerals{color:var(--gold)}.arena{position:relative;width:100%;aspect-ratio:400/425;background:#0b1220}.arena canvas{display:block;width:100%;height:100%;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0b1321ce;padding:12px;overflow:auto}[hidden]{display:none!important}.modal{width:min(100%,405px);background:#162337;border:1px solid #4f6282;padding:14px;border-radius:11px;box-shadow:0 8px 30px #0007}.modal h2{font-size:20px}.modal p{color:var(--muted);font-size:13px;margin:3px 0 9px}.pilots{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:9px 0}.pilots button{border-color:#46617c;padding:4px 2px;font-size:13px;line-height:1.2;min-height:50px}.pilots button strong,.pilots button span{display:block}.pilots button span{font-size:10px;font-weight:600;margin-top:3px;color:var(--muted)}.pilots button[aria-pressed="true"]{background:#25483f;color:var(--mint);border-color:var(--mint)}.primary{background:var(--gold);color:#232237;border-color:var(--gold);width:100%}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}.toolbar button{font-size:13px}.hint{min-height:2.1em;font-size:12px;padding:0 9px 6px;color:var(--muted)}.brief{padding:13px}.brief h2{font-size:17px}.brief p{color:var(--muted);font-size:13px;margin:6px 0 13px}.brief .record{display:flex;justify-content:space-between;align-items:baseline;gap:3px;border-top:1px solid var(--edge);padding-top:10px;font-size:13px}.brief b{color:var(--gold)}.footer{margin:10px 0;padding-top:8px;border-top:1px solid var(--edge);color:var(--muted);font-size:12px}.footer a{color:var(--muted)}@media(max-width:690px){.wrap{width:calc(100% - 22px)}.layout{grid-template-columns:1fr;gap:10px}main{padding-top:13px}.brief{padding:11px}.arena{max-height:68vh;max-height:68svh}.intro{margin-bottom:8px}}@media(max-height:540px){.arena{max-height:72vh;min-height:215px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./lobby.html">‹ 방구석 오락실</a><span class="mono">MAP 03 / STARFALL</span></div></header>
+<main class="wrap">
+<div class="eyebrow mono">하늘에서 떨어지는 1억 개의 별</div>
+<h1>하떨별</h1><p class="intro">사방에서 밀려오는 편대를 피하고, 적을 격추해 기체를 강화하세요.</p>
+<div class="layout">
+<section class="play" aria-label="하떨별 전투">
+<div class="hud"><div>남은 시간<b id="time">02:00</b></div><div>기체 내구도<b id="health">3 / 3</b></div><div>미네랄<b id="minerals">0</b></div><div>점수<b id="score">0</b></div></div>
+<div class="arena">
+<canvas id="field" aria-label="전장. 화면을 드래그하거나 방향키로 움직입니다." tabindex="0" width="400" height="425">이 게임은 캔버스를 지원하는 브라우저가 필요해요.</canvas>
+<div class="overlay" id="overlay"><section class="modal" aria-labelledby="dialog-title"><h2 id="dialog-title">출격 기체를 고르세요</h2><p id="dialog-detail">사방에서 오는 편대를 피하면서 2분 동안 살아남으세요. 사격은 자동입니다.</p><div class="pilots" id="pilots" aria-label="기체 선택"><button data-ship="0" aria-pressed="true"><strong>새벽호</strong><span>빠른 이동</span></button><button data-ship="1" aria-pressed="false"><strong>별무리호</strong><span>3방향 연사</span></button><button data-ship="2" aria-pressed="false"><strong>초승달호</strong><span>강한 단발</span></button></div><button id="start" class="primary">출격하기</button></section></div>
+</div>
+<div class="toolbar"><button id="upgrade" disabled>강화 · 25 M</button><button id="pause" disabled>일시정지</button></div>
+<p class="hint" id="hint" role="status">전장을 드래그하거나 방향키/WASD로 이동할 수 있어요.</p>
+</section>
+<aside class="brief"><h2>출격 안내</h2><p>붉은 편대와 탄은 피하고 보라색 증원기를 노리세요. 격추하면 미네랄을 얻고, 강화로 화력과 연사 속도가 올라갑니다.</p><p>폰은 전장을 드래그하세요. PC는 방향키 또는 WASD, 강화 U, 일시정지 P/ESC를 사용할 수 있어요.</p><div class="record"><span>내 최고 점수</span><b id="best">0</b></div></aside>
+</div>
+<p class="footer">스타크래프트 유즈맵 하떨별에서 영감을 받은 1인용 웹버전입니다. <a href="https://toback.tistory.com/m/296" target="_blank" rel="noopener noreferrer">참고한 Flower 맵</a></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), field=$('field'), ctx=field.getContext('2d');
+const W=400,H=425, LIFE=120, MAX_LV=6, STORAGE='arcade-starfall-best-v1';
+const ships=[{name:'새벽호',color:'#8ce4c3',speed:232,rate:.25,dmg:2,hp:3,spread:[0]},
+ {name:'별무리호',color:'#c2adff',speed:194,rate:.33,dmg:1,hp:3,spread:[-.23,0,.23]},
+ {name:'초승달호',color:'#ffcf7b',speed:172,rate:.42,dmg:5,hp:4,spread:[0]}];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), rand=(a,b)=>a+Math.random()*(b-a);
+const keys=new Set();let best=0;try{best=Math.max(0,Number(localStorage.getItem(STORAGE))||0)}catch{}
+let selected=0,mode='ready', last=0, drag=null, state,pxRatio, cssW;
+const backdrop=Array.from({length:94},()=>[rand(0,W),rand(0,H),rand(.8,2),rand(.19,.69)]);
+function fresh(){const s=ships[selected];return {time:0,hp:s.hp,inv:2,credits:0,score:0,lvl:0,x:W/2,y:H*.58,tx:W/2,ty:H*.58,aim:-Math.PI/2,friendly:[],hostile:[],enemies:[],sparks:[],spawn:.75,fire:0,n:0,message:'전장을 드래그하거나 방향키/WASD로 이동할 수 있어요.'}}
+state=fresh();
+function hud(){const t=Math.max(0,Math.ceil(LIFE-state.time));$('time').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+ $('health').textContent=state.hp+' / '+ships[selected].hp;$('minerals').textContent=state.credits;$('score').textContent=state.score;$('best').textContent=best;
+ $('upgrade').textContent=state.lvl>=MAX_LV?'최대 강화':('강화 Lv.'+(state.lvl+1)+' · '+price()+' M');
+ $('upgrade').disabled=mode!=='play'||state.lvl>=MAX_LV||state.credits<price();
+ $('pause').disabled=mode!=='play'&&mode!=='pause';$('pause').textContent=mode==='pause'?'계속하기':'일시정지';
+ if($('hint').textContent!==state.message)$('hint').textContent=state.message;
+}
+function dialog(title,desc,label,choose=false){$('overlay').hidden=false;$('dialog-title').textContent=title;$('dialog-detail').textContent=desc;$('start').textContent=label;$('pilots').hidden=!choose}
+function begin(){state=fresh();mode='play';$('overlay').hidden=true;drag=null;keys.clear();field.focus({preventScroll:true});hud()}
+function pause(){if(mode==='play'){mode='pause';keys.clear();drag=null;dialog('일시정지','전장과 남은 시간이 멈춰 있어요.','이어서 플레이');$('start').focus({preventScroll:true})}else if(mode==='pause'){mode='play';$('overlay').hidden=true;field.focus({preventScroll:true})}hud()}
+function finish(win){if(mode!=='play')return;mode=win?'win':'over';drag=null;keys.clear();
+ if(win)state.score+=300+state.hp*100;
+ if(state.score>best){best=state.score;try{localStorage.setItem(STORAGE,best)}catch{}}
+ dialog(win?'생존 성공!':'기체를 잃었어요',state.score+'점 · '+Math.floor(state.time)+'초 생존'+(win?' · 귀환 완료':''),'다시 출격',true);$('start').focus({preventScroll:true});hud();
+}
+function price(){return 25+state.lvl*22}
+function upgrade(){if(mode!=='play'||state.lvl>=MAX_LV||state.credits<price())return;state.credits-=price();state.lvl++;state.message='화력 강화 Lv.'+state.lvl+' · 연사 속도 증가';hud()}
+$('start').onclick=()=>mode==='pause'?pause():begin();$('pause').onclick=pause;$('upgrade').onclick=upgrade;
+$('pilots').addEventListener('click',ev=>{const b=ev.target.closest('[data-ship]');if(!b||mode==='play'||mode==='pause')return;selected=+b.dataset.ship;for(const e of $('pilots').querySelectorAll('button'))e.setAttribute('aria-pressed',String(e===b));if(mode==='ready')state=fresh();hud()});
+function point(ev){const r=field.getBoundingClientRect();return {x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height}}
+field.addEventListener('pointerdown',ev=>{if(mode!=='play'||ev.button!==0||drag)return;const p=point(ev);drag={id:ev.pointerId,x:p.x,y:p.y,ox:state.x,oy:state.y};field.setPointerCapture(ev.pointerId);});
+field.addEventListener('pointermove',ev=>{if(mode!=='play'||drag?.id!==ev.pointerId)return;const p=point(ev);state.tx=clamp(drag.ox+(p.x-drag.x)*1.3,13,W-13);state.ty=clamp(drag.oy+(p.y-drag.y)*1.3,13,H-13);});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])field.addEventListener(ev,e=>{if(drag?.id===e.pointerId){drag=null;state.tx=state.x;state.ty=state.y}});
+const moveKeys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s'];
+addEventListener('keydown',ev=>{const k=ev.key.length===1?ev.key.toLowerCase():ev.key;if((mode==='play'||mode==='pause')&&['p','Escape'].includes(k)){ev.preventDefault();if(!ev.repeat)pause();return}
+ if(mode!=='play')return;if(moveKeys.includes(k)){ev.preventDefault();keys.add(k)}else if(k==='u'&&!ev.repeat){ev.preventDefault();upgrade()}});
+addEventListener('keyup',ev=>keys.delete(ev.key.length===1?ev.key.toLowerCase():ev.key));
+addEventListener('blur',()=>{if(mode==='play')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()});
+function burst(x,y,c,n){for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),v=rand(24,115);state.sparks.push({x,y,vx:v*Math.cos(a),vy:v*Math.sin(a),t:rand(.18,.54),c});}}
+function form(){const s=state,phase=Math.min(4,1+Math.floor(s.time/30)),idx=s.n++,edge=idx%4;
+ const sweep=idx%5===2,type=idx%7===5&&phase>=2?'carrier':idx%3===1?'star':'wing';
+ const entry=edge%2===0?W:H, middle=rand(54,entry-54),count=type==='carrier'?1:sweep?3:1;
+ for(let i=0;i<count;i++){const p=clamp(middle+(i-(count-1)/2)*33,22,entry-22),v=rand(44,66)+phase*10;
+ const x=edge===0||edge===2?p:edge===1?W+22:-22, y=edge===1||edge===3?p:edge===0?-22:H+22;
+ const hp=type==='carrier'?15+phase*5:type==='star'?3+phase:3+phase*2;
+ s.enemies.push({x,y,vx:edge===1?-v:edge===3?v:0,vy:edge===0?v:edge===2?-v:0,r:type==='carrier'?17:type==='star'?8:10,hp,full:hp,age:0,shot:rand(.72,1.4),type,wave:rand(0,6)});
+ }
+ s.spawn=Math.max(.43,1.13-phase*.145)+(type==='carrier'?.45:0);
+}
+function hurt(x,y){if(state.inv>0)return;state.hp--;state.inv=1.55;state.message='기체 피격 · 잠시 무적 상태';burst(x,y,'#ff986f',16);if(state.hp<=0)finish(false)}
+const inBox=(e,margin)=>e.x>-margin&&e.x<W+margin&&e.y>-margin&&e.y<H+margin;
+function tick(dt){
+ const s=state,p=ships[selected];s.time=Math.min(LIFE,s.time+dt);s.inv=Math.max(0,s.inv-dt);
+ if(s.time>=LIFE){finish(true);return}
+ const kx=+(keys.has('ArrowRight')||keys.has('d'))-+(keys.has('ArrowLeft')||keys.has('a')),ky=+(keys.has('ArrowDown')||keys.has('s'))-+(keys.has('ArrowUp')||keys.has('w'));
+ let dx=kx,dy=ky;if(!dx&&!dy&&drag){dx=s.tx-s.x;dy=s.ty-s.y}
+ const d=Math.hypot(dx,dy), dist=Math.min(p.speed*dt,kx||ky?Infinity:d);
+ if(d>0){s.x=clamp(s.x+dx/d*dist,11,W-11);s.y=clamp(s.y+dy/d*dist,11,H-11)}
+ s.spawn-=dt;if(s.spawn<=0)form();
+ let bestDist=Infinity,target=null;
+ for(const e of s.enemies){e.age+=dt;e.x+=e.vx*dt;e.y+=e.vy*dt;
+  if(e.type==='wing'){const drift=Math.sin(e.age*2.6+e.wave)*12*dt;if(e.vx)e.y+=drift;else e.x+=drift}
+  const dist=Math.hypot(e.x-s.x,e.y-s.y);if(dist<bestDist&&inBox(e,8)){bestDist=dist;target=e}
+  if(dist<e.r+7){hurt(s.x,s.y);if(mode!=='play')return}
+  if(e.type==='carrier'&&inBox(e,-18)){e.shot-=dt;if(e.shot<=0){
+    const angle=Math.atan2(s.y-e.y,s.x-e.x);for(const delta of [-.24,0,.24])s.hostile.push({x:e.x,y:e.y,vx:Math.cos(angle+delta)*112,vy:Math.sin(angle+delta)*112});e.shot=1.25;
+  }}
+ }
+ s.fire-=dt;if(target&&s.fire<=0){s.aim=Math.atan2(target.y-s.y,target.x-s.x);
+  for(const diff of p.spread){const a=s.aim+diff;s.friendly.push({x:s.x+Math.cos(a)*9,y:s.y+Math.sin(a)*9,vx:Math.cos(a)*420,vy:Math.sin(a)*420,dmg:p.dmg+s.lvl*(selected===1?.75:1.25),a});}
+  s.fire=p.rate/(1+s.lvl*.14);
+ }
+ for(const b of s.friendly){b.x+=b.vx*dt;b.y+=b.vy*dt;for(const e of s.enemies){if(e.hp<=0||Math.hypot(b.x-e.x,b.y-e.y)>=e.r+3)continue;e.hp-=b.dmg;b.done=true;if(e.hp<=0){const carrier=e.type==='carrier';s.credits+=carrier?15:5;s.score+=carrier?90:25;burst(e.x,e.y,carrier?'#c2adff':'#ffcf7b',carrier?14:6);}break}}
+ for(const b of s.hostile){b.x+=b.vx*dt;b.y+=b.vy*dt;if(Math.hypot(b.x-s.x,b.y-s.y)<10){b.done=true;hurt(s.x,s.y);if(mode!=='play')return}}
+ s.friendly=s.friendly.filter(b=>!b.done&&inBox(b,12));s.hostile=s.hostile.filter(b=>!b.done&&inBox(b,12));s.enemies=s.enemies.filter(e=>e.hp>0&&inBox(e,37));
+ for(const a of s.sparks){a.x+=a.vx*dt;a.y+=a.vy*dt;a.t-=dt}s.sparks=s.sparks.filter(a=>a.t>0);
+}
+function path(points, color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(...points[0]);for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);ctx.closePath();ctx.fill()}
+function draw(now){
+ const ratio=Math.min(devicePixelRatio||1,2),w=field.clientWidth,h=field.clientHeight;if(w<1||h<1)return;
+ if(pxRatio!==ratio||cssW!==w||field.height!==Math.round(h*ratio)){field.width=Math.round(w*ratio);field.height=Math.round(h*ratio);pxRatio=ratio;cssW=w}
+ ctx.setTransform(field.width/W,0,0,field.height/H,0,0);const s=state,p=ships[selected];
+ const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0c1a2d');bg.addColorStop(1,'#101121');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#698fa436';ctx.lineWidth=.65;ctx.strokeRect(10.5,10.5,W-21,H-21);
+ ctx.fillStyle='#c7dfff';for(const [x,y,z,a] of backdrop){ctx.globalAlpha=a;ctx.fillRect(x,(y+s.time*13)%H,z,z)}
+ ctx.globalAlpha=1;ctx.strokeStyle='#3f657f44';ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+ for(const e of s.enemies){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(Math.atan2(e.vy,e.vx)+Math.PI/2);
+  if(e.type==='carrier'){path([[0,-18],[17,6],[10,15],[0,10],[-10,15],[-17,6]],'#b099ef');path([[0,-11],[6,4],[0,8],[-6,4]],'#ffdefe')}
+  else if(e.type==='star'){ctx.rotate(e.age*2.7);path([[0,-11],[3,-3],[11,0],[3,3],[0,11],[-3,3],[-11,0],[-3,-3]],'#ffc47d')}
+  else{path([[0,-10],[12,5],[6,9],[0,4],[-6,9],[-12,5]],'#fc847f');path([[0,-6],[4,3],[-4,3]],'#fce5cb')}
+  ctx.restore();if(e.type==='carrier'){ctx.fillStyle='#703d70';ctx.fillRect(e.x-15,e.y-22,30,3);ctx.fillStyle='#dacaff';ctx.fillRect(e.x-15,e.y-22,30*Math.max(0,e.hp/e.full),3)}
+ }
+ for(const b of s.hostile){ctx.fillStyle='#ff8ccd';ctx.fillRect(b.x-2.4,b.y-2.4,4.8,4.8)}
+ for(const b of s.friendly){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.fillStyle=p.color;ctx.fillRect(-7,-1.5,10,3);ctx.restore()}
+ for(const a of s.sparks){ctx.globalAlpha=clamp(a.t*3,0,1);ctx.fillStyle=a.c;ctx.fillRect(a.x,a.y,2.4,2.4)}ctx.globalAlpha=1;
+ if(mode!=='over'){ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.aim+Math.PI/2);ctx.globalAlpha=s.inv>0&&mode==='play'&&Math.floor(now/95)%2===0?.50:1;
+ path([[0,-13],[10,7],[4,6],[0,11],[-4,6],[-10,7]],p.color);path([[0,-8],[3,4],[-3,4]],'#f8f1df');ctx.fillStyle='#6b96d2';ctx.fillRect(-2,8,4,4+Math.sin(now*.02)*2);ctx.restore()}
+}
+let ui=0;function frame(t){const dt=last?Math.min(.045,(t-last)/1000):0;last=t;if(mode==='play')tick(dt);draw(t);if(t-ui>90){hud();ui=t}requestAnimationFrame(frame)}hud();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
