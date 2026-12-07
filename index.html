@@ -29,16 +29,33 @@ body{background:#151b29;color:#e2e3e6;background-image:linear-gradient(135deg,#2
 'use strict';
 const $=id=>document.getElementById(id),map=$('map'),ctx=map.getContext('2d'),W=384,H=244,limit=150;
 const types=[
- {name:'히드라',color:'#96d292',shade:'#497b60',range:88,delay:1.0,match:[1,1,1],base:3,upgrade:10},
- {name:'드라군',color:'#7ee0ea',shade:'#417c9d',range:108,delay:1.75,match:[.5,.75,1],base:8,upgrade:12},
- {name:'고스트',color:'#f2a9cd',shade:'#a76591',range:120,delay:1.25,match:[1,.5,.25],base:8,upgrade:12},
+ {name:'히드라',color:'#96d292',shade:'#497b60',range:88,upgrade:10},
+ {name:'드라군',color:'#7ee0ea',shade:'#417c9d',range:108,upgrade:12},
+ {name:'고스트',color:'#f2a9cd',shade:'#a76591',range:120,upgrade:12},
  {color:'#ffe487',shade:'#bb8949'}];
 const ranks=['일반','레어','고대','유물','서사','전설','에픽','신화','태초'];
 const colors=['#cdd3c7','#9dd495','#8cdae3','#c1a4df','#e898bc','#ffad6c','#ed7865','#e8d853','#fff4cc'];
 // Published draw weights transcribed from the reference map; display total is 99.999%.
 const weights=[50000,33100,10200,5100,800,500,200,80,19];
 const drawWeight=weights.reduce((a,b)=>a+b,0),maxUpgrade=255;
-const sale=[3,6,9,16,30], strength=[1,1.45,2.15,3.2,5,9,14,25,55];
+const sale=[3,6,9,16,30];
+// Beta 7.2 SCX: UNIx weapon base values + the initialization changes in STRx.
+// [base damage, damage per upgrade, cooldown in StarCraft frames, type, splash 100/50/25% radii].
+const weapons72=[
+ [[3,3,15,3,0,0,0],[4,4,15,3,0,0,0],[6,6,15,3,0,0,0],[8,8,11,3,0,0,0],[10,10,11,3,0,0,0],[14,14,18,3,10,50,150],[5,5,30,4,48,48,48],[17,17,8,3,50,150,200],[24,24,8,3,50,200,500]],
+ [[6,6,22,1,0,0,0],[8,8,19,1,0,0,0],[12,12,18,1,0,0,0],[16,16,13,1,0,0,0],[20,20,13,1,0,0,0],[27,27,11,1,10,50,150],[9,9,30,4,48,48,48],[33,33,10,1,50,150,200],[36,36,8,3,50,200,500]],
+ [[8,8,15,2,0,0,0],[10,10,15,2,0,0,0],[15,15,15,2,0,0,0],[20,20,11,2,0,0,0],[24,24,11,2,0,0,0],[29,29,11,2,10,50,150],[30,30,22,4,30,75,120],[38,38,8,2,50,150,200],[40,40,8,3,50,200,500]]
+];
+const damageMatch=[null,[.5,.75,1],[1,.5,.25],[1,1,1],[1,1,1]];
+// Convert source distances onto this browser's differently sized battlefield.
+const combatScale=.40,framesPerGameSecond=16,combatTick=1/framesPerGameSecond;
+const maxMana=200,energyPerFrame=8/256;
+const mechanical72="01011110110000010001000100001000111110101111101101100001100110001100101110000010010000001110101001101",building72="00000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000001100";
+const spells72=[
+ {name:'인스네어',cost:200,range:288,area:64,ticks:75},
+ {name:'EMP',cost:35,range:256,area:64,ticks:0},
+ {name:'락다운',cost:200,range:256,area:0,ticks:40}
+];
 const sizeNames=['소형','중형','대형'];
 const stages=('0020122022 0202121022 0200102220 0002221010 2122201202 2010222012 1001220020 2020000210 0122002022 0022102120 1').replaceAll(' ','').split('').map(Number);
 const monsterNames=["달팽이", "파란달팽이", "빨간달팽이", "주 황 버 섯", "슬라임", "다크스텀프", "초 록 버 섯", "루팡", "와일드보어", "다크 엑스 스텀프", "우드마스크", "스켈독", "스켈레톤 장교", "스켈레톤 지휘관", "옥토퍼스", "주니어레이스", "주니어네키", "크로코", "로랑", "엄티", "좀비버섯", "드레이크", "플라이아이", "크림슨발록", "루나픽시", "셀리온", "아이스스톤볼", "파이어스톤볼", "러스터픽시", "파파픽시", "주니어페페", "헥터", "버블피쉬", "마스크피쉬", "리셀스퀴드", "콜드샤크", "피아누스", "치크세이버", "트위터", "브라운테니", "장난감목마", "라츠", "트릭스터", "롬바드", "알리샤르", "마티안", "플라티안", "바나드그레이", "울트라그레이", "로보토이", "마스터로보", "틱톡", "플레툰 크로노스", "마스터 데스테니", "팬텀워치", "듀얼 파이렛", "기간틱 바이킹", "파풀라투스", "월묘", "깨 비", "묘 선", "원공", "삼단지", "늙은 도라지", "캡 틴", "데비존", "주니어카투스", "벨 라 모 아", "붉은 모래난쟁이", "스콜피언", "네오 휴로이드", "사이티", "다크예티와 페페", "라이칸스로프", "마이너 좀비", "쿨리좀비", "주니어 불독", "파이어독", "자 쿰", "레쉬", "헹키", "검은 켄타우로스", "마뇽", "리스튼", "다크코니언", "블루 와이번", "스켈레곤", "뉴트주니어", "네스트골렘", "혼테일", "시간의 눈", "추억의 사제", "망각의 수호대장", "라이카", "핑크빈", "타락한 시간의 신관", "타락한 시간의 수호대장", "변형된 슬라임", "에인션트 다크골렘", "정식기사A", "시그너스"];
@@ -89,9 +106,14 @@ const notice=msg=>{$('notice').textContent=msg};
 function reset(){$('sellCommon').checked=false;$('reserve').value='0';g={mode:'ready',round:1,time:0,born:0,gold:25,gas:0,kills:0,lv:[0,0,0],speed:2,units:[],shots:[],effectTime:0,enemies:[],tickets:[],reason:''};selected=-1;order='';notice('25 미네랄로 시작합니다. 두 번 소환하고 전투를 시작하세요.');sync()}
 function rankRoll(rng=Math.random){let r=Math.floor(rng()*drawWeight);for(let i=0;i<weights.length;i++){r-=weights[i];if(r<0)return i}return 8}
 function place(type,rank,announce=true){const occupied=new Set(g.units.map(u=>u.slot));const index=slots.findIndex((_,i)=>!occupied.has(i));if(index<0)return false;
- g.units.push({...slots[index],slot:index,cd:0,mana:100,type,rank});selected=g.units.length-1;order='';if(announce)notice(ranks[rank]+' '+types[type].name+' 합류 · 유닛을 선택한 뒤 이동할 수 있습니다.');dirty=true;return true}
+ g.units.push({...slots[index],slot:index,cd:0,mana:rank===6?maxMana/4:0,slow:0,type,rank});selected=g.units.length-1;order='';if(announce)notice(ranks[rank]+' '+types[type].name+' 합류 · 유닛을 선택한 뒤 이동할 수 있습니다.');dirty=true;return true}
 const randType=()=>Math.floor(Math.random()*3),cost=i=>types[i].upgrade+(i===0?2:3)*g.lv[i],range=u=>u.rank===8?500:types[u.type].range+u.rank*5;
-function power(u){return Math.round((types[u.type].base+g.lv[u.type]*(u.type===0?1.7:3))*strength[u.rank])}
+const weaponFor=u=>weapons72[u.type][u.rank];
+function power(u){const w=weaponFor(u);return w[0]+g.lv[u.type]*w[1]}
+function attackFrames(u,rng=Math.random){
+ const base=weaponFor(u)[2],modified=u.slow>0?base+Math.floor(base/4):base;
+ return Math.max(5,modified)+Math.floor(rng()*4)-1;
+}
 function button(parent,title,fn){const el=document.createElement('button');el.textContent=title;el.onclick=fn;parent.append(el);return el}
 const upgrades=types.slice(0,3).map((_,i)=>button($('upgrades'),'',()=>{if(!active()||g.lv[i]>=maxUpgrade||cost(i)>g.gold)return;g.gold-=cost(i);g.lv[i]++;sync()}));
 const cancel=button($('resume').parentNode,'취소',()=>{g.mode=previous;sync()});
@@ -174,14 +196,14 @@ function sync(){dirty=false;syncStock();const u=g.units[selected],playing=active
  $('round').textContent=g.round;$('count').textContent=g.enemies.length;$('kills').textContent=g.kills;$('gold').textContent=g.gold+' M';$('army').textContent='병력 '+g.units.length+'기';$('gas').textContent='가스 '+g.gas+' / 10';$('best').textContent=best||'–';
  const available=summonCapacity(reserveAmount());$('maxCost').textContent=available+'기 · '+available*summonPrice+' M';$('summonMax').disabled=!playing||available===0;$('summon').disabled=!playing||summonCapacity()===0;$('speed').value=String(g.speed);$('pause').disabled=!playing;$('pause').textContent=g.mode==='ready'?'전투 시작':'일시정지';$('restart').hidden=end||g.mode==='confirm';
  upgrades.forEach((b,i)=>{const capped=g.lv[i]>=maxUpgrade;b.textContent=types[i].name+' 공격 Lv.'+g.lv[i]+(capped?' · 최대 강화':'　강화 '+cost(i)+' M');b.disabled=!playing||capped||g.gold<cost(i)});
- $('unitname').textContent=u?ranks[u.rank]+' '+types[u.type].name:'유닛을 소환하세요';$('stats').textContent=u?'공격 '+power(u)+' · 사거리 '+range(u):'히드라 · 드라군 · 고스트';$('portrait').hidden=!u;if(u)icon($('portrait'),u.type);
+ $('unitname').textContent=u?ranks[u.rank]+' '+types[u.type].name:'유닛을 소환하세요';$('stats').textContent=u?'공격 '+power(u)+' (강화당 +'+weaponFor(u)[1]+') · 간격 '+weaponFor(u)[2]+'프레임':'히드라 · 드라군 · 고스트';$('portrait').hidden=!u;if(u)icon($('portrait'),u.type);
  $('orders').hidden=!u;$('sell').hidden=!u||u.rank>=sale.length;$('sell').textContent=u?'판매 '+(sale[u.rank]||0)+' M':'판매';$('swap').hidden=!u||![5,6,7].includes(u.rank);$('skill').hidden=!u||u.rank!==6;
- if(u){$('skill').textContent=['둔화','EMP','봉쇄'][u.type]+' · '+Math.floor(u.mana);const target=$('swapTo');
+ if(u){const spell=spells72[u.type];$('skill').textContent=(order==='skill'?'취소 · ':'')+spell.name+' · '+Math.floor(u.mana)+' / '+spell.cost;const target=$('swapTo');
  target.hidden=$('swap').hidden||u.rank===5;target.disabled=target.hidden||!playing;
  for(const option of target.options)option.disabled=Number(option.value)===u.type;
  if(Number(target.value)===u.type)target.value=String((u.type+1)%3);
  $('swap').textContent=u.rank===5?'전설 무작위 교환 · 100 M':'지정 교환 50% · '+swapFees[u.rank]+' M';$('swap').disabled=!playing||!swapFees[u.rank]||g.gold<swapFees[u.rank];
- $('skill').disabled=g.mode!=='play'||u.mana<50}
+ $('skill').disabled=g.mode!=='play'||u.mana<spell.cost}
  $('move').disabled=$('sell').disabled=!playing;$('move').textContent=order==='move'?'이동 취소':'이동';
  const ticket=g.tickets[0],signature=[ticket,g.tickets.length,playing,g.units.length===slots.length].join('/');if($('tickets').dataset.sig!==signature){$('tickets').dataset.sig=signature;$('tickets').replaceChildren();if(ticket!==undefined){const lab=document.createElement('strong');lab.textContent=ranks[ticket]+' 선택권 · '+g.tickets.length+'장';$('tickets').append(lab);[0,1,2,3].forEach(i=>{const el=button($('tickets'),i===3?'무작위 (20% 승급)':types[i].name,()=>{if(!active()||g.tickets[0]!==ticket)return;if(place(i===3?randType():i,ticket+(i===3&&Math.random()<.2?1:0)))g.tickets.shift();sync()});el.disabled=!playing||g.units.length===slots.length})}}
  $('overlay').hidden=playing;$('title').textContent=win?'101라운드 클리어':end?'방어 실패':g.mode==='confirm'?'처음부터 시작할까요?':'일시정지';$('summary').textContent=end?g.reason:g.mode==='confirm'?'이번 전투의 병력과 자원이 초기화됩니다.':'준비되면 전투를 이어가세요.';$('resume').textContent=end||g.mode==='confirm'?'새 게임 시작':'계속하기';cancel.hidden=g.mode!=='confirm';timeUI()}
@@ -242,27 +264,70 @@ $('swap').onclick=()=>{
  sync();
 };
 $('move').onclick=()=>{order=order==='move'?'':'move';if(order)map.scrollIntoView({block:'center'});notice(order?'숲길 안쪽에서 배치할 지점을 누르세요.':'이동 취소');sync()};
-$('skill').onclick=()=>{order='skill';map.scrollIntoView({block:'center'});notice('기술을 사용할 적을 누르세요.')};
+$('skill').onclick=()=>{const u=g.units[selected];if(g.mode!=='play'||u?.rank!==6)return;
+ order=order==='skill'?'':'skill';
+ if(order){map.scrollIntoView({block:'center'});notice(u.type===2?'기계 유닛 한 기를 선택하세요.':'범위 내에서 기술을 쓸 지점을 누르세요.')}
+ else notice('기술 조준 취소');
+ sync();
+};
+function castSpell(u,x,y){
+ const spell=spells72[u.type];
+ if(g.mode!=='play'||u.rank!==6||u.mana<spell.cost)return false;
+ const dist=v=>Math.hypot(v.x-x,v.y-y);
+ let target=null;
+ if(u.type===2){
+  target=g.enemies.filter(v=>v.hp>0&&dist(v)<(v.boss?20:13)).sort((a,b)=>dist(a)-dist(b))[0];
+  if(!target?.mechanical||target.building||target.invincible){notice('락다운은 건물이 아닌 기계 적에게만 사용할 수 있어요.');return false}
+  x=target.x;y=target.y;
+ }
+ if(Math.hypot(u.x-x,u.y-y)>spell.range*combatScale){notice('스킬 사거리 밖이에요.');return false}
+ u.mana-=spell.cost;order='';
+ if(target){
+  target.stop=Math.max(target.stop,spell.ticks*8*combatTick);
+ }else{
+  const area=spell.area*combatScale;
+  for(const v of [...g.enemies,...g.units]){
+   if(v===u||Math.abs(v.x-x)>area||Math.abs(v.y-y)>area)continue;
+   if(u.type===0){if(!v.building&&!v.invincible)v.slow=spell.ticks*8*combatTick}
+   else{if('shield'in v)v.shield=0;if('mana'in v)v.mana=0}
+  }
+ }
+ notice(spell.name+' 사용');
+ return true;
+}
 map.onpointerdown=e=>{if(!active())return;const r=map.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,u=g.units[selected];const dist=p=>Math.hypot(x-p.x,y-p.y);
  if(order==='move'&&u){const taken=new Set(g.units.filter(v=>v!==u).map(v=>v.slot));const target=slots.map((p,i)=>({p,i})).filter(v=>!taken.has(v.i)).sort((a,b)=>dist(a.p)-dist(b.p))[0];if(target&&dist(target.p)<24){Object.assign(u,target.p,{slot:target.i});order='';notice('배치 완료')}}
- else if(order==='skill'&&u){const target=g.enemies.find(v=>dist(v)<18);if(target&&u.mana>=50){u.mana-=50;order='';for(const v of g.enemies){if(u.type===2&&v!==target||Math.hypot(v.x-target.x,v.y-target.y)>30)continue;if(u.type===0)v.slow=12;else if(u.type===1)v.shield=0;else v.stop=6}notice('기술 사용 완료')}}
+ else if(order==='skill'&&u){castSpell(u,x,y)}
  else{const found=g.units.map((v,i)=>({i,d:dist(v)})).sort((a,b)=>a.d-b.d)[0];if(found&&found.d<13){selected=found.i;order=''}else if(u){const target=g.enemies.find(v=>dist(v)<14);if(target){u.target=target;notice('집중 공격 대상 지정')}}}sync()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&g.mode==='play'){g.mode='pause';sync()}});
 function finish(mode,reason){g.mode=mode;g.reason=reason;dirty=true}
 function spawn(){const r=g.round,boss=Boolean(bossCount(r)),tough=boss?2*r*(1.25+Math.min(r,150)/200):r>=96?8:1;
  const hp=Math.ceil((3+r*1.8+r*r*.25)*tough),shield=boss?Math.ceil(hp*.20):r>=20&&r%3===0?Math.ceil(hp*.16):0;
- g.enemies.push({...point(0),d:0,hp,max:hp,shield,maxShield:shield,speed:17+(r%8)*1.2,boss,type:size(),round:r,armor:Math.floor(r/7),slow:0,stop:0});g.born++;dirty=true;if(g.enemies.length>=limit)finish('end','라인에 몬스터 150마리가 누적되었습니다.')}
+ g.enemies.push({...point(0),d:0,hp,max:hp,shield,maxShield:shield,speed:17+(r%8)*1.2,boss,type:size(),round:r,armor:Math.floor(r/7),slow:0,stop:0,mana:0,mechanical:mechanical72[r-1]==='1',building:building72[r-1]==='1'});g.born++;dirty=true;if(g.enemies.length>=limit)finish('end','라인에 몬스터 150마리가 누적되었습니다.')}
 function reward(){const item=rewards[g.round];if(!item)return;const [gold,rank,count]=item;g.gold+=gold;for(let i=0;i<count;i++)g.tickets.push(rank);notice('라운드 보상 · '+gold+' 미네랄 · '+ranks[rank]+' 선택권 '+count+'장')}
 function nextRound(){g.round++;g.time=0;g.born=0;dirty=true;record()}
-function hit(u,e,factor){const ignore=u.rank===6,raw=power(u)*factor,shieldHit=Math.min(raw,e.shield);e.shield-=shieldHit;if(shieldHit<raw)e.hp-=Math.max(.5,(raw-shieldHit-(ignore?0:e.armor))*(ignore||u.rank===8?1:types[u.type].match[e.type]))}
+function hit(u,e,factor){
+ const kind=weaponFor(u)[3],raw=Math.max(.5,power(u)*factor);
+ const shieldHit=e.shield>=1?Math.min(raw,e.shield):0;e.shield-=shieldHit;
+ const afterArmor=Math.max(0,raw-shieldHit-(kind===4?0:e.armor));
+ const body=afterArmor*damageMatch[kind][e.type];
+ e.hp-=shieldHit===0?Math.max(.5,body):body;
+}
+function splash(u,target){
+ const w=weaponFor(u);
+ if(!w[6])return;
+ for(const v of g.enemies){
+  if(v===target||v.hp<=0)continue;
+  const d=Math.hypot(v.x-target.x,v.y-target.y)/combatScale;
+  if(d<=w[6])hit(u,v,d<=w[4]?1:d<=w[5]?.5:.25);
+ }
+}
 function step(dt){if(g.mode!=='play')return;g.time+=dt;
  const q=quota(),interval=bossCount(g.round)?20:g.round>=96?1.5:period()/q;
  while(g.born<q&&g.time>=g.born*interval&&g.mode==='play')spawn();if(g.mode!=='play')return;
- for(const e of g.enemies){e.d+=dt*e.speed*(e.stop>0?0:e.slow>0?.4:1);e.stop-=dt;e.slow-=dt;Object.assign(e,point(e.d))}
- for(const u of g.units){u.cd-=dt;u.mana=Math.min(100,u.mana+dt*.8);if(u.cd>0)continue;const reach=range(u),inRange=e=>e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=reach;
- let e=u.target&&inRange(u.target)?u.target:g.enemies.find(inRange);if(!e)continue;
- hit(u,e,1);if([5,7,8].includes(u.rank)){for(const v of g.enemies)if(v!==e&&(u.rank===8||Math.hypot(e.x-v.x,e.y-v.y)<(u.rank===7?26:14)))hit(u,v,.5)}
- u.cd=types[u.type].delay/(1+u.rank*.09);cueAttack(u,e)}
+ for(const e of g.enemies){e.d+=dt*e.speed*(e.stop>0?0:e.slow>0?.5:1);e.stop-=dt;e.slow-=dt;Object.assign(e,point(e.d))}
+ for(const u of g.units){u.cd-=dt;if(u.rank===6)u.mana=Math.min(maxMana,u.mana+dt*framesPerGameSecond*energyPerFrame);if(u.cd>0){u.slow=Math.max(0,u.slow-dt);continue}const reach=range(u),inRange=e=>e.hp>0&&Math.hypot(e.x-u.x,e.y-u.y)<=reach;
+ let e=u.target&&inRange(u.target)?u.target:g.enemies.find(inRange);if(e){hit(u,e,1);splash(u,e);u.cd=attackFrames(u)*combatTick;cueAttack(u,e)}u.slow=Math.max(0,u.slow-dt)}
  const alive=g.enemies.filter(e=>e.hp>0),k=g.enemies.length-alive.length;if(k){g.kills+=k;g.gas+=k;g.gold+=Math.floor(g.gas/10)*5;g.gas%=10;g.enemies=alive;dirty=true}
 
  const strict=bossCount(g.round)||g.round>=96,remaining=g.enemies.some(e=>bossCount(g.round)?e.round===g.round:true);
@@ -358,7 +423,7 @@ function draw(now){if(!scenery.naturalWidth)return;ctx.drawImage(scenery,0,0,W,H
  const hover=Math.round(Math.sin(now*.0018)*2);
  ctx.save();ctx.globalAlpha=.10;ctx.fillStyle='#66ecea';ctx.beginPath();ctx.ellipse(192,101+hover,13,15,0,0,Math.PI*2);ctx.fill();ctx.restore();
  crystal(ctx,192,102+hover,4,9);crystal(ctx,186,105-hover,1,3);crystal(ctx,198,98-hover,1,3);
-const u=g.units[selected];ctx.save();ctx.strokeStyle='#d2e4a35c';ctx.setLineDash([2,4]);ctx.beginPath();if(u)ctx.arc(u.x,u.y,range(u),0,Math.PI*2);ctx.stroke();ctx.restore();
+const u=g.units[selected];ctx.save();ctx.strokeStyle='#d2e4a35c';ctx.setLineDash([2,4]);ctx.beginPath();if(u)ctx.arc(u.x,u.y,order==='skill'?spells72[u.type].range*combatScale:range(u),0,Math.PI*2);ctx.stroke();ctx.restore();
  for(const v of g.units){
   ctx.fillStyle='#13152688';ctx.beginPath();ctx.ellipse(v.x,v.y+5,7,2.5,0,0,Math.PI*2);ctx.fill();
   if(v.rank>=5){ctx.save();ctx.globalAlpha=.24;ctx.fillStyle=colors[v.rank];ctx.beginPath();ctx.ellipse(v.x,v.y+2,8,5,0,0,Math.PI*2);ctx.fill();ctx.restore();
@@ -368,6 +433,7 @@ const u=g.units[selected];ctx.save();ctx.strokeStyle='#d2e4a35c';ctx.setLineDash
  }
  for(const e of g.enemies){
   sprite(ctx,e.x,e.y+Math.round(Math.sin(e.d*.35)),e.type,e.boss?'boss':'mob');
+   if(e.stop>0||e.slow>0){const r=e.boss?19:8;ringFx(e.x,e.y,r,r*.72,e.stop>0?'#9ad8ff':'#c8f191')}
   if(!e.boss&&e.hp===e.max)continue;
   const w=e.boss?27:9,y=e.y-(e.boss?21:8);
   rect(ctx,e.x-w/2-1,y-1,w+2,4,'#1a1729');rect(ctx,e.x-w/2,y,w,2,'#583346');rect(ctx,e.x-w/2,y,Math.ceil(w*e.hp/e.max),2,e.boss?'#ff946e':'#dd92a7');
@@ -375,7 +441,7 @@ const u=g.units[selected];ctx.save();ctx.strokeStyle='#d2e4a35c';ctx.setLineDash
  }
  for(const shot of g.shots)drawShot(shot);
  for(let j=0;j<10;j++){let a=now*.0006+j*3;rect(ctx,192+Math.sin(a*.7)*18,105+Math.cos(a)*15,1,1,'#f3edb4')}}
-reset();let last=performance.now(),uiAt=0;function frame(now){const elapsed=Math.min(.15,(now-last)/1000);
+reset();let last=performance.now(),uiAt=0,simCarry=0;function frame(now){const elapsed=Math.min(.15,(now-last)/1000);
  if(g.mode==='play'){g.effectTime+=elapsed;g.shots=g.shots.filter(s=>g.effectTime<s.start+s.duration)}
- let dt=elapsed*g.speed;while(dt>0){const tick=Math.min(.05,dt);step(tick);dt-=tick}if(dirty)sync();else if(now>uiAt){timeUI();uiAt=now+200;if(g.units[selected]?.rank===6)sync()}draw(now);last=now;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+ if(g.mode==='play'){simCarry+=elapsed*g.speed;while(simCarry>=combatTick&&g.mode==='play'){step(combatTick);simCarry-=combatTick}}else simCarry=0;if(dirty)sync();else if(now>uiAt){timeUI();uiAt=now+200;if(g.units[selected]?.rank===6)sync()}draw(now);last=now;requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></html>
