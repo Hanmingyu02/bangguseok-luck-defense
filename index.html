@@ -34,10 +34,10 @@ const types=[
  {name:'고스트',color:'#f2a9cd',shade:'#a76591',range:120,delay:1.25,match:[1,.5,.25],base:8,upgrade:12},
  {color:'#ffe487',shade:'#bb8949'}];
 const ranks=['일반','레어','고대','유물','서사','전설','에픽','신화','태초'];
-// Published draw weights transcribed from the reference map; display total is 99.999%.
 const colors=['#cdd3c7','#9dd495','#8cdae3','#c1a4df','#e898bc','#ffad6c','#ed7865','#e8d853','#fff4cc'];
-const drawWeight=weights.reduce((a,b)=>a+b,0),maxUpgrade=255;
+// Published draw weights transcribed from the reference map; display total is 99.999%.
 const weights=[50000,33100,10200,5100,800,500,200,80,19];
+const drawWeight=weights.reduce((a,b)=>a+b,0),maxUpgrade=255;
 const sale=[3,6,9,16,30], strength=[1,1.45,2.15,3.2,5,9,14,25,55];
 const sizeNames=['소형','중형','대형'];
 const stages=('0020122022 0202121022 0200102220 0002221010 2122201202 2010222012 1001220020 2020000210 0122002022 0022102120 1').replaceAll(' ','').split('').map(Number);
