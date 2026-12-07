@@ -37,6 +37,9 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,7vw,76px);line-height:1.02;letter-sp
 .card:hover .numcard,.card:focus-visible .numcard{color:var(--gold);border-color:var(--gold)}
 .copy{padding:18px}.desc,.hero p:last-child,.more{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}.section .num{color:#b4c4d7}
 @media(max-width:580px){.hero{min-height:210px;margin:15px 0 22px;padding:25px 19px;background-position:57% 39%}.hero p:last-child{font-size:14px}.copy{padding:15px}.art{aspect-ratio:2.2}}
+.classic-feature{z-index:1;position:absolute;width:clamp(86px,37%,130px);aspect-ratio:1;right:10%;bottom:5%;background-repeat:no-repeat;background-size:300% 200%;filter:drop-shadow(0 8px 5px #01060bb0);pointer-events:none}
+.classic-rtd{background-image:url('./rtd-hd-units.webp');background-position:0 0}
+.classic-flight{background-image:url('./flower-hd-sprites.webp');background-position:0 0;transform:rotate(152deg);right:14%;bottom:9%}
 </style>
 </head>
 <body>
@@ -49,12 +52,12 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,7vw,76px);line-height:1.02;letter-sp
 <div class="art"><img src="./defense-arena.webp" alt="" loading="lazy" decoding="async"><span class="num numcard">MAP 01</span></div>
 <div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">디펜스</span></div><div><h3>방구석 운빨 디펜스</h3><p class="desc">유닛을 뽑고 강화해서 101라운드 시그너스까지 막아내세요.</p></div><div class="go"><span>플레이 →</span><span class="best" id="defense-best" hidden></span></div></div>
 </a>
-<a class="card" href="./random-tower.html?build=184-art" aria-label="랜덤 타워 디펜스 플레이">
-<div class="art"><img src="./rtd-arena.webp" alt="" loading="lazy" decoding="async"><span class="num numcard">MAP 02</span></div>
+<a class="card" href="./random-tower.html?build=184-classic" aria-label="랜덤 타워 디펜스 플레이">
+<div class="art"><img src="./rtd-arena.webp" alt="" loading="lazy" decoding="async"><span class="classic-feature classic-rtd" aria-hidden="true"></span><span class="num numcard">MAP 02</span></div>
 <div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">타워 배치</span></div><div><h3>랜덤 타워 디펜스 1.84</h3><p class="desc">타워를 뽑고 같은 타워끼리 합성해 40라운드에 도전하세요.</p></div><div class="go"><span>플레이 →</span></div></div>
 </a>
-<a class="card" href="./falling-stars.html?build=flower-art" aria-label="하떨별 플레이">
-<div class="art"><img src="./flower-arena.webp" alt="" loading="lazy" decoding="async"><span class="num numcard">MAP 03</span></div>
+<a class="card" href="./falling-stars.html?build=flower-classic" aria-label="하떨별 플레이">
+<div class="art"><img src="./flower-arena.webp" alt="" loading="lazy" decoding="async"><span class="classic-feature classic-flight" aria-hidden="true"></span><span class="num numcard">MAP 03</span></div>
 <div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">비행 생존</span></div><div><h3>하떨별 Flower</h3><p class="desc">기체를 골라 미네랄을 모으고, 적 편대를 피해 제한 시간까지 살아남으세요.</p></div><div class="go"><span>플레이 →</span></div></div>
 </a>
 </div>
