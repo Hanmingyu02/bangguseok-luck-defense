@@ -28,6 +28,15 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,7vw,76px);line-height:1.02;letter-sp
 .more{margin:19px 0 48px;padding:13px 0;color:var(--muted);font-size:14px}.foot{border-top:1px solid var(--edge);color:var(--low);padding:15px 0 24px}
 @media(max-width:580px){.wrap{width:calc(100% - 28px)}.hero{padding:36px 0 27px}.top .wrap{min-height:54px}.terminal{font-size:10px}.art{height:125px}.card h3{font-size:21px}.more{margin-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+.hero{margin:27px 0 24px;min-height:264px;border:1px solid #466479;border-radius:15px;overflow:hidden;padding:46px 35px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#101a27 0%,#101a27eb 34%,#101a276a 66%,#09111b24 100%),url('./rtd-arena.webp') 58% 35%/cover no-repeat,#162638;box-shadow:0 18px 44px #0005}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,#bfe2ea09 3px 4px)}
+.hero h1{text-shadow:0 3px 14px #080d17}.hero p:last-child{color:#d0dae5;max-width:400px}
+.art{height:auto;aspect-ratio:1.85;isolation:isolate}.art img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0}.art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e162458,transparent 65%);pointer-events:none}.numcard{z-index:1}
+.card{background:linear-gradient(145deg,#23334b,#172334 60%);box-shadow:0 10px 25px #0003}
+.card:hover .numcard,.card:focus-visible .numcard{color:var(--gold);border-color:var(--gold)}
+.copy{padding:18px}.desc,.hero p:last-child,.more{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}.section .num{color:#b4c4d7}
+@media(max-width:580px){.hero{min-height:210px;margin:15px 0 22px;padding:25px 19px;background-position:57% 39%}.hero p:last-child{font-size:14px}.copy{padding:15px}.art{aspect-ratio:2.2}}
 </style>
 </head>
 <body>
@@ -37,19 +46,19 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,7vw,76px);line-height:1.02;letter-sp
 <section aria-labelledby="game-list"><div class="section"><h2 id="game-list">게임 선택</h2><span class="num">03 AVAILABLE</span></div>
 <div class="games">
 <a class="card" href="./index.html" aria-label="방구석 운빨 디펜스 플레이">
-<div class="art"><svg viewBox="0 0 1000 145" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="#2d5a5a" opacity=".55"/></pattern></defs><path d="M0 0h1000v145H0z" fill="url(#g)"/><path d="M350 28h300v89H350z" fill="none" stroke="#7cae98" stroke-width="3" stroke-dasharray="6 7"/><path d="M470 75l16-25 16 25-16 25z" fill="#86e3cd"/><path d="M511 78l10-15 10 15-10 15zM453 82l7-11 7 11-7 11z" fill="#429d9f"/><path d="M370 26h12v10h-12zM530 22h12v10h-12zM643 66h12v10h-12zM569 111h12v10h-12zM434 111h12v10h-12z" fill="#ffcf7b"/></svg><span class="num numcard">MAP 01</span></div>
+<div class="art"><img src="./defense-arena.webp" alt="" loading="lazy" decoding="async"><span class="num numcard">MAP 01</span></div>
 <div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">디펜스</span></div><div><h3>방구석 운빨 디펜스</h3><p class="desc">유닛을 뽑고 강화해서 101라운드 시그너스까지 막아내세요.</p></div><div class="go"><span>플레이 →</span><span class="best" id="defense-best" hidden></span></div></div>
 </a>
-<a class="card" href="./random-tower.html" aria-label="랜덤 타워 디펜스 플레이">
-<div class="art"><svg viewBox="0 0 1000 145" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h1000v145H0z" fill="#2e263d"/><path d="M0 0h1000v145H0z" fill="url(#rtGrid)"/><defs><pattern id="rtGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="#635174" opacity=".6"/></pattern></defs><path d="M355 81h80V36h102v67h110" fill="none" stroke="#be8ca9" stroke-width="10" opacity=".48"/><path d="M450 66h22v19h-22zM481 94h22v19h-22zM547 55h22v19h-22z" fill="#a9b3ff"/><path d="M457 57h8v14h-8zM488 84h8v14h-8zM554 45h8v15h-8z" fill="#ffcd77"/><path d="M409 73l7 8-7 8-7-8zM588 95l7 8-7 8-7-8z" fill="#ffc985"/></svg><span class="num numcard">MAP 02</span></div>
-<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">타워 배치</span></div><div><h3>랜덤 타워 디펜스</h3><p class="desc">무작위 타워를 뽑아 길목에 배치하고, 밀려오는 적을 막으세요.</p></div><div class="go"><span>플레이 →</span></div></div>
+<a class="card" href="./random-tower.html?build=184-art" aria-label="랜덤 타워 디펜스 플레이">
+<div class="art"><img src="./rtd-arena.webp" alt="" loading="lazy" decoding="async"><span class="num numcard">MAP 02</span></div>
+<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">타워 배치</span></div><div><h3>랜덤 타워 디펜스 1.84</h3><p class="desc">타워를 뽑고 같은 타워끼리 합성해 40라운드에 도전하세요.</p></div><div class="go"><span>플레이 →</span></div></div>
 </a>
-<a class="card" href="./falling-stars.html" aria-label="하떨별 플레이">
-<div class="art"><svg viewBox="0 0 1000 145" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h1000v145H0z" fill="#1d2342"/><path d="M0 0h1000v145H0z" fill="url(#starGrid)"/><defs><pattern id="starGrid" width="35" height="23" patternUnits="userSpaceOnUse"><path d="M6 6h2v2H6zM17 20h2v2h-2z" fill="#606c9e" opacity=".5"/></pattern></defs><path d="M400 28l-18 31m112-41l-19 33m91-11l-19 37m69-43l-20 36" stroke="#faaa7b" stroke-width="2" stroke-dasharray="5 5"/><path d="M485 98l17-34 18 34-18-8z" fill="#b7ddff"/><path d="M502 92l5 17-5-4-5 4z" fill="#f9bd80"/><path d="M385 58l4 7-4 8-4-8zm166 20l4 7-4 8-4-8zm51-9l4 7-4 8-4-8z" fill="#ffca86"/></svg><span class="num numcard">MAP 03</span></div>
-<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">비행 생존</span></div><div><h3>하떨별</h3><p class="desc">적의 공격을 피하고 적기를 잡아 기체를 강화하세요.</p></div><div class="go"><span>플레이 →</span></div></div>
+<a class="card" href="./falling-stars.html?build=flower-art" aria-label="하떨별 플레이">
+<div class="art"><img src="./flower-arena.webp" alt="" loading="lazy" decoding="async"><span class="num numcard">MAP 03</span></div>
+<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">비행 생존</span></div><div><h3>하떨별 Flower</h3><p class="desc">기체를 골라 미네랄을 모으고, 적 편대를 피해 제한 시간까지 살아남으세요.</p></div><div class="go"><span>플레이 →</span></div></div>
 </a>
 </div>
-<p class="more">설치 없이 플레이할 수 있어요. 각 게임의 최고 기록은 이 브라우저에 저장됩니다.</p>
+<p class="more">설치 없이 플레이할 수 있어요. 최고 기록은 이 브라우저에 저장됩니다. 랜타디와 하떨별은 스타 유즈맵을 바탕으로 만든 1인용 웹판입니다.</p>
 </section>
 <footer class="foot">BANGGUSEOK ARCADE</footer>
 </main>
