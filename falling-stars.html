@@ -101,7 +101,7 @@ main{padding:10px 14px 24px}main h1{margin:0;font-size:23px;line-height:1.2;lett
 </div>
 <p class="hint" id="hint" role="status">전장을 드래그하거나 방향키/WASD로 움직이세요.</p>
 </section>
-<details class="brief"><summary>조작 및 원본 규칙 안내</summary><p>폰에서는 원하는 곳을 탭하거나 아무 곳에서 드래그해 이동 방향을 정하세요. PC는 방향키 또는 WASD, 강화 U, 일시정지 P/ESC를 사용할 수 있어요. 첫 20초가 지나면 초록색 원 안의 적을 자동 공격해요. 공격 버튼을 누를 필요가 없어요. 기본 사거리는 기존 웹 버전의 1.5배이며, 출격 전에 기존 사거리를 고를 수 있어요.</p><p>Flower 맵의 20:20 타이머, 기체 3종, 637기 레이스 초기 배치, 시간대별 등장 및 이동 구역, 격추 보상과 무기 강화 비용을 반영했습니다. 딸기 12, 초코 16, 포도 6레벨까지 강화할 수 있어요.</p><div class="record"><span>내 최고 경험치</span><b id="best">0</b></div></details>
+<details class="brief"><summary>조작 및 원본 규칙 안내</summary><p>폰에서는 원하는 곳을 탭하거나 아무 곳에서 드래그해 이동 방향을 정하세요. PC는 방향키 또는 WASD, 강화 U, 일시정지 P/ESC를 사용할 수 있어요. 첫 20초가 지나면 초록색 원 안의 적을 자동 공격해요. 공격 버튼을 누를 필요가 없어요. 적의 원거리 공격은 주황색 원에 떨어지니, 원이 차기 전에 밖으로 이동하세요. 자폭기는 가까이 닿기 전에 피하세요. 기본 사거리는 기존 웹 버전의 1.5배이며, 출격 전에 기존 사거리를 고를 수 있어요.</p><p>Flower 맵의 20:20 타이머, 기체 3종, 637기 레이스 초기 배치, 시간대별 등장 및 이동 구역, 격추 보상과 무기 강화 비용을 반영했습니다. 딸기 12, 초코 16, 포도 6레벨까지 강화할 수 있어요.</p><div class="record"><span>내 최고 경험치</span><b id="best">0</b></div></details>
 </div>
 <p class="footer">원본 데이터 기반 1인용 웹 재구현. 스타의 AI 이동·자동 조준·피격 판정·반복 트리거 주기 및 멀티플레이·부활·일부 시설 행동은 동일하지 않습니다. <a href="https://toback.tistory.com/m/296" target="_blank" rel="noopener noreferrer">Flower 원본 맵</a></p>
 </main>
@@ -151,12 +151,15 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), distance=(a,b)=>(a.x-b.x)**2+(a.
 const rangeControl=$('classic-range');
 let rangeMultiplier=1.5;
 const firingRange=ship=>ship.range*rangeMultiplier;
+const AIM_TIME=.85, AIM_RADIUS=34, AIM_GAP=.24, MAX_AIMS=3;
+let enemyAims=[], aimNext=0, impactZones=[];
 let selected=0, status='ready', elapsed=0, lastSec=-1, minerals=0, exp=0, score=0, scoreBank=0, level=0, best=0, enemies=[], waveDue=[], fx=[], impacts=[], particles=[], bonus=new Set(), keys=new Set(), pointer=null, orders=[], warn='', warnUntil=0, player, cx, cy, tick=0, seed=0;
 try{best=Number(localStorage.getItem('arcade-flower-best-v2'))||0}catch{}
 function rng(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
 function addEnemy(id,x,y){const t=types[id];enemies.push({id,x,y,ori:0,hp:t.hp,cd:rng()*1.5,goal:null,route:-1,jitter:rng()*6.28,flash:0});}
 function setup(){
-elapsed=0; lastSec=-1; minerals=exp=score=scoreBank=level=0; bonus=new Set(); enemies=[]; fx=[]; impacts=[]; particles=[]; keys.clear(); pointer=null; orders=[]; tick=0; warn='';warnUntil=0; seed=739121;
+enemyAims=[]; aimNext=0; impactZones=[];
+ elapsed=0; lastSec=-1; minerals=exp=score=scoreBank=level=0; bonus=new Set(); enemies=[]; fx=[]; impacts=[]; particles=[]; keys.clear(); pointer=null; orders=[]; tick=0; warn='';warnUntil=0; seed=739121;
 const s=ships[selected];[cx,cy]=center(40); player={x:cx,y:cy,tx:cx,ty:cy,ori:-Math.PI/2,hp:s.hp,cd:0,flash:0};
 M.wraiths.forEach(([x,y])=>addEnemy(8,x,y));waveDue=M.waves.map(w=>w[0]);hud();
 }
@@ -206,8 +209,8 @@ hud();
 function spawn(id,loc,count){const [x,y]=center(loc);for(let i=0;i<count;i++){if(enemies.length>=1600)return;addEnemy(id,x+16*(rng()-.5),y+16*(rng()-.5));}}
 function roam(e){const a=rng()*6.283,r=250+820*rng();e.goal=[clamp(e.x+Math.cos(a)*r,80,D-80),clamp(e.y+Math.sin(a)*r,80,D-80)];e.route=-1;}
 function seconds(n){
- if(n===20)note('본 전투 시작 · 사거리 안의 적을 자동으로 공격합니다.');
- if(n===802||n===1051)enemies=enemies.filter(e=>e.id!==71);
+ if(n===20)note('본 전투 시작 · 내 기체는 자동 공격, 적의 주황색 원은 밖으로 피하세요.');
+ if(n===802||n===1051){for(const e of enemies)if(e.id===71)e.despawned=true;enemies=enemies.filter(e=>!e.despawned);}
  if(M.roam.includes(n)){for(const e of enemies)roam(e);}
  orders=M.orders.filter(w=>n>=w[0]&&n<=w[1]).flatMap(w=>w[2]);
  for(const [when,type] of M.warnings){if(n===when){warn=type===84?'비행 편대 이동 경보':type===80?'집결 편대 접근':'적기 이동 경보';warnUntil=n+3;note(warn+' · 미니맵을 확인하세요.');}}
@@ -221,11 +224,26 @@ function burst(x,y,color,large){if(reduce||particles.length>100||Math.abs(x-cx)>
 function hurt(e,n,flashColor){e.hp-=n;e.flash=.13;if(!reduce&&impacts.length<32&&Math.abs(e.x-cx)<W/S&&Math.abs(e.y-cy)<H/S)impacts.push({x:e.x,y:e.y,age:0,large:e.hp<=0});burst(e.x,e.y,flashColor,e.hp<=0);}
 function fireEnemy(e,t,s){
  if(distance(e,player)>t.range*t.range)return;
- e.cd=t.cd;e.ori=Math.atan2(player.y-e.y,player.x-e.x);
- beam(e,player,t.color,true);
- const factor=e.id===47?1:s.size;
- hurt(player,Math.max(.5,(t.damage-s.armor)*factor)*(t.hits||1),t.color);
- if(e.id===47){e.hp=0;e.suicide=true;burst(e.x,e.y,t.color,true);}
+ if(e.id===47){
+   e.cd=t.cd;
+   hurt(player,Math.max(.5,t.damage-s.armor),t.color);
+   e.hp=0;e.suicide=true;burst(e.x,e.y,t.color,true);return;
+ }
+ if(e.aiming||elapsed<aimNext||enemyAims.length>=MAX_AIMS)return;
+ const x=player.x,y=player.y;
+ e.aiming=true;e.ori=Math.atan2(y-e.y,x-e.x);e.cd=AIM_TIME+t.cd;aimNext=elapsed+AIM_GAP;
+ enemyAims.push({e,x,y,at:elapsed+AIM_TIME,color:t.color,damage:Math.max(.5,(t.damage-s.armor)*s.size)*(t.hits||1)});
+}
+function resolveEnemyAims(){
+ enemyAims=enemyAims.filter(a=>{
+   if(a.e.hp<=0||(a.e.id===71&&a.e.despawned)){a.e.aiming=false;return false;}
+   if(elapsed<a.at)return true;
+   a.e.aiming=false;
+   impactZones.push({x:a.x,y:a.y,fromX:a.e.x,fromY:a.e.y,until:elapsed+.20});
+   if(distance(player,a)<=AIM_RADIUS*AIM_RADIUS)hurt(player,a.damage,a.color);
+   return false;
+ });
+ impactZones=impactZones.filter(a=>elapsed<a.until);
 }
 function step(dt){
  elapsed+=dt;if(elapsed>=TOTAL){elapsed=TOTAL;finish(true);return;}
@@ -259,6 +277,7 @@ function step(dt){
    beam(p,target,s.color,false);hurt(target,damage(target),s.color);
    if(selected===1){let from=target;const struck=new Set([target]);for(const r of [1/3,1/9]){let close=82**2, next=null;for(const e of enemies){const d=distance(from,e);if(e.hp>0&&!struck.has(e)&&d<close){close=d;next=e;}}if(!next)break;beam(from,next,s.color,false);hurt(next,damage(next,r),s.color);struck.add(next);from=next;}}
  }
+ resolveEnemyAims();
  for(const e of enemies) if(e.hp>0&&n>=20&&e.cd<=0&&types[e.id].cd&&(!e.goal||e.route===-1||Math.hypot(e.x-e.goal[0],e.y-e.goal[1])<9))fireEnemy(e,types[e.id],s);
  let refill=[],points=0; enemies=enemies.filter(e=>{if(e.hp>0)return true;if(!e.suicide)points+=types[e.id].score;refill.push(e.id);return false;}); if(points)reward(points);for(const id of refill)spawn(id,1,1);
  fx=fx.filter(e=>(e.age+=dt)<e.ttl);impacts=impacts.filter(e=>(e.age+=dt)<.24);particles=particles.filter(e=>{e.x+=e.vx*dt;e.y+=e.vy*dt;return(e.life-=dt)>0;});
@@ -329,6 +348,25 @@ function cacheField(){
  fieldCache.width=w;fieldCache.height=h;field.imageSmoothingQuality='high';
  field.drawImage(art,0,0,w,h);artSrc=art.currentSrc;
 }
+function paintEnemyZones(){
+ c.save();
+ for(const a of [...enemyAims,...impactZones]){
+   const x=sx(a.x),y=sy(a.y),r=AIM_RADIUS*S;
+   if(x<-r||x>W+r||y<-r||y>H+r)continue;
+   const landed='until' in a, progress=landed?1:clamp(1-(a.at-elapsed)/AIM_TIME,0,1);
+   c.globalAlpha=landed?clamp((a.until-elapsed)/.20,0,1):1;
+   if(landed){c.beginPath();c.moveTo(sx(a.fromX),sy(a.fromY));c.lineTo(x,y);c.lineWidth=2.4;c.strokeStyle='#ffbb85';c.stroke();}
+   c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=landed?'#ff964ba8':'#e6543548';c.fill();
+   c.lineWidth=3.6;c.strokeStyle='#2d1014';c.stroke();
+   c.lineWidth=1.7;c.strokeStyle='#ffc064';c.stroke();
+   if(!landed){
+     c.beginPath();c.arc(x,y,r, -Math.PI/2, -Math.PI/2+progress*Math.PI*2);
+     c.lineWidth=3.25;c.strokeStyle='#fff1bf';c.stroke();
+     c.beginPath();c.moveTo(x-3,y);c.lineTo(x+3,y);c.moveTo(x,y-3);c.lineTo(x,y+3);c.stroke();
+   }
+ }
+ c.restore();
+}
 function paint(){
  if(backdropH!==H){backdropH=H;backgroundCache.width=W;backgroundCache.height=H;const g=bg.createRadialGradient(W*.65,H*.28,8,W*.53,H*.44,H*.9);g.addColorStop(0,'#303f54');g.addColorStop(.47,'#182332');g.addColorStop(1,'#070a11');bg.fillStyle=g;bg.fillRect(0,0,W,H);}
  c.drawImage(backgroundCache,0,0);
@@ -347,6 +385,7 @@ function paint(){
  for(const e of enemies)if(e.id!==71)aircraft(e,false);
  for(const e of enemies)if(e.id===71)aircraft(e,false);
  if(player.hp>0)aircraft(player,true);
+ paintEnemyZones();
  const fxTiles=sheetSamples.get(v2Fx);
  c.lineCap='round';
  for(const f of fx){
