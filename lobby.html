@@ -29,7 +29,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,7vw,76px);line-height:1.02;letter-sp
 @media(max-width:580px){.wrap{width:calc(100% - 28px)}.hero{padding:36px 0 27px}.top .wrap{min-height:54px}.terminal{font-size:10px}.art{height:125px}.card h3{font-size:21px}.more{margin-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 
-.hero{margin:27px 0 24px;min-height:264px;border:1px solid #466479;border-radius:15px;overflow:hidden;padding:46px 35px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#101a27 0%,#101a27eb 34%,#101a276a 66%,#09111b24 100%),url('./rtd-arena.webp') 58% 35%/cover no-repeat,#162638;box-shadow:0 18px 44px #0005}
+.hero{margin:27px 0 24px;min-height:264px;border:1px solid #466479;border-radius:15px;overflow:hidden;padding:46px 35px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#101a27 0%,#101a27eb 34%,#101a276a 66%,#09111b24 100%),url('./rtd-v2-deck.webp') 58% 35%/cover no-repeat,#162638;box-shadow:0 18px 44px #0005}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,#bfe2ea09 3px 4px)}
 .hero h1{text-shadow:0 3px 14px #080d17}.hero p:last-child{color:#d0dae5;max-width:400px}
 .art{height:auto;aspect-ratio:1.85;isolation:isolate}.art img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0}.art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e162458,transparent 65%);pointer-events:none}.numcard{z-index:1}
@@ -37,28 +37,36 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,7vw,76px);line-height:1.02;letter-sp
 .card:hover .numcard,.card:focus-visible .numcard{color:var(--gold);border-color:var(--gold)}
 .copy{padding:18px}.desc,.hero p:last-child,.more{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}.section .num{color:#b4c4d7}
 @media(max-width:580px){.hero{min-height:210px;margin:15px 0 22px;padding:25px 19px;background-position:57% 39%}.hero p:last-child{font-size:14px}.copy{padding:15px}.art{aspect-ratio:2.2}}
-.classic-feature{z-index:1;position:absolute;width:clamp(86px,37%,130px);aspect-ratio:1;right:10%;bottom:5%;background-repeat:no-repeat;background-size:300% 200%;filter:drop-shadow(0 8px 5px #01060bb0);pointer-events:none}
-.classic-rtd{background-image:url('./rtd-hd-units.webp');background-position:0 0}
-.classic-flight{background-image:url('./flower-hd-sprites.webp');background-position:0 0;transform:rotate(152deg);right:14%;bottom:9%}
+/* Keep real in-game art as the preview, with readable title cards on phones. */
+.hero .eyebrow{color:#8ef7d8}.hero{border-color:#55758b}
+.hero p:last-child{margin-top:13px}
+.numcard{border-radius:6px;top:14px}
+.preview{z-index:1;position:absolute;width:clamp(82px,43%,148px);height:unset;aspect-ratio:1;right:11%;bottom:1%;filter:drop-shadow(0 8px 6px #01060bc0);pointer-events:none}
+.art img.preview{position:absolute;inset:auto 8% 0 auto;width:clamp(82px,43%,148px);height:auto;aspect-ratio:1;object-fit:contain}
+.art img.preview-flight{transform:rotate(27deg);right:10%;bottom:7%}
+.card[data-mode="maple"]{border-top-color:#d9c988}.card[data-mode="rtd"]{border-top-color:#9dbffb}.card[data-mode="flower"]{border-top-color:#d4a5f2}
+.card .desc{line-height:1.45}.go>span:first-child{padding-block:4px}.best{max-width:52%;text-align:right}
+.device{margin-top:8px;color:#a4b3c6;font:650 12px/1.4 system-ui,sans-serif}
+@media(max-width:580px){.hero{min-height:169px}.art{aspect-ratio:2.55}.games{gap:14px}.card h3{font-size:21px}.hero h1{font-size:43px}.more{line-height:1.45}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><span class="logo"><svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><rect x="1" y="1" width="25" height="25" rx="5" fill="#273d50" stroke="#66788a"/><path d="M8 8h3v3h3v3h3v3h-3v-3h-3v-3H8z" fill="#8ce4c3"/><path d="M16 9h3v3h-3zM8 17h3v3H8z" fill="#ffcf7b"/></svg>방구석 오락실</span><span class="terminal">모바일 · PC</span></div></header>
 <main class="wrap">
-<section class="hero"><p class="eyebrow">CUSTOM MAP LOBBY</p><h1>오늘은 뭐 할까?</h1><p>게임을 골라 바로 플레이하세요.</p></section>
+<section class="hero"><p class="eyebrow">CUSTOM MAP LOBBY</p><h1>오늘은 뭐 할까?</h1><p>디펜스부터 탄막 생존까지. 게임을 골라 바로 시작하세요.</p></section>
 <section aria-labelledby="game-list"><div class="section"><h2 id="game-list">게임 선택</h2><span class="num">03 AVAILABLE</span></div>
 <div class="games">
-<a class="card" href="./index.html" aria-label="방구석 운빨 디펜스 플레이">
-<div class="art"><img src="./defense-arena.webp" alt="" loading="lazy" decoding="async"><span class="num numcard">MAP 01</span></div>
+<a class="card" data-mode="maple" href="./index.html" aria-label="방구석 운빨 디펜스 플레이">
+<div class="art"><img src="./maple-v2-arena.webp" alt="" decoding="async"><img class="preview" src="./maple-v2-preview.webp" alt="" decoding="async"><span class="num numcard">MAP 01</span></div>
 <div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">디펜스</span></div><div><h3>방구석 운빨 디펜스</h3><p class="desc">유닛을 뽑고 강화해서 101라운드 시그너스까지 막아내세요.</p></div><div class="go"><span>플레이 →</span><span class="best" id="defense-best" hidden></span></div></div>
 </a>
-<a class="card" href="./random-tower.html?build=184-classic" aria-label="랜덤 타워 디펜스 플레이">
-<div class="art"><img src="./rtd-arena.webp" alt="" loading="lazy" decoding="async"><span class="classic-feature classic-rtd" aria-hidden="true"></span><span class="num numcard">MAP 02</span></div>
-<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">타워 배치</span></div><div><h3>랜덤 타워 디펜스 1.84</h3><p class="desc">타워를 뽑고 같은 타워끼리 합성해 40라운드에 도전하세요.</p></div><div class="go"><span>플레이 →</span></div></div>
+<a class="card" data-mode="rtd" href="./random-tower.html?build=184-classic" aria-label="랜덤 타워 디펜스 플레이">
+<div class="art"><img src="./rtd-v2-deck.webp" alt="" decoding="async"><img class="preview" src="./rtd-v2-preview.webp" alt="" decoding="async"><span class="num numcard">MAP 02</span></div>
+<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">타워 배치</span></div><div><h3>랜덤 타워 디펜스 1.84</h3><p class="desc">타워를 뽑고 같은 타워끼리 합성해 40라운드에 도전하세요.</p></div><div class="go"><span>플레이 →</span><span class="best" id="rtd-best" hidden></span></div></div>
 </a>
-<a class="card" href="./falling-stars.html?build=flower-orbit" aria-label="하떨별 플레이">
-<div class="art"><img src="./flower-arena.webp" alt="" loading="lazy" decoding="async"><span class="classic-feature classic-flight" aria-hidden="true"></span><span class="num numcard">MAP 03</span></div>
-<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">비행 생존</span></div><div><h3>하떨별 Flower</h3><p class="desc">기체를 골라 미네랄을 모으고, 적 편대를 피해 제한 시간까지 살아남으세요.</p></div><div class="go"><span>플레이 →</span></div></div>
+<a class="card" data-mode="flower" href="./falling-stars.html?build=flower-orbit" aria-label="하떨별 플레이">
+<div class="art"><img src="./stars-v2-arena.webp" alt="" decoding="async"><img class="preview preview-flight" src="./stars-v2-pilot-0.webp" alt="" decoding="async"><span class="num numcard">MAP 03</span></div>
+<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">비행 생존</span></div><div><h3>하떨별 Flower</h3><p class="desc">기체를 골라 미네랄을 모으고, 적 편대를 피해 제한 시간까지 살아남으세요.</p></div><div class="go"><span>플레이 →</span><span class="best" id="flower-best" hidden></span></div></div>
 </a>
 </div>
 <p class="more">설치 없이 플레이할 수 있어요. 최고 기록은 이 브라우저에 저장됩니다. 랜타디와 하떨별은 스타 유즈맵을 바탕으로 만든 1인용 웹판입니다.</p>
@@ -66,6 +74,13 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,7vw,76px);line-height:1.02;letter-sp
 <footer class="foot">BANGGUSEOK ARCADE</footer>
 </main>
 <script>
-try{const n=Number(localStorage.getItem("firefly-72-best"));if(Number.isInteger(n)&&n>0){const el=document.getElementById("defense-best");el.textContent="최고 "+n+"라운드";el.hidden=false}}catch{}
+for(const [id,key,unit] of [
+ ["defense-best","firefly-72-best","라운드"],["rtd-best","arcade-rtd184-best","라운드"],
+ ["flower-best","arcade-flower-best-v2","XP"]
+]){
+ try{const n=Number(localStorage.getItem(key));if(Number.isInteger(n)&&n>0){
+  const el=document.getElementById(id);el.textContent="최고 "+n.toLocaleString("ko-KR")+" "+unit;el.hidden=false;
+ }}catch{}
+}
 </script>
 </body></html>
