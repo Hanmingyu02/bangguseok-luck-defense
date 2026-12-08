@@ -2,85 +2,112 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101826">
-<title>방구석 오락실 | 유즈맵 로비</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111a18">
+<title>방구석 오락실 | 유즈맵 관제소</title>
+<link rel="stylesheet" href="./rts-console.css">
 <style>
-:root{color-scheme:dark;--ink:#f8f1df;--muted:#b5bfcf;--low:#8190a6;--bg:#101826;--panel:#182536;--edge:#3a4a62;--gold:#ffcf7b;--mint:#8ce4c3}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 73% 14%,#1e3745 0,transparent 43%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
-a{color:inherit}a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
-.wrap{width:min(1080px,calc(100% - 48px));margin-inline:auto}
-.top{border-bottom:1px solid #8295ac36}
-.top .wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em}
-.logo svg{flex:none}.terminal,.eyebrow,.tag,.num,.foot{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.08em}
-.terminal{color:var(--mint);display:flex;align-items:center;gap:6px}.terminal:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
-.hero{padding:64px 0 39px}.eyebrow{color:var(--mint);margin:0 0 12px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,7vw,76px);line-height:1.02;letter-spacing:-.085em}.hero p:last-child{color:var(--muted);margin-top:18px}
-.section{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 0 14px;border-bottom:1px solid var(--edge);margin:0 0 19px}.section h2{font-size:19px;letter-spacing:-.04em}.section .num{color:var(--low)}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.card{overflow:hidden;background:var(--panel);border:1px solid var(--edge);border-radius:13px;min-width:0;text-decoration:none;display:flex;flex-direction:column;transition:border-color .16s,transform .16s}
-.card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.art{height:145px;background:#132d32;position:relative;overflow:hidden}.art svg{width:100%;height:100%;display:block}.numcard{position:absolute;left:14px;top:12px;padding:3px 7px;border:1px solid #79c6b5;background:#10292b;color:var(--mint)}
-.copy{padding:16px;flex:1;display:flex;flex-direction:column;gap:10px}
-.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{color:#bdcad8;background:#233347;border:1px solid #42536b;padding:4px 7px;border-radius:4px}
-.card h3{font-size:23px;letter-spacing:-.055em}.desc{color:var(--muted);font-size:14px}.go{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--edge);padding-top:12px;margin-top:auto;min-height:44px;color:var(--gold);font-weight:800}.best{font-size:12px;color:var(--muted);font-weight:600}
-.more{margin:19px 0 48px;padding:13px 0;color:var(--muted);font-size:14px}.foot{border-top:1px solid var(--edge);color:var(--low);padding:15px 0 24px}
-@media(max-width:580px){.wrap{width:calc(100% - 28px)}.hero{padding:36px 0 27px}.top .wrap{min-height:54px}.terminal{font-size:10px}.art{height:125px}.card h3{font-size:21px}.more{margin-bottom:28px}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
-
-.hero{margin:27px 0 24px;min-height:264px;border:1px solid #466479;border-radius:15px;overflow:hidden;padding:46px 35px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#101a27 0%,#101a27eb 34%,#101a276a 66%,#09111b24 100%),url('./rtd-v2-deck.webp') 58% 35%/cover no-repeat,#162638;box-shadow:0 18px 44px #0005}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,#bfe2ea09 3px 4px)}
-.hero h1{text-shadow:0 3px 14px #080d17}.hero p:last-child{color:#d0dae5;max-width:400px}
-.art{height:auto;aspect-ratio:1.85;isolation:isolate}.art img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0}.art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0e162458,transparent 65%);pointer-events:none}.numcard{z-index:1}
-.card{background:linear-gradient(145deg,#23334b,#172334 60%);box-shadow:0 10px 25px #0003}
-.card:hover .numcard,.card:focus-visible .numcard{color:var(--gold);border-color:var(--gold)}
-.copy{padding:18px}.desc,.hero p:last-child,.more{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}.section .num{color:#b4c4d7}
-@media(max-width:580px){.hero{min-height:210px;margin:15px 0 22px;padding:25px 19px;background-position:57% 39%}.hero p:last-child{font-size:14px}.copy{padding:15px}.art{aspect-ratio:2.2}}
-/* Keep real in-game art as the preview, with readable title cards on phones. */
-.hero .eyebrow{color:#8ef7d8}.hero{border-color:#55758b}
-.hero p:last-child{margin-top:13px}
-.numcard{border-radius:6px;top:14px}
-.preview{z-index:1;position:absolute;width:clamp(82px,43%,148px);height:unset;aspect-ratio:1;right:11%;bottom:1%;filter:drop-shadow(0 8px 6px #01060bc0);pointer-events:none}
-.art img.preview{position:absolute;inset:auto 8% 0 auto;width:clamp(82px,43%,148px);height:auto;aspect-ratio:1;object-fit:contain}
-.art img.preview-flight{transform:rotate(27deg);right:10%;bottom:7%}
-.card[data-mode="maple"]{border-top-color:#d9c988}.card[data-mode="rtd"]{border-top-color:#9dbffb}.card[data-mode="flower"]{border-top-color:#d4a5f2}
-.card .desc{line-height:1.45}.go>span:first-child{padding-block:4px}.best{max-width:52%;text-align:right}
-.device{margin-top:8px;color:#a4b3c6;font:650 12px/1.4 system-ui,sans-serif}
-@media(max-width:580px){.hero{min-height:169px}.art{aspect-ratio:2.55}.games{gap:14px}.card h3{font-size:21px}.hero h1{font-size:43px}.more{line-height:1.45}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,"Malgun Gothic",sans-serif}.wrap{width:min(1080px,calc(100% - 30px));margin:auto}
+a{color:inherit}h1,h2,h3,p,figure{margin:0}.bar-row{height:57px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:850;letter-spacing:-.03em}.logo svg{flex:none}
+.mono,.eyebrow,.badge,.terminal,.num,.sector{font:750 11px/1.35 var(--rts-mono);letter-spacing:.1em}
+.terminal{color:var(--rts-accent);white-space:nowrap}.terminal::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:#adf278;box-shadow:0 0 12px #8def4e}
+main{padding:22px 0 34px}
+.hero{border:1px solid #73816b;border-top-color:#a4aa8b;box-shadow:var(--rts-in),0 0 0 2px #050a08;position:relative;display:flex;align-items:end;justify-content:space-between;gap:20px;padding:19px 22px;margin-bottom:13px;background:linear-gradient(110deg,#182820,#1c2a2440 82%),var(--rts-metal);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#abc8b20f 3px 4px);z-index:0}
+.hero>div,.hero>.terminal{position:relative;z-index:1}.hero h1{font-size:clamp(28px,5.3vw,49px);letter-spacing:-.065em;line-height:1.1}
+.hero p:last-child{color:#b6c9ac;margin-top:7px;font-size:14px}
+.eyebrow{color:#b4ea85;margin-bottom:9px}
+.console-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:12px}
+.maplist,.mission{min-width:0;border:1px solid #7b8872;background:var(--rts-metal);box-shadow:var(--rts-in),0 0 0 2px #050a08}
+.winhead{min-height:31px;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(#546457,#282f29 55%,#303d33);border-bottom:1px solid #7a8c76;box-shadow:inset 0 1px #bbcdb057}
+.winhead h2{font-size:14px;letter-spacing:.01em;color:#edf4d6;text-shadow:0 1px #070d09}.winhead .num{color:#d6e1b4;white-space:nowrap}
+.games{padding:8px;display:grid;gap:7px}.card{position:relative;display:grid;align-items:center;grid-template-columns:112px minmax(0,1fr) auto;gap:11px;min-height:108px;text-decoration:none;background:linear-gradient(100deg,#2c3932,#19241f);border:1px solid #606d5e;box-shadow:var(--rts-out);padding:5px 9px 5px 5px}
+.card[data-mode=maple]{--team:#acf175}.card[data-mode=rtd]{--team:#efd078}.card[data-mode=flower]{--team:#8cdfff}
+.card:hover,.card.is-active,.card:focus-visible{border-color:var(--team);background:linear-gradient(110deg,#415645,#23332a)}
+.card::after{content:"";position:absolute;inset:1px auto 1px 1px;width:2px;background:var(--team);opacity:.8}
+.art{position:relative;overflow:hidden;height:89px;border:1px solid #748070;isolation:isolate;background:#0e1817}
+.art .terrain,.mission-art .terrain{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.art .ship,.mission-art .ship{position:absolute;bottom:0;right:8%;width:66%;height:94%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 3px 1px #050a10);image-rendering:pixelated}
+.card .ship{right:4%}
+.art:after,.mission-art:after{z-index:2;position:absolute;inset:0;content:"";background:repeating-linear-gradient(transparent 0 3px,#07100d30 3px 4px);pointer-events:none}
+.badge{position:absolute;left:4px;top:4px;padding:3px;color:var(--team);background:#101915;z-index:3;border:1px solid currentColor}
+.copy{min-width:0}.copy h3{font-size:clamp(16px,2.3vw,21px);letter-spacing:-.052em;line-height:1.18;color:#f1f1d8}
+.copy .desc{color:#c1cbb6;font-size:12px;margin-top:5px;overflow-wrap:anywhere;word-break:keep-all}
+.copy .best{display:block;color:var(--team);font:700 10px/1.35 var(--rts-mono);margin-top:5px}
+.row-play{color:var(--team);font-size:14px;font-weight:900;white-space:nowrap;text-shadow:0 1px #151c17}
+.mission{display:flex;flex-direction:column}.mission-art{position:relative;height:clamp(160px,22vw,210px);margin:8px;border:1px solid #657762;box-shadow:var(--rts-in);isolation:isolate;overflow:hidden;background:#0a1713}
+.mission-art .ship{width:42%;right:12%;bottom:2%;height:88%}.mission-art .ship.flight{transform:rotate(18deg)}
+.mission-art .sector{position:absolute;top:7px;left:7px;color:var(--rts-accent);background:#0e1913e8;border:1px solid #6ea56b;z-index:3;padding:4px 6px}
+.mission-info{margin:0 8px 8px;border:1px solid #596953;background:#111c18;box-shadow:var(--rts-in);padding:10px;min-height:82px}
+.mission-info h3{color:#edf1d3;font-size:19px;letter-spacing:-.04em}.mission-info p{font-size:13px;color:#c2d1b8;margin-top:4px;word-break:keep-all}
+.play-go{margin:auto 8px 8px;display:flex;align-items:center;justify-content:center;min-height:47px;padding:7px 11px;text-decoration:none;border:1px solid;font-weight:850;box-shadow:var(--rts-out);transition:filter .16s}
+.foot{margin-top:15px;padding:8px 0;border-top:1px solid #677561;color:#a3b3a1;line-height:1.45}.foot p{font-size:12px}.foot .num{color:#b1c78d;margin-top:5px}
+@media(max-width:690px){
+ .wrap{width:calc(100% - 20px)}.bar-row{height:44px}.logo{font-size:16px}.terminal{font-size:9px}
+ main{padding-top:12px}.hero{padding:12px;margin-bottom:10px}.hero p:last-child{font-size:12px}.hero>.terminal{display:none}
+ .console-grid{grid-template-columns:minmax(0,1fr);gap:9px}.card{grid-template-columns:84px minmax(0,1fr) auto;gap:8px;padding-right:7px;min-height:90px}
+ .art{height:74px}.copy .desc{font-size:11px}.row-play{font-size:12px}.mission{display:none}
+}
 </style>
 </head>
-<body>
-<header class="top"><div class="wrap"><span class="logo"><svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><rect x="1" y="1" width="25" height="25" rx="5" fill="#273d50" stroke="#66788a"/><path d="M8 8h3v3h3v3h3v3h-3v-3h-3v-3H8z" fill="#8ce4c3"/><path d="M16 9h3v3h-3zM8 17h3v3H8z" fill="#ffcf7b"/></svg>방구석 오락실</span><span class="terminal">모바일 · PC</span></div></header>
+<body class="rts-page rts-lobby">
+<header class="top"><div class="wrap bar-row"><div class="logo"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2z" fill="#223328" stroke="#8fa379"/><path d="M6 6h4v4H6zm8 0h4v4h-4zM6 14h4v4H6zm8 0h4v4h-4z" fill="#b4e884"/><path d="M10 10h4v4h-4z" fill="#f4d38b"/></svg>방구석 오락실</div><span class="terminal">LOCAL CONSOLE</span></div></header>
 <main class="wrap">
-<section class="hero"><p class="eyebrow">CUSTOM MAP LOBBY</p><h1>오늘은 뭐 할까?</h1><p>디펜스부터 탄막 생존까지. 게임을 골라 바로 시작하세요.</p></section>
-<section aria-labelledby="game-list"><div class="section"><h2 id="game-list">게임 선택</h2><span class="num">03 AVAILABLE</span></div>
+<section class="hero"><div><p class="eyebrow">CUSTOM MAP TERMINAL</p><h1>유즈맵 관제소</h1><p>전장 3개 · PC / 모바일 · 설치 없이 플레이</p></div><p class="terminal">통신 연결 정상</p></section>
+<div class="console-grid">
+<section class="maplist" aria-labelledby="game-list"><div class="winhead"><h2 id="game-list">전장 목록</h2><span class="num">MAPS / 03</span></div>
 <div class="games">
-<a class="card" data-mode="maple" href="./index.html" aria-label="방구석 운빨 디펜스 플레이">
-<div class="art"><img src="./maple-v2-arena.webp" alt="" decoding="async"><img class="preview" src="./maple-v2-preview.webp" alt="" decoding="async"><span class="num numcard">MAP 01</span></div>
-<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">디펜스</span></div><div><h3>방구석 운빨 디펜스</h3><p class="desc">유닛을 뽑고 강화해서 101라운드 시그너스까지 막아내세요.</p></div><div class="go"><span>플레이 →</span><span class="best" id="defense-best" hidden></span></div></div>
+<a class="card is-active" data-mode="maple" href="./index.html?v=classic-rts" aria-label="방구석 운빨 디펜스 플레이">
+<div class="art"><img class="terrain" src="./rts-maple-terrain.webp" alt="" decoding="async"><img class="ship" src="./maple-v2-preview.webp" alt="" decoding="async"><span class="badge">01</span></div>
+<div class="copy"><h3>방구석 운빨 디펜스</h3><p class="desc">소환·강화로 101라운드를 지켜라</p><span class="best" id="defense-best" hidden></span></div><span class="row-play" aria-hidden="true">▶</span>
 </a>
-<a class="card" data-mode="rtd" href="./random-tower.html?build=184-classic" aria-label="랜덤 타워 디펜스 플레이">
-<div class="art"><img src="./rtd-v2-deck.webp" alt="" decoding="async"><img class="preview" src="./rtd-v2-preview.webp" alt="" decoding="async"><span class="num numcard">MAP 02</span></div>
-<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">타워 배치</span></div><div><h3>랜덤 타워 디펜스 1.84</h3><p class="desc">타워를 뽑고 같은 타워끼리 합성해 40라운드에 도전하세요.</p></div><div class="go"><span>플레이 →</span><span class="best" id="rtd-best" hidden></span></div></div>
+<a class="card" data-mode="rtd" href="./random-tower.html?build=184-classic&amp;v=classic-rts" aria-label="랜덤 타워 디펜스 플레이">
+<div class="art"><img class="terrain" src="./rts-rtd-terrain.webp" alt="" decoding="async"><img class="ship" src="./rtd-v2-preview.webp" alt="" decoding="async"><span class="badge">02</span></div>
+<div class="copy"><h3>랜덤 타워 디펜스 1.84</h3><p class="desc">타워를 건설하고 합성해 40라운드에 도전</p><span class="best" id="rtd-best" hidden></span></div><span class="row-play" aria-hidden="true">▶</span>
 </a>
-<a class="card" data-mode="flower" href="./falling-stars.html?build=flower-orbit" aria-label="하떨별 플레이">
-<div class="art"><img src="./stars-v2-arena.webp" alt="" decoding="async"><img class="preview preview-flight" src="./stars-v2-pilot-0.webp" alt="" decoding="async"><span class="num numcard">MAP 03</span></div>
-<div class="copy"><div class="tags"><span class="tag">혼자 플레이</span><span class="tag">비행 생존</span></div><div><h3>하떨별 Flower</h3><p class="desc">기체를 골라 미네랄을 모으고, 적 편대를 피해 제한 시간까지 살아남으세요.</p></div><div class="go"><span>플레이 →</span><span class="best" id="flower-best" hidden></span></div></div>
+<a class="card" data-mode="flower" href="./falling-stars.html?build=flower-orbit&amp;v=classic-rts" aria-label="하떨별 플레이">
+<div class="art"><img class="terrain" src="./rts-stars-terrain.webp" alt="" decoding="async"><img class="ship" src="./stars-v2-pilot-0.webp" alt="" decoding="async"><span class="badge">03</span></div>
+<div class="copy"><h3>하떨별 Flower</h3><p class="desc">기체를 골라 적 편대를 피해 생존</p><span class="best" id="flower-best" hidden></span></div><span class="row-play" aria-hidden="true">▶</span>
 </a>
+</div></section>
+<aside class="mission" aria-labelledby="mission-title"><div class="winhead"><h2 id="mission-title">작전 브리핑</h2><span class="num" id="mission-mode">DEFENSE / 7.2</span></div>
+<figure class="mission-art"><img class="terrain" id="mission-terrain" src="./rts-maple-terrain.webp" alt=""><img class="ship" id="mission-ship" src="./maple-v2-preview.webp" alt=""><figcaption class="sector" id="mission-sector">MAP 01 / 달이끼 숲길</figcaption></figure>
+<div class="mission-info"><h3 id="mission-name">방구석 운빨 디펜스</h3><p id="mission-desc">유닛을 소환해 길목을 막고, 자원을 모아 병력을 강화하세요.</p></div>
+<a class="play-go button-like" id="mission-go" href="./index.html?v=classic-rts">▶ 이 전장 플레이</a>
+</aside>
 </div>
-<p class="more">설치 없이 플레이할 수 있어요. 최고 기록은 이 브라우저에 저장됩니다. 랜타디와 하떨별은 스타 유즈맵을 바탕으로 만든 1인용 웹판입니다.</p>
-</section>
-<footer class="foot">BANGGUSEOK ARCADE</footer>
+<footer class="foot"><p>세 게임은 유즈맵을 바탕으로 재구성한 1인용 웹판입니다. 최고 기록은 이 브라우저에 저장됩니다.</p><p class="num">BANGGUSEOK ARCADE / CUSTOM SCENARIO</p></footer>
 </main>
 <script>
+const maps={
+ maple:['DEFENSE / 7.2','MAP 01 / 달이끼 숲길','유닛을 소환해 길목을 막고, 자원을 모아 병력을 강화하세요.'],
+ rtd:['NORMAL / 1.84','MAP 02 / 황야 방어선','빈 칸에 랜덤 타워를 짓고 같은 종류끼리 합성하세요.'],
+ flower:['SURVIVAL / FLOWER','MAP 03 / 궤도 정거장','세 기체 중 하나로 출격해 미네랄을 모으고 끝까지 살아남으세요.']
+};
+const cards=[...document.querySelectorAll('.card')], get=id=>document.getElementById(id);
+function inspectCard(a){
+ const [mode,sector,desc]=maps[a.dataset.mode];
+ cards.forEach(c=>c.classList.toggle('is-active',c===a));
+ get('mission-mode').textContent=mode;get('mission-sector').textContent=sector;get('mission-desc').textContent=desc;
+ get('mission-name').textContent=a.querySelector('h3').textContent;
+ get('mission-go').href=a.href;
+ get('mission-terrain').src=a.querySelector('.terrain').src;
+ const ship=get('mission-ship');ship.src=a.querySelector('.ship').src;ship.classList.toggle('flight',a.dataset.mode==='flower');
+}
+for(const [n,a] of cards.entries()) {
+ a.addEventListener('mouseenter',()=>inspectCard(a));
+ a.addEventListener('focus',()=>inspectCard(a));
+ a.addEventListener('keydown',e=>{
+   const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
+   if(d){e.preventDefault();cards[(n+d+cards.length)%cards.length].focus();}
+ });
+}
 for(const [id,key,unit] of [
- ["defense-best","firefly-72-best","라운드"],["rtd-best","arcade-rtd184-best","라운드"],
- ["flower-best","arcade-flower-best-v2","XP"]
+ ['defense-best','firefly-72-best','라운드'],['rtd-best','arcade-rtd184-best','라운드'],['flower-best','arcade-flower-best-v2','XP']
 ]){
- try{const n=Number(localStorage.getItem(key));if(Number.isInteger(n)&&n>0){
-  const el=document.getElementById(id);el.textContent="최고 "+n.toLocaleString("ko-KR")+" "+unit;el.hidden=false;
- }}catch{}
+ try{const n=Number(localStorage.getItem(key));if(Number.isInteger(n)&&n>0){get(id).textContent='최고 '+n.toLocaleString('ko-KR')+' '+unit;get(id).hidden=false;}}catch{}
 }
 </script>
-</body></html>
+</body>
+</html>

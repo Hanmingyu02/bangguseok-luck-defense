@@ -19,7 +19,7 @@ main{padding:20px 0 32px}h1,h2,p{margin:0}h1{font-size:clamp(27px,5vw,45px);lett
 body{background:radial-gradient(ellipse at 45% -200px,#465244 0,rgba(29,40,37,.65) 36%,transparent 72%),linear-gradient(125deg,#121c1c,#0b1216 65%);background-attachment:fixed}
 header{background:linear-gradient(180deg,#24302b,#121918);border-color:#4f5b4c;box-shadow:0 2px 7px #040a0a80}
 header .wrap{min-height:48px}header a{color:#bfd9bd}
-.hero{border-radius:2px;border:1px solid #657269;background:linear-gradient(90deg,#141d1dfb 4%,#1a2624e7 44%,#1a26242c 100%),url('./rtd-v2-deck.webp') center center/cover,#26382e;box-shadow:inset 0 0 0 2px #121a17,0 8px 16px #0609099a}
+.hero{border-radius:2px;border:1px solid #657269;background:linear-gradient(90deg,#141d1dfb 4%,#1a2624e7 44%,#1a26242c 100%),var(--rtd-hero-art,url('./rtd-v2-deck.webp')) center center/cover,#26382e;box-shadow:inset 0 0 0 2px #121a17,0 8px 16px #0609099a}
 .hero::after{border-left:3px solid #adb967}
 .hero h1{color:#f0efd7;text-shadow:0 1px 3px #060c0e}
 .hero .mode{color:#c6da94;letter-spacing:.14em}
@@ -64,9 +64,33 @@ header .wrap{min-height:48px}header a{color:#bfd9bd}
 @media(max-width:950px) and (max-height:580px) and (orientation:landscape){
  .wrap{width:min(920px,calc(100% - 24px))}.layout{grid-template-columns:minmax(0,1fr) minmax(225px,.72fr);gap:8px}.board{max-width:min(100%,78svh)}
 }
+
+/* RTD tactical command deck: fixed map / selected-unit portrait / wave clock. */
+.rtd-deck{display:grid;grid-template-columns:81px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:4px;margin-top:6px;background:#111718;padding:4px;border:2px solid;border-color:#76634b #221a14 #171513 #695849;box-shadow:inset 0 0 0 1px #0b0c0c}
+.rtd-radar-box{grid-row:span 2;align-self:stretch;display:grid;grid-template-rows:12px minmax(0,1fr) 3px;gap:3px;padding:3px;background:#070c0b;min-width:0;border:1px solid #625747;box-shadow:inset 0 0 0 1px #0e1615}
+.rtd-radar-box span{font:700 8px/12px var(--mono);letter-spacing:.11em;color:#b4c783;white-space:nowrap;text-align:center}
+#tacticalMap{position:static;inset:auto;display:block;width:min(100%,68px);height:auto;aspect-ratio:1;margin:auto;image-rendering:pixelated;box-shadow:0 0 0 1px #426654}
+.rtd-radar-lights{border:0;background:repeating-linear-gradient(90deg,#86ac61 0 2px,transparent 2px 5px,#435e3e 5px 7px,transparent 7px 13px);margin-inline:4px;opacity:.8}
+.rtd-deck .roundline,.rtd-deck .target-readout{margin:0}
+.rtd-deck .roundline{font-size:11px;line-height:1.1;padding:4px 6px 5px;background:#050b09;border-color:#37453e;border-radius:0;min-width:0}
+.rtd-deck .roundline progress{--seg:7px;height:6px;margin-top:4px;appearance:none;border:0;background:#1c2119}
+.rtd-deck progress::-webkit-progress-bar{background:#20271e}
+.rtd-deck progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#a4cf66 0 5px,#20301a 5px 7px)}
+.rtd-deck progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,#a4cf66 0 5px,#20301a 5px 7px)}
+.rtd-deck .target-readout{min-width:0;border-radius:0;border-color:#56483b;background:linear-gradient(180deg,#181c1b,#101614);margin:0}
+.rtd-deck .readout-icon{image-rendering:pixelated}
+.rtd-command-head{color:#c6ab83;font:700 10px/1.4 var(--mono);letter-spacing:.13em;border-bottom:1px solid #655442;padding:0 0 4px;display:flex;gap:6px;justify-content:space-between}
+.rtd-command-head b{font-weight:800;color:#95bb77}
+.rtd-keyed button[data-key]{position:relative}
+@media(hover:hover) and (pointer:fine){.rtd-keyed button[data-key]{padding-right:28px}.rtd-keyed button[data-key]::after{content:attr(data-key);position:absolute;right:5px;top:4px;padding:0 3px;color:#e0c794;border:1px solid #857057;background:#101311;font:700 9px/14px var(--mono);letter-spacing:.03em}}
+.rtd-command-title{white-space:nowrap}
+.cell.selected::before,.cell.matching::before{background:none}
+@media(max-width:700px){.rtd-command-head{display:none}.rtd-deck{grid-template-columns:68px minmax(0,1fr);padding:3px;gap:3px}.rtd-deck .target-readout{min-height:37px;padding:3px 4px;grid-template-columns:30px minmax(0,1fr)}.rtd-deck .selection{font-size:12px;min-height:15px;line-height:1.15}.rtd-deck .detail{font-size:10px;line-height:1.2}.rtd-deck .readout-icon{height:28px;width:28px}.rtd-deck .readout-icon:not([style*="url"])::before{margin:8px;width:10px;height:10px}.rtd-radar-box{padding:2px;gap:2px}.rtd-radar-box span{font-size:7px}}
+
 </style>
+<link rel="stylesheet" href="./rts-console.css">
 </head>
-<body>
+<body class="rts-page rts-rtd">
 <header><div class="wrap"><a href="./lobby.html">‹ 오락실 로비</a><span class="mode">ARCADE 02 / DEFENSE OPS</span></div></header>
 <main class="wrap">
 <div class="hero"><p class="mode">1.84 N · NORMAL</p><h1>랜덤 타워 디펜스</h1><p class="lede">방어선에 타워를 배치하고, 같은 타워 두 개를 합쳐 40라운드까지 버티세요.</p></div>
@@ -74,20 +98,22 @@ header .wrap{min-height:48px}header a{color:#bfd9bd}
 <section class="panel battle" aria-label="전장">
 <div class="topstats"><div>라운드<strong id="wave">0 / 40</strong></div><div>라이프<strong class="life" id="life">30</strong></div><div>미네랄<strong class="coins" id="minerals">200</strong></div><div>가스<strong class="gas" id="gas">0</strong></div><div>처치<strong id="kills">0</strong></div></div>
 <div class="board"><canvas id="field" width="768" height="768" aria-hidden="true"></canvas><div id="cells" class="cells" role="group" aria-label="타워 배치 칸"></div><div class="result" id="result" hidden><div><h2 id="resultTitle"></h2><p id="resultText"></p><button type="button" class="primary" id="retry">새 게임</button></div></div></div>
+<div class="rtd-deck"><div class="rtd-radar-box"><span>전술 지도</span><canvas id="tacticalMap" width="96" height="96" role="img" aria-label="전술 지도: 아군 타워 녹색, 적 빨간색, 보스 주황색"></canvas><i class="rtd-radar-lights" aria-hidden="true"></i></div>
 <p class="roundline"><span id="phase">작전 대기</span><span id="clock">00:50</span><progress id="countdown" value="50" max="50"></progress></p>
-<div class="target-readout"><div class="readout-icon" id="readoutIcon" aria-hidden="true"></div><div><p class="selection" id="selected">선택한 칸 없음</p><p class="detail" id="detail">빈 칸을 누르고 100 미네랄로 랜덤 노말 타워를 건설하세요.</p></div></div>
+<div class="target-readout"><div class="readout-icon" id="readoutIcon" aria-hidden="true"></div><div><p class="selection" id="selected">선택한 칸 없음</p><p class="detail" id="detail">빈 칸을 누르고 100 미네랄로 랜덤 노말 타워를 건설하세요.</p></div></div></div>
 <div class="controls mobile-actions" aria-label="빠른 전투 조작"><button class="primary" data-action="build">랜덤 건설 · 100M</button><button data-action="start">작전 시작</button><button data-action="merge">합성</button><button data-action="sell">판매</button><button data-action="speed">속도 1×</button></div><p id="quickNotice" class="quick-note" role="status"></p>
 </section>
 <section class="panel sidebar" aria-label="전투 조작">
-<div class="controls desktop-actions"><button class="primary" data-action="build">랜덤 건설 · 100M</button><button data-action="start">작전 시작</button><button data-action="merge">합성</button><button data-action="sell">판매</button></div>
+<div class="rtd-command-head" aria-hidden="true"><span class="rtd-command-title">사령부 · 명령 패널</span><b>ONLINE</b></div>
+<div class="controls desktop-actions rtd-keyed"><button class="primary" data-action="build" data-key="B" aria-keyshortcuts="B">랜덤 건설 · 100M</button><button data-action="start" data-key="SPC" aria-keyshortcuts="Space">작전 시작</button><button data-action="merge" data-key="M" aria-keyshortcuts="M">합성</button><button data-action="sell" data-key="S" aria-keyshortcuts="S">판매</button></div>
 
 <p class="status" id="notice" role="status">작전 시작을 누르면 준비 시간이 50초부터 흐릅니다.</p>
 <details class="console" id="research"><summary>⚙ 공격 연구</summary><select class="picker" id="tech" aria-label="공격 연구 종목"></select><div class="controls"><button data-action="tech">연구 · 7G</button></div></details>
 <details class="console"><summary>◇ 미션 · 가스 뽑기</summary><p class="detail" id="mtext">미션 실패 시 라이프 10을 잃습니다.</p><div class="controls"><button data-action="gamble">가스 뽑기 · 100M</button><button data-action="mission0">미션 1 · +100M</button><button data-action="mission1">미션 2 · +200M</button><button data-action="mission2">미션 3 · +500M</button></div></details>
 <details class="console" id="citizenPanel"><summary id="citizenSummary">♟ 시민 보상 · 0</summary><p class="detail" id="pending">보스 라운드를 통과하면 시민을 획득합니다.</p><select class="picker" id="reward" aria-label="시민으로 고를 타워"></select><div class="controls"><button data-action="citm">보스 시민 → 400M</button><button data-action="citg">보스 시민 → 200G</button><button data-action="citt">선택한 타워 예약</button></div></details>
 <details class="console"><summary id="missionSummary">▤ 업적 · 0</summary><ul class="mission-log" id="achievements"></ul></details>
-<div class="controls"><button data-action="speed">속도 1×</button><button data-action="reset">새 게임</button></div>
-<p class="key-guide">키보드: B 건설 · M 합성 · V 속도 · 스페이스 시작/정지</p>
+<div class="controls rtd-keyed"><button data-action="speed" data-key="V" aria-keyshortcuts="V">속도 1×</button><button data-action="reset">새 게임</button></div>
+<p class="key-guide">키보드: B 건설 · M 합성 · S 판매 · V 속도 · 스페이스 시작/정지</p>
 <p class="best" id="best">최고 기록 없음</p>
 </section>
 </div>
@@ -124,12 +150,14 @@ for(const id of ['tech','reward'])Q(id).addEventListener('change',sync);
 Q('retry').addEventListener('click',reset);
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('select,input,textarea,[contenteditable]')||(e.key===' '&&e.target.closest?.('button,a,summary')))return;
- const cmd=({b:'build',m:'merge',v:'speed',' ':'start'})[e.key.toLowerCase()];
+ const cmd=({b:'build',m:'merge',s:'sell',v:'speed',' ':'start'})[e.key.toLowerCase()];
  if(!cmd)return;
  const b=document.querySelector(`.desktop-actions [data-action="${cmd}"],.sidebar [data-action="${cmd}"]`);
  if(b?.disabled)return;e.preventDefault();action(cmd);
 });
-const ctx=Q('field').getContext('2d'), surface=document.createElement('canvas');surface.width=surface.height=size;
+const ctx=Q('field').getContext('2d'), surface=document.createElement('canvas'),radar=Q('tacticalMap').getContext('2d');surface.width=surface.height=size;
+ctx.imageSmoothingEnabled=false;
+const radarBase=document.createElement('canvas');radarBase.width=radarBase.height=96;const radarFloor=radarBase.getContext('2d');
 const unitsAtlas=new Image(), deckArt=new Image(), fxAtlas=new Image(), fxSprites=[];
 let modernArt=true;
 const towerArt=new Map(), enemyArt=new Map();
@@ -190,6 +218,7 @@ function sync(){
   updates('citm',S.over||!S.cit[0]);updates('citg',S.over||!S.cit[0]);updates('citt',S.over||!!S.res||!S.cit[reserve?.grade-2]);
   updates('speed',S.over,`속도 ${steps[S.speed]}×`);
   Q('best').textContent=best?`최고 기록 · ${best} 라운드`:'최고 기록 없음';
+  drawRadar();
 }
 function checkAch(){let changed=false;for(let i=0;i<ach.length;i++){if(S.ach.has(i)||!ach[i][2](S))continue;const [m,g,a,b=0,c=0,d=0]=ach[i][3];S.ach.add(i);S.m+=m;S.g+=g;S.cit[0]+=a;S.cit[1]+=b;S.cit[2]+=c+d;changed=true;tell('업적 달성 · '+ach[i][0]);}if(changed)renderAch()}
 function place(i,t){S.board.set(i,{i,t,aim:-Math.PI*.5,cd:0});const [x,y]=xy(i);S.fx.push({k:'rise',x,y,c:paint[t.grade],life:.65,max:.65});drawCells()}
@@ -353,11 +382,34 @@ function lamp(c,x,y,col,r=3,strength=1){
  const bloom=c.createRadialGradient(x,y,0,x,y,r*4);bloom.addColorStop(0,col+'a6');bloom.addColorStop(.27,col+'58');bloom.addColorStop(1,col+'00');disk(c,x,y,r*4,bloom);
  disk(c,x,y,r,col);disk(c,x-.45,y-.65,r*.39,'#fffedb');c.restore();
 }
+function drawRadarTerrain(){
+ const r=radarFloor;
+ r.clearRect(0,0,96,96);r.drawImage(surface,0,0,96,96);
+ r.fillStyle='#020c0955';r.fillRect(0,0,96,96);
+ const pts=route.map(([x,y])=>[x*12+6,y*12+6]); r.lineJoin='miter';r.lineCap='butt';
+ L(r,'#0a1815',8,pts);L(r,'#697a50',5,pts);L(r,'#343d28',3,pts);
+ r.strokeStyle='#91bc727d';r.lineWidth=1;r.strokeRect(.5,.5,95,95);
+ for(let y=2;y<96;y+=4){r.fillStyle='#020a082f';r.fillRect(1,y,94,1);}
+ for(const [index,color] of [[0,'#99e86c'],[route.length-1,'#e6a15b']]){const [x,y]=pts[index];r.fillStyle=color;r.fillRect(x-2,y-2,4,4);}
+}
+function drawRadar(){
+ radar.drawImage(radarBase,0,0);
+ for(const o of S.board.values()){
+  const [x,y]=xy(o.i).map(v=>Math.round(v/8));
+  radar.fillStyle='#0b1a0f';radar.fillRect(x-3,y-3,6,6);
+  radar.fillStyle='#88df76';radar.fillRect(x-2,y-2,4,4);
+ }
+ for(const e of S.units){
+  const x=Math.round(e.x/8),y=Math.round(e.y/8),z=e.boss?5:3;
+  radar.fillStyle=e.boss?'#ffdb79':'#ff6244';radar.fillRect(x-z/2,y-z/2,z,z);
+ }
+ if(S.selected>=0){const [x,y]=xy(S.selected).map(v=>Math.round(v/8));radar.strokeStyle='#c6ff80';radar.lineWidth=1;radar.strokeRect(x-5.5,y-5.5,11,11);}
+}
 function synthTerrain(){
  const w=size,h=size,rand=(()=>{let state=814493;return ()=>(state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296})();
  floor.clearRect(0,0,w,h);floor.lineJoin='round';floor.lineCap='round';
  if(deckArt.naturalWidth){
-  floor.drawImage(deckArt,0,0,w,h);floor.fillStyle='#101b1a31';floor.fillRect(0,0,w,h);
+  floor.imageSmoothingEnabled=false;floor.drawImage(deckArt,0,0,w,h);floor.fillStyle='#251a1426';floor.fillRect(0,0,w,h);
   for(let y=0;y<8;y++)for(let x=0;x<8;x++){
     if(blocked.has(x+y*8))continue;
     const X=x*cell,Y=y*cell,k=13;
@@ -365,7 +417,14 @@ function synthTerrain(){
     const a=X+48,b=Y+48;L(floor,'#b9e2bc70',1.45,[[a-5,b],[a+5,b]]);L(floor,'#b9e2bc70',1.45,[[a,b-5],[a,b+5]]);
   }
   const pts=route.map(([x,y])=>[(x+.5)*cell,(y+.5)*cell]);
-  L(floor,'#101917b8',83,pts);L(floor,'#fdd6995c',77,pts);L(floor,'#1b2326e6',74,pts);L(floor,'#687278a5',63,pts);
+  floor.lineJoin='miter';floor.lineCap='square';
+  L(floor,'#140f0de5',87,pts);L(floor,'#8a6d52',82,pts);L(floor,'#27242a',77,pts);L(floor,'#544f48',66,pts);L(floor,'#34383a',63,pts);
+  floor.lineCap='butt';
+  for(let p=.30;p<routeLen;p+=.26){const [x,y,a]=at(p);floor.save();floor.translate(x,y);floor.rotate(a);
+   L(floor,'#17181b',1.4,[[0,-31],[0,31]]);L(floor,'#81807569',1,[[2,-30],[2,30]]);
+   if(Math.floor(p/.26)%3===0){for(const side of [-1,1]){floor.fillStyle='#d39852';floor.fillRect(-2,side*36-1,5,2);floor.fillStyle='#180f0b';floor.fillRect(-3,side*40-1,7,2);}}
+   floor.restore();
+  }
   floor.setLineDash([4,8]);L(floor,'#e4c89175',1.5,pts);floor.setLineDash([]);
   for(let p=.65;p<routeLen;p+=.95){const [x,y,a]=at(p);floor.save();floor.translate(x,y);floor.rotate(a);L(floor,'#f6d99e8c',2,[[-6,-7],[4,0],[-6,7]]);disk(floor,0,34,2.8,'#f0b76f');disk(floor,0,-34,2.8,'#f0b76f');floor.restore();}
   for(const [p,col,mark] of [[0,'#c6f38d','IN'],[routeLen,'#ffc78a','OUT']]){
@@ -429,6 +488,19 @@ function synthTerrain(){
   if(!p)floor.rotate(Math.PI);
   floor.fillStyle=col;floor.font='bold 16px monospace';floor.textAlign='center';floor.textBaseline='middle';floor.fillText(mark,p?5:-5,1);floor.restore();
  }
+}
+const spritePixels=new WeakMap();
+function pixelSprite(sprite,maxSize){
+ if(spritePixels.has(sprite))return spritePixels.get(sprite);
+ const c=document.createElement('canvas'),factor=Math.min(1,maxSize/Math.max(sprite.width,sprite.height));
+ c.width=Math.max(1,Math.round(sprite.width*factor));c.height=Math.max(1,Math.round(sprite.height*factor));
+ const p=c.getContext('2d',{willReadFrequently:true});p.drawImage(sprite,0,0,c.width,c.height);
+ const data=p.getImageData(0,0,c.width,c.height);
+ for(let i=0;i<data.data.length;i+=4){
+  if(data.data[i+3]<48){data.data[i+3]=0;continue;}
+  for(let k=0;k<3;k++)data.data[i+k]=Math.min(255,Math.round(data.data[i+k]/12)*12);
+ }
+ p.putImageData(data,0,0);spritePixels.set(sprite,c);return c;
 }
 function model(ctx,img,w,h){const scale=Math.min(w/img.width,h/img.height);const a=img.width*scale,b=img.height*scale;ctx.drawImage(img,-a/2,-b/2,a,b);}
 function paintPad(ctx,t,selected){
@@ -506,7 +578,7 @@ function drawTower(o){
  if(sprite){
    const [mirror,lean]=visualPose(o.aim,modernArt?0:spriteAxes[f]);
    ctx.save();ctx.rotate(f===1?lean*.2:lean);if(mirror)ctx.scale(-1,1);
-   model(ctx,sprite,84+g*4+(v%3-1)*4,76+g*3+(v%4)*2);
+   model(ctx,pixelSprite(sprite,38),77+g*3+(v%3-1)*3,68+g*3+(v%4)*2);
    ctx.restore();
    ctx.rotate(o.aim);
    if(!modernArt){
@@ -552,7 +624,7 @@ function drawEnemy(e){
    for(let j=0;j<4;j++){const z=j*Math.PI/2;ctx.save();ctx.rotate(z);L(ctx,'#ffb269',2,[[35,-4],[40,0],[35,4]]);ctx.restore();}
  }
  const eSprite=enemyArt.get(idx)?.[e.flash>0?1:0];
- if(eSprite){const [mirror,lean]=visualPose(e.dir,modernArt?0:spriteAxes[idx===7?5:4]);ctx.translate(0,e.boss?-2:-1);ctx.rotate(lean);if(mirror)ctx.scale(-1,1);model(ctx,eSprite,box,box*(e.category%3===1?.80:1));}
+ if(eSprite){const [mirror,lean]=visualPose(e.dir,modernArt?0:spriteAxes[idx===7?5:4]);ctx.translate(0,e.boss?-2:-1);ctx.rotate(lean);if(mirror)ctx.scale(-1,1);model(ctx,pixelSprite(eSprite,e.boss?42:26),box,box*(e.category%3===1?.80:1));}
  else{ctx.rotate(e.dir);enemyFallback(e,col,box);}
  ctx.restore();
  if(e.boss||e.mission>=0||e.hp<e.max){
@@ -604,16 +676,20 @@ function draw(){
   for(const x of S.fx)drawFX(x);
 }
 unitsAtlas.onload=()=>{makeSprites();if(S){sync();draw();}};
-deckArt.onload=()=>{synthTerrain();if(S)draw()};
+deckArt.onload=()=>{
+ if(deckArt.src.endsWith('/rts-rtd-terrain.webp'))document.body.style.setProperty('--rtd-hero-art',"url('./rts-rtd-terrain.webp')");
+ synthTerrain();drawRadarTerrain();if(S){draw();drawRadar();}
+};
+deckArt.onerror=()=>{deckArt.onerror=null;deckArt.src='./rtd-v2-deck.webp';};
 unitsAtlas.onerror=()=>{if(modernArt){modernArt=false;unitsAtlas.src='./rtd-hd-units.webp';}};
 unitsAtlas.src='./rtd-v2-units.webp';
-deckArt.src='./rtd-v2-deck.webp';
+deckArt.src='./rts-rtd-terrain.webp';
 fxAtlas.onload=()=>{
  const w=fxAtlas.naturalWidth/2,h=fxAtlas.naturalHeight/2;
  for(let i=0;i<4;i++){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(fxAtlas,i%2*w,Math.floor(i/2)*h,w,h,0,0,w,h);fxSprites.push(c);}
 };
 fxAtlas.src='./rtd-v2-fx.webp';
-synthTerrain();reset();draw();
+synthTerrain();drawRadarTerrain();reset();draw();
 let last=0,hud=0;
 function frame(now){
  if(last){const dt=Math.min(.06,(now-last)/1000);if(S.playing){const s=steps[S.speed];for(let i=0;i<s;i++)tick(dt);hud+=dt;if(hud>=.13){sync();hud=0}}if(S.playing||S.fx.length){if(!S.playing)S.fx=S.fx.filter(o=>(o.life-=dt)>0)}}

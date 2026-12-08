@@ -45,8 +45,40 @@ header{background:#172825;border-bottom:1px solid #416c5e}.bar small,.tag,.info{
 @media(max-width:375px){header h1{font-size:20px}.best{white-space:nowrap}.stage-tools{padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+
+<style id="maple-rts-layout">
+.arena .hud{justify-content:stretch;gap:1px;padding:0;background:#53605a}
+.arena .hud>span{display:flex;align-items:baseline;justify-content:center;column-gap:5px;min-width:0;flex:1;background:#161f20;padding:7px 4px;font-size:12px}
+.arena .hud>span:nth-child(2){flex:1.35}.arena .hud>b,.arena .hud b{font-variant-numeric:tabular-nums}
+#cap{color:#a9bcb0}.rts-canvas-command{display:grid;grid-template-columns:122px minmax(0,1fr);gap:1px;background:#4a5756;border-top:1px solid #5b6a5b}
+.rts-mini-map{margin:0;display:flex;min-width:0;flex-direction:column;justify-content:center;align-items:center;align-self:stretch;background:#0b1413;padding:5px 6px}
+.rts-mini-map canvas{display:block;width:100%;height:auto;border:1px solid #617267;background:#070a09;image-rendering:pixelated}
+.rts-mini-map figcaption{font:700 9px/1.45 ui-monospace,monospace;letter-spacing:.11em;color:#aaedb5;text-align:center;margin-top:2px;white-space:nowrap}
+.rts-field-orders{min-width:0;background:#182222}.rts-field-orders .floor,.rts-field-orders .stage-tools{gap:5px}
+.rts-field-orders .floor{align-items:center}.rts-field-orders .floor select{min-width:0}
+.rts-field-orders #fieldSummon{min-height:38px;padding-inline:8px;white-space:nowrap}
+.rts-field-orders .key-id{font:700 10px ui-monospace,monospace;color:#b5e8ae;border:1px solid #536f58;padding:1px 4px;margin-right:4px}
+.rts-field-orders .command-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 7px;background:#0e191d;color:#a9d5b1;border-bottom:1px solid #354943;font:700 10px ui-monospace,monospace;letter-spacing:.05em}
+ .rts-field-orders .stage-tools{min-height:38px}
+.rts-field-orders #stagePick{display:inline-flex;align-items:center;gap:7px;text-align:left}
+.rts-field-orders #stagePick canvas{width:31px;height:31px;background:#091413;border:1px solid #58745d;image-rendering:pixelated;flex:none}
+.rts-field-orders #stagePick span{min-width:0;overflow-wrap:anywhere}.rts-field-orders .stage-tools:has(#stagePick[hidden]){display:none}
+.arena .meter{background:#101612;height:8px;border-block:1px solid #485b45}
+.arena .meter i{background:repeating-linear-gradient(90deg,#87e575 0 5px,#3f7d43 5px 6px)}
+@media(max-width:760px){
+ .rts-canvas-command{grid-template-columns:77px minmax(0,1fr)}.rts-mini-map{padding:3px;justify-content:flex-start;padding-top:7px}
+ .rts-field-orders .floor{padding:3px 4px}.rts-field-orders .floor>span{flex:1 0 100%;margin:0}
+ .rts-field-orders .floor button,.rts-field-orders .floor select{min-height:44px;padding-inline:6px}
+ .rts-field-orders .command-header span:last-child,.rts-field-orders .key-id{display:none}
+ .rts-field-orders #fieldSummon{display:none}
+ .rts-field-orders .stage-tools button{padding-inline:5px}.rts-field-orders #stagePick{flex:1 1 auto;max-width:100%}
+}
+@media(pointer:coarse){.rts-field-orders .key-id,.rts-field-orders .command-header span:last-child{display:none}}
+</style>
+<link rel="stylesheet" href="./rts-console.css">
+<body class="rts-page rts-maple">
 <header><div><h1><canvas class="brand" id="logo" width="24" height="24"></canvas>방구석 운빨 디펜스</h1><span class="best">최고 라운드 <b id="best">–</b></span></div></header>
-<main><div class="bar"><h2>달이끼 숲길 <small>7.2 기반 · 101라운드</small></h2><span class="tag" id="state">전투 준비</span></div><div class="layout"><section><div class="arena" id="battlefield"><div class="hud"><span>라운드 <b id="round"></b></span><span>몬스터 <b id="count"></b> / <span id="cap"></span></span><span>처치 <b id="kills"></b></span></div><div class="scene"><canvas id="map" width="384" height="244" aria-label="달이끼 숲 전장. 수호대를 누르면 능력치와 사거리를 확인합니다."></canvas><div id="overlay" class="overlay" hidden><div class="dialog"><h2 id="title"></h2><p id="summary"></p><button id="resume" class="primary">계속하기</button></div></div></div><div class="meter"><i id="progress"></i></div><div class="floor"><span id="timer"></span><select id="speed" aria-label="게임 배속"><option value="2">2배속</option><option value="4">4배속</option><option value="8">8배속</option><option value="16">16배속</option><option value="32">32배속</option><option value="64">64배속</option></select><button id="pause">전투 시작</button></div><div class="stage-tools"><button type="button" id="stagePick" hidden></button><button type="button" id="stageMove" hidden>이동</button><button type="button" id="stageSkill" hidden>기술</button><p id="stageHint" hidden></p></div></div></section>
+<main><div class="bar"><h2>달이끼 숲길 <small>7.2 기반 · 101라운드</small></h2><span class="tag" id="state">전투 준비</span></div><div class="layout"><section><div class="arena" id="battlefield"><div class="hud"><span>라운드 <b id="round"></b></span><span>몬스터 <b id="count"></b> / <span id="cap"></span></span><span>처치 <b id="kills"></b></span></div><div class="scene"><canvas id="map" width="384" height="244" aria-label="달이끼 숲 전장. 수호대를 누르면 능력치와 사거리를 확인합니다."></canvas><div id="overlay" class="overlay" hidden><div class="dialog"><h2 id="title"></h2><p id="summary"></p><button id="resume" class="primary">계속하기</button></div></div></div><div class="meter"><i id="progress"></i></div><div class="rts-canvas-command"><figure class="rts-mini-map"><canvas id="mapleMini" width="96" height="61" aria-hidden="true"></canvas><figcaption>전술 지도</figcaption></figure><div class="rts-field-orders"><div class="command-header"><span>전투 명령</span><span>S 소환 · M 이동 · K 기술 · SPACE 전투</span></div><div class="floor"><span id="timer"></span><select id="speed" aria-label="게임 배속"><option value="2">2배속</option><option value="4">4배속</option><option value="8">8배속</option><option value="16">16배속</option><option value="32">32배속</option><option value="64">64배속</option></select><button id="fieldSummon" title="S: 1기 소환"><span class="key-id" aria-hidden="true">S</span>1기 소환</button><button id="pause" title="Space: 시작·일시정지">전투 시작</button></div><div class="stage-tools"><button type="button" id="stagePick" hidden><canvas id="fieldPortrait" width="24" height="24" aria-hidden="true"></canvas><span id="fieldSelection"></span></button><button type="button" id="stageMove" hidden>이동</button><button type="button" id="stageSkill" hidden>기술</button><p id="stageHint" hidden></p></div></div></div></div></section>
 <aside class="panel"><div class="cardhead"><h2>수호대 지휘소</h2><b class="wallet" id="gold"></b></div><div class="actions"><button id="summon" class="summon">1기 소환 <span>10 M</span></button><button id="summonMax" class="summon">최대 소환 <span id="maxCost"></span></button></div><label class="reserve">최대 소환 시 남길 미네랄 <span><input id="reserve" type="number" inputmode="numeric" min="0" step="1" value="0" placeholder="0"> M</span></label><div class="row info"><span id="army"></span><span id="gas"></span></div><nav class="section-jump" aria-label="빠른 이동"><button type="button" data-jump="battlefield">전장</button><button type="button" data-jump="upgrade-title">강화</button><button type="button" data-jump="unit-detail">선택 유닛</button></nav><section class="holdings" aria-labelledby="stock-title"><h3 id="stock-title">보유 병력</h3><div class="bulk"><label for="keep">남길 종족</label><select id="keep"><option value="0">히드라</option><option value="1">드라군</option><option value="2">고스트</option></select><button id="bulkSell">나머지 판매</button><label class="common-sale"><input type="checkbox" id="sellCommon"><span id="commonLabel">일반 히드라도 판매</span></label><small id="bulkPreview"></small></div><div id="stock"></div><p id="emptyStock">소환한 유닛이 여기에 표시됩니다.</p></section><h3 class="label" id="upgrade-title">종족 강화</h3><div id="upgrades"></div><div id="tickets"></div><h3 class="label" id="unit-detail">선택한 유닛</h3><div class="unit"><canvas id="portrait" width="24" height="24"></canvas><div><strong id="unitname"></strong><div id="stats" class="info"></div></div></div><div id="orders"><button id="move">이동</button><button id="sell">판매</button><select id="swapTo" aria-label="교환할 종족"><option value="0">히드라</option><option value="1">드라군</option><option value="2">고스트</option></select><button id="swap">교환</button><button id="skill">기술</button></div><p id="notice" class="info" role="status"></p><button id="restart">다시 시작</button></aside></div><section class="guide"><div class="row"><h2>소환 등급표</h2><span class="info">소환 확률</span></div><div class="roster" id="roster"></div><p class="footnote">10킬마다 미네랄 +5 · 일반 라운드 140초 · 보스 320초 · 적 150마리 누적 시 패배 · 96라운드부터 제한 시간 안에 전멸시키세요. 101라운드 시그너스를 처치하면 클리어합니다.</p><a class="arcade-return" href="./lobby.html">← 방구석 오락실로</a></section></main>
 <nav class="quick" aria-label="모바일 전투 빠른 조작"><strong id="quickGold"></strong><button type="button" id="quickSummon">1기 소환</button><button type="button" id="quickMax">최대 소환</button><button type="button" id="quickBattle">전투 시작</button></nav>
 <script>
@@ -87,14 +119,15 @@ const bosses=new Map([[24,3],[37,2],[58,1],[79,1],[90,1],[95,1],[101,1]]);
 const rewards={24:[50,3,1],37:[50,4,1],58:[70,4,1],79:[50,5,1],90:[100,5,1],95:[150,5,1],96:[100,3,1],97:[100,3,2],98:[100,4,1],99:[100,4,2],100:[100,5,1]};
 function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
 const atlas=new Image(), scenery=new Image();
-atlas.src='./maple-v2-fallback.webp';;
-scenery.src='./maple-v2-arena.webp';
-scenery.onerror=()=>{if(!scenery.src.endsWith('/defense-arena.webp'))scenery.src='./defense-arena.webp'};
+atlas.src='./maple-v2-fallback.webp';
+const terrainSources=['./rts-maple-terrain.webp','./maple-v2-arena.webp','./defense-arena.webp'];let terrainSource=0;
+scenery.onerror=()=>{if(++terrainSource<terrainSources.length)scenery.src=terrainSources[terrainSource]};
+scenery.src=terrainSources[terrainSource];
 const spritePack=new Image();
 spritePack.src='./maple-v2-sprites.webp';
 // Keep the simulation in its original coordinate space while rendering smaller pixels.
 map.width=W*3;map.height=H*3;ctx.scale(3,3);
-const stamps=new Map();
+const stamps=new Map(),unitTiles=new Map();
 // Cells were individually isolated and centered when preparing the transparent WebP.
 function renderPack(c,index,x,y,width,height=width){
  if(!spritePack.naturalWidth)return false;
@@ -114,7 +147,15 @@ function sprite(c,x,y,type,kind='unit'){
  if(spritePack.naturalWidth){
   const i=kind==='boss'?5:kind==='mob'?(type===0?3:type===1?4:5):type;
   const size=kind==='boss'?39:kind==='mob'?15:19;
-  renderPack(c,i,x,y,size);
+  const pixels=kind==='boss'?42:kind==='mob'?19:24;
+  const key=i+'-'+pixels;
+  if(!unitTiles.has(key)){
+   const tile=document.createElement('canvas');tile.width=tile.height=pixels;
+   const p=tile.getContext('2d');p.imageSmoothingQuality='high';
+   renderPack(p,i,pixels/2,pixels/2,pixels);
+   unitTiles.set(key,tile);
+  }
+  c.save();c.imageSmoothingEnabled=false;c.drawImage(unitTiles.get(key),x-size/2,y-size/2,size,size);c.restore();
   return;
  }
  const size=kind==='boss'?36:kind==='mob'?13:19;
@@ -143,7 +184,7 @@ for(const el of document.querySelectorAll('[data-jump]')){
 $('stagePick').onclick=()=>$('unit-detail').scrollIntoView({block:'start'});
 $('stageMove').onclick=()=>$('move').click();
 $('stageSkill').onclick=()=>$('skill').click();
-$('quickSummon').onclick=()=>$('summon').click();
+$('fieldSummon').onclick=$('quickSummon').onclick=()=>$('summon').click();
 $('quickMax').onclick=()=>$('summonMax').click();
 $('quickBattle').onclick=()=>{
  if(g.mode==='pause'||g.mode==='end'||g.mode==='win')$('resume').click();
@@ -280,14 +321,15 @@ function sync(){dirty=false;syncStock();const u=g.units[selected],playing=active
  $('skill').disabled=g.mode!=='play'||u.mana<spell.cost}
  $('move').disabled=$('sell').disabled=!playing;$('move').textContent=order==='move'?'이동 취소':'이동';
  $('quickGold').textContent=g.gold+' M · '+g.round+'라운드 · '+g.speed+'배속';
- $('quickSummon').disabled=$('summon').disabled;
+ $('fieldSummon').disabled=$('quickSummon').disabled=$('summon').disabled;
  $('quickMax').disabled=$('summonMax').disabled;
  $('quickMax').textContent=available?'최대 '+available+'기':'최대 소환';
  $('quickBattle').disabled=g.mode==='confirm';
  $('quickBattle').textContent=g.mode==='pause'?'계속하기':end?'새 게임':$('pause').textContent;
  $('stagePick').hidden=$('stageMove').hidden=!u;
  $('stageSkill').hidden=$('skill').hidden;
- $('stagePick').textContent=u?ranks[u.rank]+' '+types[u.type].name+' · 선택 상세':'';
+ $('fieldSelection').textContent=u?ranks[u.rank]+' '+types[u.type].name+' · 상세':'';
+ if(u)icon($('fieldPortrait'),u.type);
  $('stageMove').disabled=$('move').disabled;
  $('stageMove').setAttribute('aria-pressed',String(order==='move'));
  $('stageSkill').disabled=$('skill').disabled||!u;
@@ -389,6 +431,14 @@ map.onpointerdown=e=>{if(!active()||!e.isPrimary||e.button!==0)return;const r=ma
  if(order==='move'&&u){const taken=new Set(g.units.filter(v=>v!==u).map(v=>v.slot));const target=slots.map((p,i)=>({p,i})).filter(v=>!taken.has(v.i)).sort((a,b)=>dist(a.p)-dist(b.p))[0];if(target&&dist(target.p)<24){Object.assign(u,target.p,{slot:target.i});order='';notice('배치 완료')}}
  else if(order==='skill'&&u){castSpell(u,x,y)}
  else{const found=g.units.map((v,i)=>({i,d:dist(v)})).sort((a,b)=>a.d-b.d)[0];if(found&&found.d<(e.pointerType==='touch'?17:13)){selected=found.i;order=''}else if(u){const target=g.enemies.find(v=>dist(v)<14);if(target){u.target=target;notice('집중 공격 대상 지정')}}}sync()};
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const target=e.target instanceof Element?e.target:null;
+ if(target?.closest('input,select,textarea,[contenteditable]')||(e.key===' '&&target?.closest('button,a')))return;
+ const key=e.key.toLowerCase(),commands={s:'summon',m:'move',k:'skill',' ':'quickBattle'};
+ const b=commands[key]&&$(commands[key]);if(!b||b.disabled||b.hidden||g.mode==='confirm')return;
+ e.preventDefault();b.click();
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&g.mode==='play'){g.mode='pause';sync()}});
 function finish(mode,reason){g.mode=mode;g.reason=reason;dirty=true}
 function spawn(){const r=g.round,boss=Boolean(bossCount(r)),tough=boss?2*r*(1.25+Math.min(r,150)/200):r>=96?8:1;
@@ -519,13 +569,26 @@ function drawShot(s){
  ctx.restore();
 }
 
+const mctx=$('mapleMini').getContext('2d',{alpha:false});let nextMini=0;
+function drawMini(now){
+ if(now<nextMini)return;nextMini=now+64;
+ mctx.fillStyle='#07100b';mctx.fillRect(0,0,96,61);
+ mctx.fillStyle='#1d3628';mctx.fillRect(13,12,70,37);
+ mctx.strokeStyle='#769571';mctx.lineWidth=1;mctx.strokeRect(13.5,12.5,69,36);
+ mctx.fillStyle='#273d2b';for(let x=15;x<83;x+=4){mctx.fillRect(x,11,1,1);mctx.fillRect(x,49,1,1);}
+ const q=.25,unit=g.units[selected];
+ for(const u of g.units)rect(mctx,u.x*q,u.y*q,u===unit?3:2,u===unit?3:2,u===unit?'#eaff94':'#6ced77');
+ for(const e of g.enemies)rect(mctx,e.x*q,e.y*q,e.boss?3:2,e.boss?3:2,e.boss?'#ffd075':'#fa7461');
+}
 function draw(now){
+ drawMini(now);
  if(readyTexture)ctx.drawImage(arenaTexture,0,0,W,H);
  else{ctx.fillStyle='#1e3431';ctx.fillRect(0,0,W,H)}
  // Keep the lane perfectly aligned to the inherited rectangular simulation route.
  ctx.save();
- ctx.strokeStyle='#0c242369';ctx.lineWidth=7;ctx.strokeRect(track.x,track.y,track.w,track.h);
- ctx.strokeStyle='#c8ecb269';ctx.lineWidth=.75;ctx.setLineDash([2,5]);ctx.strokeRect(track.x,track.y,track.w,track.h);
+ ctx.strokeStyle='#101813b9';ctx.lineWidth=8;ctx.strokeRect(track.x,track.y,track.w,track.h);
+ ctx.strokeStyle='#77807191';ctx.lineWidth=.65;for(const offset of [-4,4])ctx.strokeRect(track.x+offset,track.y+offset,track.w-2*offset,track.h-2*offset);
+ ctx.strokeStyle='#a7a38272';ctx.lineWidth=.7;ctx.setLineDash([2,5]);ctx.strokeRect(track.x,track.y,track.w,track.h);
  ctx.restore();
  if(order==='move'){
   const taken=new Set(g.units.map(unit=>unit.slot));ctx.fillStyle='#d6efd89e';
@@ -538,7 +601,9 @@ const u=g.units[selected];ctx.save();ctx.strokeStyle='#d2e4a35c';ctx.setLineDash
   if(v.rank>=5){ctx.save();ctx.globalAlpha=.24;ctx.fillStyle=colors[v.rank];ctx.beginPath();ctx.ellipse(v.x,v.y+2,8,5,0,0,Math.PI*2);ctx.fill();ctx.restore();
    for(let j=0;j<(v.rank>=7?3:1);j++){let a=now*.002+v.slot+j*2.1;rect(ctx,v.x+Math.cos(a)*7,v.y+Math.sin(a)*4-3,1,2,colors[v.rank])}}
   drawFighter(v);rect(ctx,v.x-2,v.y-10,5,1,colors[v.rank]);
-  if(v===u){for(const dx of [-8,6]){rect(ctx,v.x+dx,v.y+6,3,1,'#ffe3a0');rect(ctx,v.x+(dx<0?-8:8),v.y+4,1,2,'#ffe3a0')}}
+  if(v===u){ringFx(v.x,v.y+5,9,4,'#83f575');
+   for(let tick=0;tick<4;tick++)rect(ctx,v.x-6+tick*3,v.y-12,2,1,'#9aec83');
+  }
  }
  for(const e of g.enemies){
   sprite(ctx,e.x,e.y+Math.round(Math.sin(e.d*.35)),e.type,e.boss?'boss':'mob');

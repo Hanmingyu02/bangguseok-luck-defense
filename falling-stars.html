@@ -12,8 +12,8 @@
 main{padding:10px 14px 24px}main h1{margin:0;font-size:23px;line-height:1.2;letter-spacing:-.055em}main h1 span{font:700 10px var(--mono);letter-spacing:.20em;color:var(--mint);margin-left:7px}.titleline{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 0 9px}.signal{font:700 9px var(--mono);letter-spacing:.13em;color:var(--muted)}.signal::before{content:"";display:inline-block;width:6px;height:6px;border-radius:100%;background:var(--mint);margin-right:6px;box-shadow:0 0 8px #83f5df9d}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 242px;gap:13px}.play{border:1px solid #354a61;border-radius:16px;overflow:hidden;position:relative;background:#0c1726;box-shadow:0 20px 45px #02050b90}.play::before,.play::after{content:"";position:absolute;z-index:4;width:29px;height:2px;background:#76a9b5;top:0;pointer-events:none}.play::before{left:11px}.play::after{right:11px}
 .hud{display:grid;grid-template-columns:1.06fr 1.1fr .83fr .84fr;gap:1px;background:#293e50;border-bottom:1px solid #466174}.hud>div{position:relative;padding:5px 7px 6px;background:linear-gradient(110deg,#172637,#101c2e);min-width:0;color:#b3c2d4;font:650 9px/1.05 var(--mono);letter-spacing:.04em}.hud b{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f4faff;font:800 clamp(13px,4.3vw,19px)/1 var(--mono);letter-spacing:-.07em}.hud i{color:#678599;font-style:normal;margin-right:3px}#health{color:var(--mint);font-size:clamp(12px,3.9vw,18px)}#minerals{color:#ffcf8b}#score{color:#d4bcff}
-.arena{position:relative;width:100%;aspect-ratio:400/470;isolation:isolate;background:#0a1325 url('./stars-v2-arena.webp') center/100% 100%}.arena canvas{display:block;width:100%;height:100%;touch-action:none}.arena::before,.arena::after{content:"";pointer-events:none;position:absolute;z-index:2;inset:9px;border:1px solid #8bb5c92b;clip-path:polygon(0 0,9% 0,9% 2%,91% 2%,91% 0,100% 0,100% 12%,99% 12%,99% 88%,100% 88%,100% 100%,91% 100%,91% 98%,9% 98%,9% 100%,0 100%,0 88%,1% 88%,1% 12%,0 12%)}.arena::after{inset:10px;box-shadow:inset 0 0 25px #0a142ac0;border-color:#86dbc231}
-.overlay{position:absolute;z-index:3;inset:0;padding:10px;display:grid;place-items:center;overflow:auto;background:linear-gradient(180deg,#060c1533,#0a1021a8 45%,#090e1cf5),url('./stars-v2-arena.webp') center/100% 100%}.overlay::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,#0b162c70,transparent 55%);z-index:-1}.modal{width:min(100%,462px);padding:9px 6px;position:relative}.modal .tag{color:#b0cab7;font:800 9px var(--mono);letter-spacing:.16em;display:block;margin-bottom:7px}.modal h2{margin:0;font-size:clamp(21px,6vw,33px);letter-spacing:-.06em;line-height:1.12;text-shadow:0 3px 17px #030711}.modal p{color:#cedbea;font-size:12px;margin:6px 0 8px;text-shadow:0 2px 6px #030711}
+.arena{position:relative;width:100%;aspect-ratio:400/470;isolation:isolate;background:url('./rts-stars-terrain.webp') center/100% 100% no-repeat,url('./stars-v2-arena.webp') center/100% 100% no-repeat,#0a1325}.arena canvas{display:block;width:100%;height:100%;touch-action:none}.arena::before,.arena::after{content:"";pointer-events:none;position:absolute;z-index:2;inset:9px;border:1px solid #8bb5c92b;clip-path:polygon(0 0,9% 0,9% 2%,91% 2%,91% 0,100% 0,100% 12%,99% 12%,99% 88%,100% 88%,100% 100%,91% 100%,91% 98%,9% 98%,9% 100%,0 100%,0 88%,1% 88%,1% 12%,0 12%)}.arena::after{inset:10px;box-shadow:inset 0 0 25px #0a142ac0;border-color:#86dbc231}
+.overlay{position:absolute;z-index:3;inset:0;padding:10px;display:grid;place-items:center;overflow:auto;background:linear-gradient(180deg,#060c1533,#0a1021a8 45%,#090e1cf5),url('./rts-stars-terrain.webp') center/100% 100%,url('./stars-v2-arena.webp') center/100% 100%}.overlay::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,#0b162c70,transparent 55%);z-index:-1}.modal{width:min(100%,462px);padding:9px 6px;position:relative}.modal .tag{color:#b0cab7;font:800 9px var(--mono);letter-spacing:.16em;display:block;margin-bottom:7px}.modal h2{margin:0;font-size:clamp(21px,6vw,33px);letter-spacing:-.06em;line-height:1.12;text-shadow:0 3px 17px #030711}.modal p{color:#cedbea;font-size:12px;margin:6px 0 8px;text-shadow:0 2px 6px #030711}
 .pilots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}.pilots button{--p:#ff9cab;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:2px;text-align:left;position:relative;isolation:isolate;overflow:hidden;padding:5px 6px 8px;background:linear-gradient(160deg,#1a2942f2,#101b2eee);border-radius:11px;border-color:#49617a;font-size:12px;line-height:1.15;transition:border-color .16s,background .16s}.pilots button:nth-child(2){--p:#ffc58e}.pilots button:nth-child(3){--p:#d2a9ff}.pilots button[aria-pressed="true"]{border-color:var(--p);background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--p) 34%,#202847),#152234 89%);box-shadow:inset 0 0 14px #090e1b80,0 0 12px color-mix(in srgb,var(--p) 24%,transparent)}.modelid{font:750 8px var(--mono);letter-spacing:.08em;color:var(--p);margin:0 1px}.glyph{display:block;width:100%;height:clamp(41px,16vw,102px);position:relative;overflow:hidden;background:linear-gradient(transparent 55%,#99b9da24 56%,transparent 57%),radial-gradient(ellipse,#7197ce2d,transparent 70%)}.glyph::before{content:"";display:block;position:absolute;width:69%;height:27%;bottom:13%;left:16%;border:1px solid #98afc34d;border-radius:50%}.glyph::after{content:"";position:absolute;width:100%;height:100%;inset:0;background:url('./arcade-sprites.webp') calc(var(--col)*50%) 0/300% 200% no-repeat;filter:drop-shadow(0 5px 3px #020818)}.old-hd .glyph::after{background-image:url('./flower-hd-sprites.webp')}.pilots strong{font-size:14px;letter-spacing:-.045em}.pilots small{display:block;font-size:9px;color:#c4d0df;white-space:nowrap}.primary{background:linear-gradient(115deg,#b2d7c6,#67ad9a);color:#072020;border-color:#c2fce9;box-shadow:0 6px 18px #1ce0ba40;width:100%;letter-spacing:.03em}.range-mode{display:flex;align-items:center;gap:7px;width:fit-content;min-height:34px;margin:0 0 3px;color:#d5e6e9;font-size:11px;cursor:pointer}.range-mode input{accent-color:#8ee6cd;margin:0;width:15px;height:15px}.primary::after{content:"";display:inline-block;border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;margin-left:.85em}
 .toolbar{display:grid;grid-template-columns:1.5fr 1fr;gap:6px;padding:7px 8px 2px;background:linear-gradient(#122035,#0c1726)}.toolbar button{font-size:12px;letter-spacing:-.03em}.toolbar button:first-child{color:#ffcd89;border-color:#755a42;background:#2c2b36}.hint{margin:0;font-size:10px;min-height:22px;padding:4px 10px;color:#a7b9ce;line-height:1.22}.brief{padding:12px;background:#0f1829;border:1px solid #26384d;border-radius:13px;color:#b9c8da;font-size:12px;align-self:start}.brief summary{font-weight:800;cursor:pointer;color:#cce0f0}.brief p{margin:9px 0}.record{display:flex;justify-content:space-between;border-top:1px solid #263c50;padding-top:8px}.record b{color:var(--mint)}.footer{font-size:10px;margin:11px 0;color:#929fb3}
 @media(min-width:681px){header .wrap{height:54px}main{padding-top:16px}.arena{max-height:766px}.hud>div{padding:8px 12px}.modal{padding:14px}.overlay{padding:22px}.pilots button{padding:8px 9px 10px} }
@@ -38,12 +38,48 @@ main{padding:10px 14px 24px}main h1{margin:0;font-size:23px;line-height:1.2;lett
 }
 @media(pointer:coarse){.touch-note{display:inline}.desk-note{display:none}}
 @media(max-width:680px) and (max-height:620px){.arena{min-height:235px}.glyph{max-height:44px}}
+
+/* Flower's battle station: terrain in the viewport, controls and sensors in an independent console. */
+.rts-flower .arena{outline:1px solid #190d08;outline-offset:-2px}
+.rts-flower .arena canvas{image-rendering:pixelated}
+.rts-flower .arena::before,.rts-flower .arena::after{clip-path:none;inset:0;border:0;box-shadow:inset 0 0 0 2px #060807,inset 0 0 0 3px #d2974a43;z-index:1}
+.rts-flower .arena::after{display:none}
+.flight-console{display:grid;grid-template-columns:minmax(86px,1fr) minmax(122px,1.55fr) minmax(140px,1.5fr);min-width:0;gap:5px;padding:7px 7px 4px;align-items:stretch;background:linear-gradient(#202729,#0e1515);border-top:2px solid #687256;box-shadow:inset 0 2px #0a1010;--terminal-fg:#aed588;--terminal-dim:#7f976e}
+.flight-module{min-width:0;background:linear-gradient(#0c1513,#070d0c);padding:4px;border:1px solid #555e40;box-shadow:inset 0 0 0 1px #080b08}
+.flight-module-label{display:flex;justify-content:space-between;gap:4px;align-items:center;white-space:nowrap;color:var(--terminal-fg);font:750 8px/1.2 var(--mono);letter-spacing:.12em;margin:0 0 3px;padding:2px 2px 3px;border-bottom:1px solid #333d2e}
+.flight-module-label small{font:inherit;color:var(--terminal-dim);letter-spacing:0}
+.flight-radar{margin:0}
+.flight-radar canvas{width:100%;height:57px;display:block;background:#020908;image-rendering:pixelated}
+.pilot-info{display:grid;grid-template-columns:46px minmax(0,1fr);gap:5px;align-items:center}
+.pilot-portrait{min-width:0;aspect-ratio:1;background:radial-gradient(ellipse,#29352b,#0a110e 70%);border:1px solid #485239;position:relative;display:grid;place-items:center}
+.pilot-portrait::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px);pointer-events:none}
+.pilot-portrait img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.flight-info-text{min-width:0;line-height:1.14}
+.flight-info-text strong{font-size:12px;color:#f3d9a0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flight-info-text small{font:750 8px/1.2 var(--mono);color:var(--terminal-fg);display:block;margin-top:3px;white-space:nowrap}
+.flight-hp{display:block;height:6px;margin-top:5px;background:repeating-linear-gradient(90deg,#312d21 0 6px,#0e1410 6px 8px);border:1px solid #414834}
+.flight-hp i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,#82bf5d 0 6px,#192815 6px 8px)}
+.flight-module .toolbar{padding:0;background:none;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:4px}
+.flight-module .toolbar button{min-width:0;min-height:52px;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;line-height:1.1;border-radius:0;font-size:10px}
+.flight-module .toolbar button::before{content:attr(data-symbol);display:block;color:#dacf9d;font:800 15px/1 var(--mono)}
+.flight-module .toolbar kbd{display:inline-block;font:800 8px/1.1 var(--mono);color:#b8cc9f;white-space:nowrap}
+
+.flight-action{font-size:10px;font-weight:800}
+.rts-flower .hint{min-height:25px;background:#0d1614;color:#a7c598;border-top:1px solid #343c2c}
+.rts-flower .overlay{background-blend-mode:normal}
+.rts-flower .modal{clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);border:2px solid #82724d;background:linear-gradient(143deg,#1a2421f4,#0e1918f1);padding:10px}
+.rts-flower .modal .tag{color:#abc487}.rts-flower .pilots button{border-radius:0}
+@media(min-width:681px){.rts-flower .arena{max-height:min(660px,calc(100svh - 249px));min-height:330px}.flight-console{gap:7px;padding:7px 9px 5px;grid-template-columns:minmax(108px,1fr) minmax(150px,1.45fr) minmax(182px,1.45fr)}.flight-radar canvas{height:67px}.pilot-info{grid-template-columns:54px minmax(0,1fr);gap:7px}.flight-module .toolbar button{min-height:65px;font-size:11px}.flight-action{font-size:12px}.flight-info-text small{font-size:10px}}
+@media(max-width:680px){.flight-console{grid-template-columns:68px minmax(0,.89fr) minmax(0,1.18fr);padding:4px 4px 3px;gap:3px}.flight-module{padding:3px}.flight-module-label{font-size:7px;letter-spacing:.04em}.flight-module-label small{display:none}.flight-radar canvas{height:52px}.pilot-info{grid-template-columns:34px minmax(0,1fr);gap:4px}.flight-info-text b{font-size:10px}.flight-info-text small{font-size:8px}.flight-module .toolbar button{min-height:49px}.flight-module .toolbar kbd{display:none}.rts-flower .arena{max-height:calc(100svh - 207px)}}
+@media(max-width:365px){.flight-console{grid-template-columns:58px minmax(0,.85fr) minmax(0,1.15fr)}.pilot-info{grid-template-columns:25px minmax(0,1fr);gap:3px}.flight-info-text strong{font-size:10px}.flight-action{font-size:9px}}
+@media(max-height:550px) and (orientation:landscape){.rts-flower .arena{min-height:225px;max-height:none}}
 </style>
+<link rel="stylesheet" href="./rts-console.css">
 </head>
-<body>
-<header><div class="wrap"><a href="./lobby.html">‹ 방구석 오락실</a><b>FLOWER</b><span class="network">SECTOR 03</span></div></header>
+<body class="rts-page rts-stars rts-flower">
+<header><div class="wrap"><a href="./lobby.html">‹ 방구석 오락실</a><b>FLOWER</b><span class="network">UMS / 03</span></div></header>
 <main class="wrap">
-<div class="titleline"><h1>하떨별 <span>FLOWER</span></h1><span class="signal">SURVIVAL SYSTEM</span></div>
+<div class="titleline"><h1>하떨별 <span>FLOWER</span></h1><span class="signal">공중 생존 작전</span></div>
 <div class="layout">
 <section class="play" aria-label="하떨별 전투">
 <div class="hud"><div><i>01</i>남은 시간<b id="time">20:20</b></div><div><i>02</i>기체 내구도<b id="health">1/1</b></div><div><i>03</i>미네랄<b id="minerals">0</b></div><div><i>04</i>경험치<b id="score">0</b></div></div>
@@ -58,7 +94,11 @@ main{padding:10px 14px 24px}main h1{margin:0;font-size:23px;line-height:1.2;lett
 <button data-ship="2" aria-pressed="false"><span class="modelid">F03 / SCOUT</span><span class="glyph" style="--col:2"></span><strong>포도송이</strong><small>공중 2연발</small></button>
 </div><label class="range-mode"><input id="classic-range" type="checkbox">기존 사거리로 플레이</label><button id="start" class="primary">출격하기</button></section></div>
 </div>
-<div class="toolbar"><button id="upgrade" disabled>무기 강화</button><button id="pause" disabled>일시정지</button></div>
+<div class="flight-console" aria-label="비행 지휘 콘솔">
+<figure class="flight-module flight-radar"><figcaption class="flight-module-label">미니맵 <small>RADAR</small></figcaption><canvas id="radar" aria-label="미니맵: 초록색은 내 기체, 붉은색은 적" width="126" height="72"></canvas></figure>
+<section class="flight-module" aria-label="선택 기체"><div class="flight-module-label">선택 기체 <small>UNIT</small></div><div class="pilot-info"><div class="pilot-portrait"><img id="flight-portrait" src="./stars-v2-pilot-0.webp" alt=""></div><div class="flight-info-text"><strong id="pilot-name">딸기송이</strong><small id="pilot-level">무기 Lv.0</small><span class="flight-hp" aria-hidden="true"><i id="flight-hp-fill"></i></span></div></div></section>
+<section class="flight-module" aria-label="기체 명령"><div class="flight-module-label">기체 명령 <small>COMMAND</small></div><div class="toolbar"><button id="upgrade" data-symbol="▲" disabled><span id="upgrade-label" class="flight-action">무기 강화</span><kbd>U</kbd></button><button id="pause" data-symbol="Ⅱ" disabled><span id="pause-label" class="flight-action">일시정지</span><kbd>P</kbd></button></div></section>
+</div>
 <p class="hint" id="hint" role="status">전장을 드래그하거나 방향키/WASD로 움직이세요.</p>
 </section>
 <details class="brief"><summary>조작 및 원본 규칙 안내</summary><p>폰에서는 원하는 곳을 탭하거나 아무 곳에서 드래그해 이동 방향을 정하세요. PC는 방향키 또는 WASD, 강화 U, 일시정지 P/ESC를 사용할 수 있어요. 첫 20초가 지나면 초록색 원 안의 적을 자동 공격해요. 공격 버튼을 누를 필요가 없어요. 기본 사거리는 기존 웹 버전의 1.5배이며, 출격 전에 기존 사거리를 고를 수 있어요.</p><p>Flower 맵의 20:20 타이머, 기체 3종, 637기 레이스 초기 배치, 시간대별 등장 및 이동 구역, 격추 보상과 무기 강화 비용을 반영했습니다. 딸기 12, 초코 16, 포도 6레벨까지 강화할 수 있어요.</p><div class="record"><span>내 최고 경험치</span><b id="best">0</b></div></details>
@@ -68,26 +108,38 @@ main{padding:10px 14px 24px}main h1{margin:0;font-size:23px;line-height:1.2;lett
 <script>
 'use strict';
 const M={"wraiths":[[1888,1888],[1856,1824],[1824,1760],[1792,1696],[1792,1632],[1824,1568],[1856,1504],[1920,1472],[1984,1664],[2048,1728],[2112,1728],[2144,1696],[2176,1632],[2176,1568],[2176,1504],[2112,1472],[2048,1440],[1984,1440],[2208,2208],[2240,2272],[2272,2336],[2176,2624],[2112,2656],[2048,2656],[1984,2624],[1920,2560],[1920,2496],[1920,2432],[1984,2368],[2048,2368],[2112,2432],[2048,1888],[2208,2048],[2208,1888],[2272,1856],[2336,1824],[2400,1792],[2464,1792],[2528,1824],[2592,1856],[2624,1920],[2656,1984],[2656,2048],[2624,2112],[2592,2176],[2528,2176],[2464,2176],[2400,2144],[2368,2080],[2368,2016],[2432,1984],[1888,2208],[1824,2240],[1760,2272],[1696,2304],[1632,2304],[1504,2208],[1472,2144],[1472,2080],[1504,2016],[1536,1952],[1600,1952],[1664,1952],[1728,1984],[1760,2048],[1760,2112],[1696,2144],[1888,2048],[2048,2208],[2176,1824],[2208,1760],[2240,1696],[2272,1632],[2304,1568],[2368,1504],[2432,1504],[2496,1568],[2496,1632],[2432,1696],[2368,1664],[2400,1600],[2112,1888],[2208,2112],[2272,2176],[2336,2208],[2400,2240],[2464,2272],[2528,2304],[2592,2336],[2656,2400],[2656,2464],[2592,2528],[2528,2528],[2464,2464],[2496,2400],[2560,2432],[1984,2208],[1920,2272],[1888,2336],[1856,2400],[1824,2464],[1792,2528],[1760,2592],[1696,2656],[1632,2656],[1568,2592],[1568,2528],[1632,2464],[1696,2496],[1664,2560],[1888,1984],[1824,1920],[1760,1888],[1696,1856],[1632,1824],[1568,1792],[1504,1760],[1440,1696],[1440,1632],[1504,1568],[1568,1568],[1632,1632],[1600,1696],[1536,1664],[1760,1568],[1728,1504],[1664,1440],[1600,1376],[1536,1312],[1472,1280],[1408,1248],[1344,1216],[1280,1184],[1216,1152],[1152,1152],[1088,1152],[1024,1184],[960,1216],[896,1280],[864,1344],[832,1408],[832,1472],[1120,1600],[1152,1536],[1184,1472],[1152,1408],[928,1600],[992,1632],[1056,1632],[2528,1760],[2592,1728],[2656,1664],[2720,1600],[2784,1536],[2816,1472],[2848,1408],[2880,1344],[2912,1280],[2944,1216],[2944,1152],[2944,1088],[2912,1024],[2880,960],[2816,896],[2752,864],[2688,832],[2624,832],[2560,864],[2496,928],[2496,1120],[2464,992],[2464,1056],[2560,1184],[2624,1184],[2688,1152],[2720,1088],[2336,2528],[2368,2592],[2432,2656],[2496,2720],[2560,2784],[2624,2816],[2688,2848],[2752,2880],[2816,2912],[2880,2944],[2944,2944],[3008,2944],[3072,2912],[3136,2848],[3200,2816],[3232,2752],[3264,2688],[3264,2624],[3232,2560],[3168,2496],[2976,2496],[3040,2464],[3104,2464],[2912,2560],[2912,2624],[2944,2688],[1568,2336],[1504,2368],[1440,2432],[1376,2496],[1312,2560],[1280,2624],[1248,2688],[1216,2752],[1184,2816],[1152,2880],[1152,2944],[1152,3008],[1184,3072],[1216,3136],[1312,3232],[1376,3264],[1440,3264],[1504,3232],[1568,3168],[1600,3104],[1600,2976],[1632,3040],[1536,2912],[1472,2912],[1408,2944],[1376,3008],[2240,2592],[2272,2528],[2304,2464],[2304,2400],[1568,2272],[3008,2720],[1248,3200],[1088,1376],[1184,1088],[1120,1024],[1056,960],[992,864],[960,800],[992,288],[1024,224],[1056,160],[1088,96],[1344,32],[1408,32],[1472,64],[1536,96],[1600,160],[1664,352],[1632,480],[1568,544],[1312,544],[1248,480],[1216,416],[1248,352],[1504,576],[1664,224],[1760,384],[1824,448],[1888,480],[2080,480],[2144,448],[2208,384],[2240,320],[2240,256],[2240,192],[2208,128],[2144,64],[2080,64],[2016,64],[1952,128],[1952,256],[2016,288],[768,1504],[704,1536],[576,1536],[512,1504],[480,1440],[480,1312],[512,1248],[576,1216],[704,1216],[736,1280],[736,1344],[672,1376],[544,928],[608,896],[672,896],[736,960],[768,1024],[768,1088],[1152,64],[1216,32],[1280,32],[928,544],[928,736],[1024,896],[928,480],[960,416],[928,672],[928,608],[960,352],[1312,320],[1376,352],[1376,576],[1440,576],[1664,416],[1664,288],[1728,320],[1920,192],[2080,256],[2112,192],[1952,512],[2016,512],[1504,640],[1472,704],[1440,768],[1408,832],[1440,896],[1472,960],[1536,992],[1600,992],[1664,960],[1696,896],[1664,832],[1600,800],[1536,832],[608,1344],[640,1216],[736,1152],[512,992],[544,1056],[3008,1184],[3072,1120],[4064,1280],[4064,1344],[4064,1408],[4032,1472],[3968,1120],[3904,1088],[3840,1056],[3776,1024],[3712,1024],[3648,992],[3584,992],[3520,992],[3456,992],[4000,1536],[3936,1600],[3872,1664],[3808,1664],[3744,1664],[3680,1664],[3616,1632],[3552,1568],[3520,1504],[3520,1440],[3520,1376],[3552,1312],[3616,1248],[3680,1216],[3744,1248],[3776,1312],[3744,1376],[3392,992],[3328,1024],[3136,1088],[3200,1056],[3264,1024],[4000,1152],[4032,1184],[4064,1216],[3776,1728],[3712,1760],[3648,1824],[3616,1888],[3584,1952],[3584,2016],[3616,2080],[3648,2144],[3712,2208],[3776,2240],[3840,2240],[3904,2240],[3968,2208],[4032,2144],[4032,2080],[4032,2016],[3968,1952],[3904,1920],[3840,1952],[3808,2016],[3840,2080],[3904,2112],[3456,1504],[3392,1472],[3328,1440],[3264,1408],[3200,1440],[3136,1472],[3104,1536],[3104,1600],[3136,1664],[3200,1696],[3264,1664],[3296,1600],[3264,1536],[2880,4064],[2816,4064],[2752,4064],[2688,4064],[2944,4032],[3008,4000],[3040,3936],[3072,3872],[3104,3808],[3136,3744],[3136,3680],[3168,3616],[3168,3552],[3168,3488],[3168,3424],[3168,3360],[2624,4032],[2560,4000],[2496,3936],[2432,3872],[2432,3808],[2432,3744],[2432,3680],[2464,3616],[2528,3552],[2592,3520],[2656,3520],[2720,3520],[2784,3552],[2848,3616],[2880,3680],[2848,3744],[2784,3776],[2720,3744],[2368,3776],[2336,3712],[2272,3648],[2208,3616],[2144,3584],[2080,3584],[2016,3616],[1952,3648],[1888,3712],[1856,3776],[1856,3840],[1856,3904],[1888,3968],[1952,4032],[2016,4032],[2080,4032],[2144,3968],[2176,3904],[2144,3840],[2080,3808],[1984,3904],[2592,3456],[2624,3392],[2656,3328],[2688,3264],[2656,3200],[2624,3136],[2560,3104],[2496,3104],[2432,3136],[2400,3200],[2432,3264],[2496,3296],[2560,3264],[3136,3296],[3136,3232],[3104,3168],[3072,3104],[3040,3040],[2976,3008],[32,2880],[32,2816],[32,2752],[32,2688],[64,2944],[96,3008],[160,3040],[224,3072],[288,3104],[352,3136],[416,3136],[480,3168],[544,3168],[608,3168],[672,3168],[736,3168],[64,2624],[96,2560],[160,2496],[224,2432],[288,2432],[352,2432],[416,2432],[480,2464],[544,2528],[576,2592],[576,2656],[576,2720],[544,2784],[480,2848],[416,2880],[352,2848],[320,2784],[352,2720],[800,3136],[864,3136],[928,3104],[992,3072],[1056,3040],[1120,2976],[320,2368],[384,2336],[448,2272],[480,2208],[512,2144],[512,2080],[480,2016],[448,1952],[384,1888],[320,1856],[256,1856],[192,1856],[128,1888],[64,1952],[64,2016],[64,2080],[128,2144],[192,2176],[256,2144],[288,2080],[256,2016],[192,1984],[640,2592],[704,2624],[768,2656],[832,2688],[896,2656],[960,2624],[992,2560],[992,2496],[960,2432],[896,2400],[832,2432],[800,2496],[832,2560],[448,1376],[640,1568],[864,1536],[2592,768],[2560,704],[2528,640],[2560,576],[2592,512],[2656,480],[2720,448],[2784,480],[2848,512],[2880,576],[2880,640],[2880,704],[2816,736],[2752,736],[2720,672],[2752,608],[2944,736],[3008,768],[3072,768],[3136,736],[3200,672],[3200,608],[3168,544],[3104,512],[3040,544],[3328,2592],[3392,2560],[3456,2528],[3520,2560],[3584,2592],[3616,2656],[3648,2720],[3616,2784],[3584,2848],[3520,2880],[3456,2880],[3392,2880],[3360,2816],[3360,2752],[3424,2720],[3488,2752],[3360,2944],[3328,3008],[3328,3072],[3360,3136],[3424,3200],[3488,3200],[3552,3168],[3584,3104],[3552,3040],[1472,3328],[1504,3392],[1536,3456],[1504,3520],[1472,3584],[1408,3616],[1344,3648],[1280,3616],[1216,3584],[1184,3520],[1184,3456],[1184,3392],[1248,3360],[1312,3360],[1344,3424],[1312,3488],[1120,3360],[1056,3328],[992,3328],[928,3360],[864,3424],[864,3488],[896,3552],[960,3584],[1024,3552],[2016,3840]],"regions":[[0,0,4096,4096],[1952,1952,2144,2144],[1888,3392,1952,3456],[2016,3264,2080,3328],[2144,3392,2208,3456],[0,0,4096,4096],[1888,3264,2208,3584],[13,12,2048,2048],[2048,11,4079,2047],[13,2048,2048,4080],[2048,2047,4082,4080],[2208,640,2272,704],[1824,640,1888,704],[3392,1824,3456,1888],[3392,2208,3456,2272],[640,2208,704,2272],[640,1824,704,1888],[1824,3392,1888,3456],[2208,3392,2272,3456],[3040,992,3104,1056],[3040,3040,3104,3104],[992,992,1056,1056],[992,3040,1056,3104],[0,0,1024,2048],[1024,0,2048,2048],[2048,0,3072,2048],[3072,0,4096,2048],[0,2048,1024,4096],[1024,2048,2048,4096],[2048,2048,3072,4096],[3072,2048,4096,4096],[2368,1344,2432,1408],[2496,1472,2560,1536],[2624,1600,2688,1664],[2752,1728,2816,1792],[2752,2304,2816,2368],[2624,2432,2688,2496],[2496,2560,2560,2624],[1920,1920,2048,2176],[2048,1920,2176,2176],[1889,1857,1898,1866],[1921,1857,1930,1866],[1953,1857,1962,1866],[1985,1857,1994,1866],[2017,1857,2026,1866],[2081,1857,2090,1866],[2976,448,3040,512],[2976,3584,3040,3648],[1056,3584,1120,3648],[1056,448,1120,512],[2208,1792,2304,1888],[1792,1792,1888,1888],[1792,2208,1888,2304],[2208,2208,2304,2304],[2112,1856,2144,1888],[1952,1952,2144,2144],[2368,2688,2432,2752],[1664,2688,1728,2752],[1536,2560,1600,2624],[1408,2432,1472,2496],[1280,2336,1344,2400],[1280,1728,1344,1792],[1408,1600,1472,1664],[1536,1472,1600,1536],[0,0,4096,4096],[1984,2688,2048,2912],[1664,1344,1728,1408],[2016,1568,2080,1632],[2016,2464,2080,2528],[2464,2016,2528,2080],[1568,2016,1632,2080],[2016,640,2080,704],[3392,2016,3456,2080],[640,2016,704,2080],[2016,3392,2080,3456]],"orders":[[20,59,[[64,1,230]]],[157,157,[[1,1,230],[7,49,230],[8,46,230],[9,48,230],[10,47,230]]],[158,189,[[1,1,230],[49,49,230],[46,46,230],[48,48,230],[47,47,230]]],[487,487,[[64,1,230]]],[497,524,[[7,8,230],[8,7,230],[9,10,230],[10,9,230]]],[803,803,[[7,73,230],[8,71,230],[9,74,230],[10,72,230]]],[804,842,[[71,67,230],[67,31,230],[31,66,230],[66,1,230],[73,70,230],[70,61,230],[61,60,230],[60,1,230],[72,69,230],[69,35,230],[35,34,230],[34,1,230],[74,68,230],[68,57,230],[57,56,230],[56,1,230],[56,55,230],[1,1,230]]],[1052,1099,[[1,1,230]]],[1052,1099,[[23,16,230],[24,12,230],[25,11,230],[26,13,230],[27,17,230],[28,15,230],[29,14,230],[30,18,230]]],[1055,1099,[[16,21,230],[12,21,230],[13,19,230],[11,19,230],[17,22,230],[15,22,230],[18,20,230],[14,20,230],[21,61,8],[21,62,88],[21,63,49],[21,66,47],[19,31,8],[19,32,88],[19,33,49],[19,34,47],[22,57,8],[22,58,88],[22,59,49],[22,60,47],[20,35,8],[20,36,88],[20,37,49],[20,56,47],[61,1,230],[62,1,230],[63,1,230],[66,1,230],[32,1,230],[33,1,230],[34,1,230],[31,1,230],[58,1,230],[59,1,230],[60,1,230],[57,1,230],[36,1,230],[37,1,230],[56,1,230],[35,1,230]]],[157,189,[[64,1,88]]],[256,299,[[64,1,49]]],[410,440,[[64,1,47]]],[410,440,[[51,1,47],[50,1,47],[52,1,47],[53,1,47]]],[488,524,[[51,1,49],[53,1,49]]],[601,601,[[64,1,71]]],[849,849,[[64,1,71]]],[1106,1106,[[64,1,71]]],[803,841,[[39,1,47],[38,1,47]]]],"waves":[[20,49,12,[[8,51,2],[8,50,2],[8,52,2],[8,53,2]]],[157,189,12,[[88,51,2],[88,50,2],[88,52,2],[88,53,2]]],[256,299,12,[[49,51,1],[49,50,1],[49,52,1],[49,53,1]]],[410,440,12,[[47,51,3],[47,50,3],[47,52,3],[47,53,3]]],[488,524,12,[[49,51,1],[49,53,1]]],[600,600,0,[[71,38,5],[71,39,5]]],[848,848,0,[[71,38,5],[71,39,5]]],[1105,1105,0,[[71,38,5],[71,39,5]]],[803,841,12,[[47,38,4],[47,38,4],[47,39,4],[47,39,4]]]],"roam":[60,115,190,275,330,385,387,442,497,525,605,660,715,717,770,843,907,962,1017,1100,1155,1205],"warnings":[[113,77],[273,77],[328,77],[383,84],[440,77],[603,77],[658,77],[713,84],[905,77],[960,77],[1015,77],[1153,77],[56,80],[186,80],[521,80],[839,80],[1096,80]],"scores":[[200,4,25],[2400,2,15],[800,1,10],[1600,3,20],[2050,5,50],[4800,4,30],[400,8,50],[3200,3,25],[2400,4,30],[1000,5,35],[4000,5,35],[2600,6,40],[1800,7,45]],"bonus":[[200,2,100],[700,3,110],[1200,4,120],[1700,5,130],[2300,6,140],[3000,7,150],[3800,8,160],[5000,9,170],[6000,10,180],[8000,11,190],[10000,12,200],[12500,13,210],[15000,14,220],[17500,15,230],[20000,15,230],[22500,16,240],[25000,17,250]]};
-const $=x=>document.getElementById(x), canvas=$('field'), c=canvas.getContext('2d');
+const $=x=>document.getElementById(x), canvas=$('field'), c=canvas.getContext('2d'), radar=$('radar'), radarCtx=radar.getContext('2d');
 const W=400;let H=470;const S=.29,D=4096,TOTAL=1220, center=n=>{const a=M.regions[n];return[(a[0]+a[2])/2,(a[1]+a[3])/2]};
 const ships=[{name:'딸기송이',color:'#ff849f',hp:257/256,armor:0,size:1,speed:106.7,base:0,plus:1,cd:22/16,range:160,cost:0,step:1,cap:12,hits:1}, {name:'초코송이',color:'#ffc077',hp:300,armor:3,size:.5,speed:106.7,base:0,plus:1,cd:30/16,range:96,cost:3,step:4,cap:16,hits:1}, {name:'포도송이',color:'#c69eff',hp:1025/256,armor:0,size:1,speed:80,base:0,plus:1,cd:22/16,range:128,cost:4,step:3,cap:6,hits:2}];
 const types={8:{hp:257/256,damage:0,cd:22/16,range:160,score:800,color:'#ff6f89',v:105,size:1},88:{hp:1025/256,damage:0,cd:22/16,range:128,score:2400,color:'#ffbb73',v:80,hits:2,size:1},49:{hp:1793/256,cd:0,score:1600,color:'#f696ed',v:108,size:.5},47:{hp:1281/256,damage:110,cd:1/16,range:10,score:200,color:'#fcf398',v:145,size:.5},71:{hp:5121/256,damage:0,cd:45/16,range:160,score:2050,color:'#a2a8ff',v:77,size:1}};
 const art=new Image(), oldAtlas=new Image(), atlas=new Image(), v2Atlas=new Image(), v2Fx=new Image();
-art.decoding='async';art.onerror=()=>{if(!art.src.endsWith('/flower-orbit-field.webp'))art.src='./flower-orbit-field.webp';};art.src='./stars-v2-arena.webp';
-const sheetSamples=new Map();
+const terrainCandidates=['./rts-stars-terrain.webp','./stars-v2-arena.webp','./flower-orbit-field.webp'];let terrainIndex=0;
+art.decoding='async';art.onerror=()=>{if(++terrainIndex<terrainCandidates.length)art.src=terrainCandidates[terrainIndex];};art.src=terrainCandidates[terrainIndex];
+const sheetSamples=new Map(), variantTiles=new Map();
 function spriteSamples(img,rows){
  const tiles=[];
  for(let row=0;row<rows;row++)for(let col=0;col<3;col++){
-  const tile=document.createElement('canvas');tile.width=tile.height=92;
+  const tile=document.createElement('canvas'),n=img===v2Atlas?34:92;tile.width=tile.height=n;
   const ctx=tile.getContext('2d');ctx.imageSmoothingQuality='high';
   const w=img.naturalWidth/3,h=img.naturalHeight/(img===oldAtlas?2:rows);
-  ctx.drawImage(img,col*w,row*h,w,h,0,0,92,92);
+  ctx.drawImage(img,col*w,row*h,w,h,0,0,n,n);
   tiles.push(tile);
  }
  sheetSamples.set(img,tiles);
 }
 atlas.onload=()=>{spriteSamples(atlas,2);if(!sheetSamples.has(v2Atlas))document.documentElement.classList.add('old-hd');};
-v2Atlas.onload=()=>{spriteSamples(v2Atlas,2);document.documentElement.classList.add('hd');};
+v2Atlas.onload=()=>{
+ spriteSamples(v2Atlas,2);
+ // Preserve the original silhouettes and shade special units once, outside the render loop.
+ const tiles=sheetSamples.get(v2Atlas);
+ for(const [id,cell,tint,alpha] of [[47,3,'#ffe880',.43],[49,4,'#ff8bd1',.36],[88,4,'#a9bcf8',.19],[71,5,'#e4915f',.13]]){
+  const tile=document.createElement('canvas');tile.width=tile.height=tiles[cell].width;
+  const ctx=tile.getContext('2d');
+  ctx.drawImage(tiles[cell],0,0);ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=alpha;
+  ctx.fillStyle=tint;ctx.fillRect(0,0,tile.width,tile.height);variantTiles.set(id,tile);
+ }
+ document.documentElement.classList.add('hd');
+};
 v2Fx.onload=()=>spriteSamples(v2Fx,2);
 v2Atlas.src='./stars-v2-ships.webp';v2Fx.src='./stars-v2-effects.webp';
 oldAtlas.onload=()=>spriteSamples(oldAtlas,1);
@@ -119,11 +171,20 @@ const modeText={pause:'일시정지',prep:'자동 공격까지 '+Math.ceil(20-el
 if($('flight-mode').textContent!==modeText)$('flight-mode').textContent=modeText;
 $('flight-state').dataset.mode=mode;
 $('upgrade').disabled=status!=='run'||elapsed<20||level>=ships[selected].cap||minerals<cost;
-$('upgrade').textContent=level>=ships[selected].cap?`무기 Lv.${level} · 최대`:`무기 Lv.${level} → ${level+1} · ${cost} M`;
+const uLabel=level>=ships[selected].cap?'최대 강화':`강화 · ${cost} M`;
+if($('upgrade-label').textContent!==uLabel)$('upgrade-label').textContent=uLabel;
+$('upgrade').title=`무기 강화 (U) · 현재 레벨 ${level}`;
+const pilot=ships[selected], portrait='./stars-v2-pilot-'+selected+'.webp', hpPct=Math.ceil(100*clamp(player.hp/pilot.hp,0,1))+'%';
+if($('flight-portrait').getAttribute('src')!==portrait)$('flight-portrait').src=portrait;
+if($('pilot-name').textContent!==pilot.name)$('pilot-name').textContent=pilot.name;
+const weapon='무기 Lv.'+level;
+if($('pilot-level').textContent!==weapon)$('pilot-level').textContent=weapon;
+if($('flight-hp-fill').style.width!==hpPct)$('flight-hp-fill').style.width=hpPct;
+
 }
 function note(str){$('hint').textContent=str;}
 function choose(i){selected=i;for(const b of $('pilots').children)b.setAttribute('aria-pressed',String(+b.dataset.ship===i));if(status==='ready'||status==='end')setup();}
-function begin(){rangeMultiplier=rangeControl.checked?1:1.5;setup();status='run';$('overlay').hidden=true;$('pause').disabled=false;$('pause').textContent='일시정지';hud();canvas.focus({preventScroll:true});note('첫 20초 동안 레이스 편대 사이의 빈 방향으로 빠져나가세요.');}
+function begin(){rangeMultiplier=rangeControl.checked?1:1.5;setup();status='run';$('overlay').hidden=true;$('pause').disabled=false;$('pause-label').textContent='일시정지';hud();canvas.focus({preventScroll:true});note('첫 20초 동안 레이스 편대 사이의 빈 방향으로 빠져나가세요.');}
 function finish(win){status='end';if(exp>best){best=exp;try{localStorage.setItem('arcade-flower-best-v2',best)}catch{}}
 $('overlay').hidden=false;$('dialog-title').textContent=win?'Flower 임무 완수':'기체를 잃었습니다';$('dialog-detail').textContent=`경험치 ${exp.toLocaleString('ko')} · 격추 점수 ${score.toLocaleString('ko')} · 무기 Lv.${level}`;$('start').textContent='다시 출격';$('pause').disabled=true;hud();}
 function upgrade(){if($('upgrade').disabled)return;minerals-=ships[selected].cost+ships[selected].step*level;level++;hud();note(`${ships[selected].name} 무기 Lv.${level}`);}
@@ -131,7 +192,7 @@ function pause(returnFocus=true){
  if(status!=='run'&&status!=='pause')return;
  status=status==='run'?'pause':'run';keys.clear();cancelPointer();
  const stopped=status==='pause';$('resume-overlay').hidden=!stopped;
- $('pause').textContent=stopped?'계속하기':'일시정지';
+ $('pause-label').textContent=stopped?'계속하기':'일시정지';
  if(returnFocus)(stopped?$('resume'):canvas).focus({preventScroll:true});
  note(stopped?'일시정지 중':'사거리 안의 적을 자동으로 공격합니다.');hud();
 }
@@ -213,13 +274,17 @@ const wings=[
 function aircraft(e,pilot){
  const x=sx(e.x),y=sy(e.y);if(x<-29||x>W+29||y<-29||y>H+29)return;
  const elite=e.id===71, heavy=e.id===49, scourge=e.id===47, scout=e.id===88;
- const a=pilot?ships[selected].color:types[e.id].color, size=pilot?39:elite?42:heavy?33:scout?26:scourge?18:23;
+ const a=pilot?ships[selected].color:types[e.id].color, size=pilot?38:elite?40:heavy?30:scout?26:scourge?18:21;
  c.save();c.translate(x,y);
+ // Classic RTS selection ring is intentionally world-aligned, not affected by bank/heading.
  if(pilot||elite){
-  c.strokeStyle=pilot?'#a3f0d3e0':'#e0a876';c.lineWidth=1; c.beginPath(); c.ellipse(0,0,size*.46,size*.31,0,0,6.3);c.stroke();
-  c.fillStyle=pilot?'#a3f0d3':'#ffb588';c.fillRect(-1,-size*.39,3,2);c.fillRect(-1,size*.39,3,2);
+  c.beginPath();c.ellipse(1,4,size*.53,size*.29,0,0,Math.PI*2);
+  c.strokeStyle='#000b07';c.lineWidth=3;c.stroke();
+  c.strokeStyle=pilot?'#91f651':'#eb7862';c.lineWidth=1.25;c.stroke();
+  c.fillStyle=pilot?'#b6ff76':'#ffb588';c.fillRect(-size*.50,3,3,2);c.fillRect(size*.47,3,3,2);
  }
- c.rotate(e.ori);
+ const bearing=Math.round(e.ori*16/Math.PI)*Math.PI/16;
+ c.rotate(bearing);
  if((pilot||elite||scout)&&(!reduce||pilot)){
    const width=pilot?size*.54:size*.38;
    const plume=c.createLinearGradient(-size*.15,0,-size*.68,0);plume.addColorStop(0,pilot?'#e1f4d7':'#ffd29c');plume.addColorStop(.29,pilot?'#83cfd0ce':'#f4a278aa');plume.addColorStop(1,'#7f8aab00');
@@ -229,7 +294,12 @@ function aircraft(e,pilot){
  const shipTiles=sheetSamples.get(v2Atlas);
  if(shipTiles){
    const cell=pilot?selected:elite?5:heavy||scout?4:3;
-   c.drawImage(shipTiles[cell],-size*.57,-size*.57,size*1.14,size*1.14);
+   c.imageSmoothingEnabled=false;
+   // Six authored silhouettes, downsampled once then drawn with crisp directional steps.
+   if(pilot||elite){c.save();c.rotate(-bearing);c.fillStyle='#03060586';c.beginPath();c.ellipse(3,6,size*.44,size*.16,0,0,Math.PI*2);c.fill();c.restore();}
+   c.drawImage((!pilot&&variantTiles.get(e.id))||shipTiles[cell],-size*.57,-size*.57,size*1.14,size*1.14);
+   if(pilot){c.fillStyle='#b5f76c';c.fillRect(3,-1,3,2);c.fillRect(-size*.31,-size*.19,2,2);c.fillRect(-size*.31,size*.17,2,2);}
+
    if(e.flash>0){c.globalAlpha=Math.min(1,e.flash*6);c.strokeStyle='#fff3cf';c.beginPath();c.arc(0,0,size*.32,0,Math.PI*2);c.stroke();}
    c.restore();return;
  }
@@ -268,7 +338,7 @@ function paint(){
  if(artSrc){
    const w=fieldCache.width,h=fieldCache.height;
    const driftX=reduce?0:(ox-53)*.25,driftY=reduce?0:(oy-53)*.25;
-   c.drawImage(fieldCache,Math.round((W-w)/2-driftX),Math.round((H-h)/2-driftY));c.fillStyle='#08152b14';c.fillRect(0,0,W,H);
+   c.drawImage(fieldCache,Math.round((W-w)/2-driftX),Math.round((H-h)/2-driftY));c.fillStyle='#08152b26';c.fillRect(0,0,W,H);
  }
  c.strokeStyle='#c1dce20c';c.lineWidth=.7;c.beginPath();
  for(let x=0;x<=D;x+=256){const pos=sx(x);if(pos>=0&&pos<=W){c.moveTo(pos,0);c.lineTo(pos,H);}}
@@ -286,7 +356,10 @@ function paint(){
      const x0=sx(f.x+(f.tx-f.x)*tail),y0=sy(f.y+(f.ty-f.y)*tail);
      const dx=x-x0,dy=y-y0,len=Math.hypot(dx,dy),w=Math.max(9,len+6),h=f.style===1?14:f.hostile?8:11;
      c.save();c.translate((x+x0)/2,(y+y0)/2);c.rotate(Math.atan2(dy,dx));c.globalAlpha=(1-z)*.94;
-     c.drawImage(fxTiles[f.style],-w/2,-h/2,w,h);c.restore();continue;
+     c.drawImage(fxTiles[f.style],-w/2,-h/2,w,h);
+     c.fillStyle=f.hostile?'#ffd2a5':'#ecffad';c.globalAlpha=Math.max(.15,1-z);
+     c.fillRect(Math.max(0,len*.35)-1,-1,f.hostile?3:4,2);
+     c.restore();continue;
    }
    c.globalAlpha=.91*(1-z);c.strokeStyle=f.hostile?'#ff896a':'#b5f7df';c.lineWidth=f.hostile?1.85:2.25;c.beginPath();c.moveTo(sx(f.x+(f.tx-f.x)*tail),sy(f.y+(f.ty-f.y)*tail));c.lineTo(x,y);c.stroke();
    c.fillStyle=f.hostile?'#ffe1b2':'#e9fff5';c.fillRect(x-1.2,y-1.2,2.4,2.4);
@@ -299,32 +372,44 @@ function paint(){
  }
  c.globalAlpha=1;c.lineCap='butt';
  for(const p of particles){c.globalAlpha=Math.min(1,p.life*3);c.strokeStyle=p.color;c.lineWidth=p.life>.2?1.5:1;c.beginPath();c.moveTo(sx(p.x),sy(p.y));c.lineTo(sx(p.x-p.vx*.024),sy(p.y-p.vy*.024));c.stroke();}c.globalAlpha=1;
- if(status==='run'&&elapsed>=20){const rr=firingRange(ships[selected])*S,x=sx(player.x),y=sy(player.y);c.save();c.strokeStyle='#091825bf';c.lineWidth=2.7;c.beginPath();c.arc(x,y,rr,0,Math.PI*2);c.stroke();c.strokeStyle='#adf8cbb3';c.lineWidth=1.15;c.setLineDash([4,5]);c.stroke();c.restore();
+ if(status==='run'&&elapsed>=20){const rr=firingRange(ships[selected])*S,x=sx(player.x),y=sy(player.y);c.save();c.strokeStyle='#091825bf';c.lineWidth=2.7;c.beginPath();c.arc(x,y,rr,0,Math.PI*2);c.stroke();c.strokeStyle='#9aed6dbd';c.lineWidth=1.15;c.setLineDash([5,4]);c.stroke();c.restore();
  }
  if(status==='run'&&distance(player,{x:player.tx,y:player.ty})>200){
    const x=sx(player.tx),y=sy(player.ty);
    if(x>=0&&x<=W&&y>=0&&y<=H){
-     c.save();c.translate(x,y);c.strokeStyle='#d1feeadb';c.lineWidth=1.5;c.beginPath();c.arc(0,0,8,0,Math.PI*2);c.moveTo(-12,0);c.lineTo(-7,0);c.moveTo(7,0);c.lineTo(12,0);c.stroke();c.restore();
+     c.save();c.translate(x,y);c.strokeStyle='#aef376';c.lineWidth=1.5;c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.moveTo(-11,0);c.lineTo(-6,0);c.moveTo(6,0);c.lineTo(11,0);c.moveTo(0,-11);c.lineTo(0,-6);c.moveTo(0,6);c.lineTo(0,11);c.stroke();c.restore();
    }
  }
- c.fillStyle='#08111cdd';c.fillRect(319,17,66,77);c.strokeStyle='#788f97';c.strokeRect(319,17,66,77);
- c.fillStyle='#b3dbcb';c.font='700 7px monospace';c.fillText('TACTICAL RADAR',325,26);c.strokeStyle='#788f9766';c.beginPath();c.moveTo(319,29);c.lineTo(385,29);c.stroke();
- const mm=64/D;
- c.fillStyle='#c6766a9f';for(const e of enemies)if(e.id!==71)c.fillRect(320+e.x*mm,29+e.y*mm,1,1);
- c.fillStyle='#ffda9a';for(const e of enemies)if(e.id===71)c.fillRect(320+e.x*mm,29+e.y*mm,2,2);
- c.strokeStyle='#a8c4b180';c.lineWidth=.6;c.strokeRect(320+(cx-W/(2*S))*mm,29+(cy-H/(2*S))*mm,W/S*mm,H/S*mm);
- c.fillStyle='#e0fff2';c.fillRect(319+player.x*mm,28+player.y*mm,3,3);
- c.fillStyle='#c5d2dc';c.font='700 8px monospace';c.fillText('FLIGHT OPS / 03',16,25);
- c.fillStyle='#88a49b';c.fillText('AUX TRACKING ON',16,H-20);c.textAlign='right';c.fillText(Math.round(player.x)+' : '+Math.round(player.y),384,H-20);c.textAlign='start';
+ // Battle field is left unobstructed; the true tactical map lives below it.
+ c.fillStyle='#c5d2b4';c.font='700 8px monospace';c.fillText('FLIGHT OPS / 03',16,22);
+ c.textAlign='right';c.fillText('POS '+Math.round(player.x)+' : '+Math.round(player.y),384,H-15);c.textAlign='start';
  if(status==='run'&&(warnUntil>elapsed||elapsed<20)){
   const w=214,x=16,y=37, prep=elapsed<20&&status!=='pause',hot=!prep&&status!=='pause';
-  c.fillStyle=hot?'#2f1818ee':'#0f1e28ee';c.fillRect(x,y,w,47);
+  c.fillStyle=hot?'#2f1818ee':'#101a12ee';c.fillRect(x,y,w,47);
   c.strokeStyle=hot?'#f88266':'#87b4ad';c.strokeRect(x+.5,y+.5,w,47);
   c.fillStyle=hot?'#f88c72':'#87b4ad';c.fillRect(x,y,4,47);
   c.font='700 8px monospace';c.fillText(hot?'! SIGNAL WARNING':status==='pause'?'// OPERATIONS HOLD':'// LAUNCH CORRIDOR',x+12,y+15);
   c.font='bold 13px system-ui';c.fillStyle=hot?'#ffdbb5':'#e5f2e8';
   c.fillText(status==='pause'?'일시정지':prep?('출격 준비 · '+Math.ceil(20-elapsed)+'초'):warn,x+12,y+35);
  }
+}
+let lastRadar=-Infinity;
+function paintRadar(now){
+ if(now-lastRadar<90)return;
+ lastRadar=now;
+ const r=radarCtx,h=radar.height,w=radar.width,ms=(h-8)/D,x0=(w-h+8)/2,y0=4;
+ r.fillStyle='#050b09';r.fillRect(0,0,w,h);
+ r.fillStyle='#111b13';r.fillRect(x0,y0,h-8,h-8);
+ r.strokeStyle='#253224';r.lineWidth=1;
+ r.strokeRect(x0-.5,y0-.5,h-7,h-7);
+ for(let i=1;i<=3;i++){const n=i*(h-8)/4;r.beginPath();r.moveTo(x0+n,y0);r.lineTo(x0+n,h-4);r.moveTo(x0,y0+n);r.lineTo(w-x0,y0+n);r.stroke();}
+ r.fillStyle='#d65740bc';
+ for(const e of enemies)if(e.id!==71)r.fillRect(Math.round(x0+e.x*ms),Math.round(y0+e.y*ms),1,1);
+ r.fillStyle='#ffbe58';for(const e of enemies)if(e.id===71)r.fillRect(Math.round(x0+e.x*ms),Math.round(y0+e.y*ms),2,2);
+ r.save();r.beginPath();r.rect(x0,y0,h-8,h-8);r.clip();r.strokeStyle='#bece98a4';
+ r.strokeRect(x0+(cx-W/(2*S))*ms,y0+(cy-H/(2*S))*ms,W/S*ms,H/S*ms);r.restore();
+ if(player.hp>0){r.fillStyle='#b7fb7b';r.fillRect(Math.round(x0+player.x*ms)-1,Math.round(y0+player.y*ms)-1,3,3);}
+ r.fillStyle='#536046';r.fillRect(6,8,5,1);r.fillRect(6,8,1,5);r.fillRect(w-11,h-9,5,1);r.fillRect(w-7,h-13,1,5);
 }
 const controls={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};
 function point(e){const r=canvas.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];}
@@ -372,7 +457,7 @@ else addEventListener('resize',resizeField);
 resizeField();
 function animate(now){
 
- if(last&&status==='run')step(Math.min(.05,(now-last)/1000));last=now;paint();requestAnimationFrame(animate);
+ if(last&&status==='run')step(Math.min(.05,(now-last)/1000));last=now;paint();paintRadar(now);requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);
 

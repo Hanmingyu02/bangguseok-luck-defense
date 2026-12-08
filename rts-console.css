@@ -1,0 +1,79 @@
+/* Original CRT-era game console, shared by the three maps. */
+.rts-page {
+  --rts-ink: #e1e5ca;
+  --rts-dim: #a7b5a5;
+  --rts-accent: #b4e884;
+  --rts-hot: #f3d493;
+  --rts-bevel: #68736a;
+  --rts-top: #39433c;
+  --rts-mid: #252d29;
+  --rts-low: #121a1a;
+  --rts-bg: #090e10;
+  --rts-metal: linear-gradient(180deg,var(--rts-top),var(--rts-mid) 9%,var(--rts-low) 50%,var(--rts-mid) 100%);
+  --rts-in: inset 1px 1px #020606, inset -1px -1px #79847745;
+  --rts-out: inset 1px 1px #a1ac8f50, inset -1px -1px #0a1111, 0 2px 0 #030707;
+  --rts-mono: "Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  color-scheme:dark;
+  color:var(--rts-ink);
+  background:
+    radial-gradient(ellipse at 50% -120px,#303d38 0%, transparent 53%),
+    repeating-linear-gradient(135deg,#101618 0px,#101618 1px,#0b1012 1px,#0b1012 6px);
+}
+.rts-maple {--rts-top:#3a493a;--rts-mid:#2c382d;--rts-low:#13201b;--rts-bevel:#70826d;--rts-accent:#adf17e}
+.rts-rtd {--rts-top:#514633;--rts-mid:#3b3326;--rts-low:#211a16;--rts-bevel:#887758;--rts-accent:#eac973}
+.rts-stars {--rts-top:#364456;--rts-mid:#273342;--rts-low:#111b28;--rts-bevel:#64788d;--rts-accent:#77edca}
+.rts-page :is(header,.top) {
+  color:var(--rts-ink); background:linear-gradient(180deg,#323d39 0,#202926 15%,#0e1616 85%,#202b27);
+  border-bottom:1px solid var(--rts-bevel);box-shadow:0 2px #020606,0 4px #434f452f;
+}
+.rts-page :is(header h1,main h1,.hero h1){text-shadow:1px 2px 0 #060b0c,0 1px 12px #000}
+.rts-page :is(header a,.arcade-return,.logo){color:var(--rts-accent)}
+.rts-page :is(.arena,.panel,.play,.modal,.brief,.result>div,.pausebox,.resume>div,.rts-frame) {
+  border-radius:0; border-color:var(--rts-bevel); box-shadow:var(--rts-in),0 2px 0 2px #040909,0 6px 16px #0009;
+}
+.rts-page :is(.panel,.play,.modal,.brief,.resume>div,.rts-frame) {background:var(--rts-metal)}
+.rts-page .arena:not(.rts-stars .arena) {background-color:#0b1513}
+.rts-page :is(.hud,.topstats,.floor,.flight-state,.toolbar,.stage-tools,.target-readout,.roundline,.console,.quick) {
+  border-radius:0;border-color:var(--rts-bevel);
+  background-color:var(--rts-low);
+  color:var(--rts-ink);
+}
+.rts-page :is(.floor,.stage-tools,.target-readout,.flight-state,.toolbar,.quick){background-image:var(--rts-metal)}
+.rts-page :is(.hud b,.topstats strong,.wallet,.section-title,.rank,.flight-state b){color:var(--rts-hot)}
+.rts-page :is(.hud>div,.topstats>div,.hud>span,.stat-block,.status,.roundline) {
+  border-radius:0;background:linear-gradient(160deg,#0b1514,#182320);
+  box-shadow:var(--rts-in);border-color:#516254; color:var(--rts-dim);
+}
+.rts-page :is(.hud b,.topstats strong,.wallet,.clock,kbd,.best) {font-variant-numeric:tabular-nums;}
+.rts-page :is(.wallet,.tag,.mode,.signal,.network,.terminal,.eyebrow) {letter-spacing:.07em}
+.rts-page :is(.target-readout,.status,.brief p,.info,.hint,.footer,.detail,.lede) {color:var(--rts-dim)}
+.rts-page :is(button:not(.cell):not(.stock-pick),select,.button-like){
+  border-radius:0;border-color:var(--rts-bevel);
+  color:var(--rts-ink);background:linear-gradient(180deg,#48514b 0,var(--rts-mid) 43%,var(--rts-low) 47%,var(--rts-mid) 100%);
+  box-shadow:var(--rts-out);text-shadow:0 1px #080d0c;
+}
+.rts-page :is(button.primary,button.summon:not(:disabled),#start,#quickPause:not(:disabled),.play-go) {
+  color:#fff0b9;border-color:#b39655;
+  background:linear-gradient(#695c37,#40341e 48%,#282114 49%,#4d4028);text-shadow:0 1px #151007;
+}
+.rts-page :is(button:not(:disabled),a,select):focus-visible {outline:2px solid var(--rts-accent);outline-offset:3px}
+.rts-page :is(button[aria-pressed="true"]:not(.cell),.stock-pick[aria-pressed="true"]){
+  outline:1px solid var(--rts-accent);outline-offset:-2px;background-color:#31492a;color:#f3f8df;
+}
+.rts-page button:disabled {color:#bdc4af;filter:saturate(.42);opacity:.62}
+.rts-page .scene {box-shadow:inset 0 0 0 1px #030704;background:#091411}
+.rts-page .panel details {background:#151e1b}
+.rts-page :is(.bar,.titleline,.rts-caption) {border-block-end:1px solid #6573657d}
+.rts-page :is(.bar h2,.cardhead h2,.guide h2) {color:var(--rts-ink)}
+.rts-page .meter {box-shadow:var(--rts-in);background:#090d0c;border-color:#526754}
+.rts-page .meter i {background:repeating-linear-gradient(90deg,#98cc62 0 5px,#405d2b 5px 6px)}
+.rts-page progress {accent-color:var(--rts-accent)}
+.rts-page .readout-icon,.rts-page .unit canvas {border-radius:0;background-color:#0b1512;}
+.rts-page kbd {display:inline-grid;place-items:center;min-width:1.7em;border:1px solid #607567;background:#101917;color:var(--rts-accent);font:700 10px/1.6 var(--rts-mono);padding-inline:3px}
+.rts-page .rts-caption {
+  margin:0;padding:3px 6px;color:var(--rts-accent);font:700 10px/1.3 var(--rts-mono);letter-spacing:.1em;text-transform:uppercase;background:#111917;
+}
+.rts-page [hidden]{display:none!important}
+@media(hover:hover){.rts-page :is(button:not(:disabled):not(.cell),.button-like):hover {filter:brightness(1.14)}}
+@media(max-width:700px){.rts-page :is(.play,.panel,.arena){box-shadow:var(--rts-in),0 2px 0 #050807}}
+@media(prefers-reduced-motion:reduce){.rts-page *{scroll-behavior:auto!important;transition:none!important}}
