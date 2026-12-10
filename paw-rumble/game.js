@@ -128,7 +128,7 @@ function pet(i){
   const foot=orb(rig,cream,s*.27,.21,.12,.238,.235,.327);feet.push(foot);
  }
  const tail=orb(rig,fur,0,.72,-.43,.18,.39,.17);tail.rotation.x=-.65;
- return {name,root,rig,shade,pointer,arms,feet,head,x:0,z:0,y:0,vx:0,vz:0,vy:0,fx:0,fz:1,hp:100,alive:true,held:null,holder:null,bot:i>0,cd:0,stun:0,swing:0,dash:0,brain:0,input:[0,0],fall:false};
+ return {name,root,rig,shade,pointer,arms,feet,head,tail,phase:0,gait:0,stride:0,land:0,throwPose:0,thrown:0,fallSpin:0,airtime:0,x:0,z:0,y:0,vx:0,vz:0,vy:0,fx:0,fz:1,hp:100,alive:true,held:null,holder:null,bot:i>0,cd:0,stun:0,swing:0,dash:0,brain:0,input:[0,0],fall:false};
 }
 
 for(let i=0;i<8;i++)roster.push(pet(i));
@@ -146,8 +146,24 @@ function burst(x,y,z,n=8){
 }
 
 const keys=new Set(), just=new Set();
-const maps=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','Space','KeyH'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyI']];
+const maps=[['KeyA','KeyD','KeyW','KeyS','KeyF','KeyG','Space','KeyH','KeyR'],['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyJ','KeyK','KeyL','KeyI','KeyO']];
 const relevant=new Set(maps.flat());
+const carryText=$('#carry'),mobileTip=$('#mobile-tip');
+const throwButton=$('#actions [data-key=KeyR]');
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+const mix=(a,b,t)=>a+(b-a)*t;
+const ease=(a,b,rate,dt)=>mix(a,b,1-Math.exp(-rate*dt));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+function carryHUD(){
+ const p1=roster[0],p2=roster[1];
+ const text=p1.held?(wide.matches?'R · '+p1.held.name+' 던지기':p1.held.name+' 잡았어! 던지기 버튼을 눌러'):(local&&p2.held?'2P · O로 '+p2.held.name+' 던지기':'');
+ if(carryText.textContent!==text)carryText.textContent=text;
+ carryText.hidden=state!=='play'||!text;
+ mobileTip.hidden=state!=='play'||wide.matches||!!text||time<79;
+ throwButton.classList.toggle('ready',!!p1.held);
+ throwButton.classList.toggle('idle',!p1.held);
+}
 let state='menu', local=false, time=85, grace=0, elapsed=0, shake=0, px=0,pz=0, pointerId=null, lastHUD='';
 let audio;
 function sound(freq, duration=.09){
@@ -160,8 +176,8 @@ function sound(freq, duration=.09){
 function positions(){
  roster.forEach((p,i)=>{
   const a=i*Math.PI/4, r=i===0?3.7:5.8;
-  Object.assign(p,{x:Math.sin(a)*r,z:Math.cos(a)*r,y:0,vx:0,vz:0,vy:0,fx:-Math.sin(a),fz:-Math.cos(a),hp:100,alive:true,held:null,holder:null,bot:i>(local?1:0),cd:0,stun:0,swing:0,dash:0,brain:.1+i*.05,fall:false,input:[0,0]});
-  p.root.visible=true;p.shade.visible=true;p.pointer.visible=false;
+  Object.assign(p,{x:Math.sin(a)*r,z:Math.cos(a)*r,y:0,vx:0,vz:0,vy:0,fx:-Math.sin(a),fz:-Math.cos(a),hp:100,alive:true,held:null,holder:null,bot:i>(local?1:0),cd:0,stun:0,swing:0,dash:0,brain:.1+i*.05,fall:false,input:[0,0],phase:i*.62,gait:0,stride:0,land:0,throwPose:0,thrown:0,fallSpin:0,airtime:0});
+  p.root.visible=true;p.shade.visible=true;p.pointer.visible=false;p.rig.rotation.set(0,0,0);p.root.rotation.y=Math.atan2(p.fx,p.fz);
  });
 }
 positions();
@@ -170,6 +186,7 @@ function controls(){
  $('.hud').hidden=!active;$('#meter').hidden=!active;$('#menu').hidden=state==='menu';
  $('#touch').hidden=!active||wide.matches;
  $('#welcome').hidden=active;
+ $('#controls').hidden=!active;$('#p2keys').hidden=!local;carryHUD();
 }
 function start(two){
  try{audio??=new AudioContext();audio.resume().catch(()=>{});}catch{}
@@ -230,8 +247,8 @@ function target(p,max=Infinity,aim=false){
 function release(p,power){
  const q=p.held;if(!q)return;
  p.held=q.holder=null;
- q.vx=p.fx*power;q.vz=p.fz*power;q.vy=power?4:0;
- if(power){q.stun=.68;q.hp=Math.max(0,q.hp-9);burst(q.x,q.y+.8,q.z,7);if(!p.bot)sound(205);}
+ q.vx=p.vx*.35+p.fx*power;q.vz=p.vz*.35+p.fz*power;q.vy=power?6.0+.07*power:0;
+ if(power){p.throwPose=.33;q.thrown=.72;q.fallSpin=p.fx>=0?1:-1;q.stun=.85;q.hp=Math.max(0,q.hp-12);burst(q.x,q.y+.8,q.z,10);if(!p.bot){shake=.10;sound(225,.14);}}
 }
 function hit(p,q,strength,damage){
  const dx=q.x-p.x,dz=q.z-p.z,h=Math.hypot(dx,dz);
@@ -248,23 +265,26 @@ function hit(p,q,strength,damage){
 function act(p,a){
  if(p.stun>0||p.holder||p.fall||grace>0)return;
  if(a===2){if(p.y<.045&&Math.hypot(p.x,p.z)<DECK){p.vy=p.held?4.8:6.7;if(!p.bot)sound(315);}return;}
+ if(a===4){if(p.held){p.cd=.5;release(p,14.5);}return;}
  if(p.cd>0)return;
  if(a===0){
   p.cd=.45;p.swing=.24;
   const q=target(p,1.85,true);if(q)hit(p,q,7.1,20);
  }else if(a===1){
-  if(p.held){p.cd=.43;release(p,13);return;}
+  if(p.held)return;
   const q=target(p,1.55,true);p.cd=q?.28:.23;p.swing=.15;
-  if(q&&!q.held){q.holder=p;p.held=q;p.grabTime=1.65;}
+  if(q&&!q.held){q.holder=p;p.held=q;p.grabTime=p.bot?1.8:4.2;if(!p.bot)sound(290,.10);}
  }else{
-  p.cd=.94;p.dash=.19;p.ram=false;p.vx=p.fx*13.6;p.vz=p.fz*13.6;
+  p.cd=.94;p.dash=.26;p.ram=false;p.vx=mix(p.vx,p.fx*14,.67);p.vz=mix(p.vz,p.fz*14,.67);
   if(!p.bot)sound(260);
  }
 }
 function logic(dt){
  time-=dt;grace=Math.max(0,grace-dt);
  for(const p of roster){
-  if(!p.alive||p.holder)continue;
+  if(!p.alive)continue;
+  p.land=Math.max(0,p.land-dt);p.throwPose=Math.max(0,p.throwPose-dt);p.thrown=Math.max(0,p.thrown-dt);
+  if(p.holder)continue;
   p.cd=Math.max(0,p.cd-dt);p.stun=Math.max(0,p.stun-dt);if(p.hp===0&&p.stun===0)p.hp=36;p.swing=Math.max(0,p.swing-dt);p.dash=Math.max(0,p.dash-dt);
   let mx=0,mz=0,choice=-1;
   if(p.fall){if(p.held)release(p,0);}
@@ -272,14 +292,14 @@ function logic(dt){
    const k=maps[p===roster[0]?0:1];
    mx=Number(keys.has(k[1]))-Number(keys.has(k[0]));mz=Number(keys.has(k[3]))-Number(keys.has(k[2]));
    if(p===roster[0]&&Math.hypot(px,pz)>.12){mx=px;mz=pz;}
-   for(let j=0;j<4;j++)if(just.has(k[j+4]))choice=j;
+   for(const j of [2,3,0,1,4])if(just.has(k[j+4]))choice=j;
   } else {
    p.brain-=dt;
    if(p.brain<=0){
     const q=target(p); p.brain=.15+rnd()*.16;
     const edge=Math.hypot(p.x,p.z);
     if(p.held){
-     p.input=edge>2?[p.x,p.z]:[p.fx,p.fz];if(edge>6.6||p.grabTime<.33)choice=1;
+     p.input=edge>2?[p.x,p.z]:[p.fx,p.fz];if(edge>6.6||p.grabTime<.33)choice=4;
     }else if(edge>8.3&&(!q||distance(p,q)>1.4))p.input=[-p.x,-p.z];
     else if(q){
      p.input=[q.x-p.x,q.z-p.z];
@@ -288,17 +308,22 @@ function logic(dt){
      if(d>1.9&&d<4.2&&edge<6&&rnd()<.09)choice=3;
     }else p.input=[-p.x,-p.z];
    }
-   [mx,mz]=p.input;const r=Math.hypot(mx,mz);if(r>.2){mx/=r;mz/=r;}
+   [mx,mz]=p.input;const r=Math.hypot(mx,mz);if(r>.2){const n=Math.max(1,r/.86);mx/=n;mz/=n;}
   }
   const m=Math.hypot(mx,mz);
-  if(m>.13&&!p.fall&&p.stun===0&&p.dash===0){p.fx=mx/m;p.fz=mz/m;}
+  if(m>.13&&!p.fall&&p.stun===0&&p.dash===0){
+   const prev=Math.atan2(p.fx,p.fz), next=Math.atan2(mx,mz);
+   const face=prev+clamp(turn(prev,next),-dt*15,dt*15);
+   p.fx=Math.sin(face);p.fz=Math.cos(face);
+  }
   if(choice!==-1)act(p,choice);
-  if(p.held){p.grabTime-=dt;if(p.grabTime<0)release(p,3);}
+  if(p.held){p.grabTime-=dt;if(p.grabTime<0)release(p,0);}
   if(!p.fall){
-   const press=p.stun>0||p.dash>0?0:1, speed=(p.bot?3.65:5.25)*(p.held?.74:1);
-   const damping=p.dash>0?1.1:p.stun>0?2.0:8.6;
-   const a=1-Math.exp(-dt*damping);
-   p.vx+=(mx/Math.max(1,m)*speed*press-p.vx)*a;p.vz+=(mz/Math.max(1,m)*speed*press-p.vz)*a;
+   const move=p.stun<=0&&p.dash<=0;
+   const speed=(p.bot?4.00:5.75)*(p.held?.73:1);
+   const rate=p.dash>0?1.3:p.stun>0?(p.thrown>0?.55:2.15):p.y>.1?4.4:m>.13?9.4:11.2;
+   p.vx=ease(p.vx,move?mx/Math.max(1,m)*speed:0,rate,dt);
+   p.vz=ease(p.vz,move?mz/Math.max(1,m)*speed:0,rate,dt);
    if(p.dash>0&&!p.ram){
     const q=target(p,1.38,true);if(q){hit(p,q,9.2,25);p.ram=true;}
    }
@@ -308,7 +333,8 @@ function logic(dt){
    p.fall=true;p.vy=Math.min(p.vy,0);if(p.held)release(p,0);
   }
   if(p.y>0||p.vy||p.fall)p.vy-=19*dt;
-  if(p.y<0&&!p.fall){p.y=0;p.vy=0;}
+  if(p.y>0.10||p.fall)p.airtime+=dt;
+  if(p.y<0&&!p.fall){if(p.airtime>.14){p.land=.19;if(!p.bot&&p.airtime>.37)burst(p.x,.14,p.z,4);}p.airtime=0;p.y=0;p.vy=0;}
   if(p.y<-9){p.alive=false;if(!p.bot)sound(86,.3);}
  }
  for(const p of roster){
@@ -321,7 +347,9 @@ function logic(dt){
  }
  for(const p of roster){
   if(!p.holder)continue;
-  const q=p.holder;p.x=q.x+q.fx*.98;p.z=q.z+q.fz*.98;p.y=q.y+.47;p.vx=p.vz=p.vy=0;p.fx=-q.fx;p.fz=-q.fz;
+  const q=p.holder, carryDist=.80, a=p.y===0?.48:.62;
+  p.x=ease(p.x,q.x+q.fx*carryDist,28,dt);p.z=ease(p.z,q.z+q.fz*carryDist,28,dt);
+  p.y=ease(p.y,q.y+a,25,dt);p.vx=p.vz=p.vy=0;p.fx=-q.fx;p.fz=-q.fz;
  }
  const alive=roster.filter(p=>p.alive&&!p.fall);
  const stillPlaying=alive.some(p=>!p.bot);
@@ -329,25 +357,46 @@ function logic(dt){
  const hud=alive.length+'명 생존|'+Math.max(0,Math.ceil(time));
  if(hud!==lastHUD){const [left,sec]=hud.split('|');$('#score').textContent=left;$('#timer').textContent=sec+'초';lastHUD=hud;}
  $('progress').value=roster[0].alive&&!roster[0].fall?roster[0].hp:0;
+ carryHUD();
 }
 function animate(p,i,dt){
  const demo=state==='menu', spotlight=demo&&i<3;
  p.root.visible=demo?spotlight:p.alive;p.shade.visible=p.root.visible&&!p.fall;
  if(!p.root.visible)return;
- const xx=demo?2.8+i*2.25:p.x,zz=demo?2.2-i*1.4:p.z;
- const v=Math.hypot(p.vx,p.vz), walk=Math.sin(elapsed*(10+v)+i)*Math.min(.34,v*.08);
- p.root.position.set(xx,p.y+.043,zz);
- const rot=demo?-.09+i*.13:Math.atan2(p.fx,p.fz);
- let angle=(rot-p.root.rotation.y+Math.PI*3)%(2*Math.PI)-Math.PI;
- p.root.rotation.y+=angle*(1-Math.exp(-dt*17));
- const wobble=p.fall?Math.sin(elapsed*8)*.55:p.stun>0?Math.sin(elapsed*23)*.22:walk*.21;
- p.rig.rotation.z=wobble;p.rig.rotation.x=p.fall?elapsed*4:(p.dash>0?.34:walk*.25);
- p.rig.scale.y=1+Math.sin(elapsed*4+i)*.031;
- p.head.rotation.z=demo?Math.sin(elapsed*1.6+i)*.12:-wobble*.45;
- p.arms[0].rotation.x=p.held?-1.4:walk*1.55;p.arms[1].rotation.x=p.swing>0?-1.7: p.held?-1.4:-walk*1.55;
- p.feet[0].position.z=.13+walk;p.feet[1].position.z=.13-walk;
- p.shade.position.set(xx,.059,zz);p.shade.scale.set(.66,.94,.50);
- p.pointer.position.y=2.73+Math.sin(elapsed*5)*.11;
+ const xx=demo?2.8+i*2.25:p.x, zz=demo?2.2-i*1.4:p.z;
+ const v=Math.hypot(p.vx,p.vz), grounded=demo||p.y<.09&&!p.fall&&!p.holder;
+ p.gait=ease(p.gait,grounded&&!demo?clamp(v/5.2,0,1):0,grounded?12:17,dt);
+ p.phase=(p.phase+dt*(4.5+v*1.15))%(Math.PI*2);
+ const sway=Math.sin(p.phase), opposite=-sway;
+ const lean=clamp(v/16,0,.31), lateral=clamp((p.vx*p.fz-p.vz*p.fx)*.044,-.29,.29);
+ const bounce=grounded?Math.abs(Math.sin(p.phase))*.145*p.gait:0;
+ const impact=p.land>0?Math.sin(Math.PI*(p.land/.19))*.12:0;
+ const stretch=grounded?0:clamp(p.vy*.017,-.09,.12);
+ const floating=demo?Math.sin(elapsed*2.5+i)*.026:0;
+ p.root.position.set(xx,p.y+.043+bounce+floating,zz);
+ const rot=demo?-.06+i*.15:Math.atan2(p.fx,p.fz);
+ p.root.rotation.y+=turn(p.root.rotation.y,rot)*(1-Math.exp(-dt*19));
+ const hurt=p.stun>0&&!p.thrown?Math.sin(elapsed*28+i)*.20:0;
+ const tumble=p.fall?(p.airtime*4.4+p.fallSpin*.6):(p.thrown?(1-p.thrown/.72)*2.8:0);
+ p.rig.rotation.z=ease(p.rig.rotation.z, p.fall?Math.sin(tumble)*.47:p.holder?.21:lateral+sway*.065*p.gait+hurt,13,dt);
+ p.rig.rotation.x=ease(p.rig.rotation.x,p.fall||p.thrown?tumble:p.holder?-.28: p.throwPose>0?-.30: lean + (grounded?0:-p.vy*.022),16,dt);
+ const squash=1-impact+stretch+Math.sin(elapsed*3+i)*.012;
+ p.rig.scale.set(ease(p.rig.scale.x,1+impact*.74,15,dt),ease(p.rig.scale.y,squash,17,dt),ease(p.rig.scale.z,1+impact*.74,15,dt));
+ p.head.rotation.z=ease(p.head.rotation.z,demo?Math.sin(elapsed*1.6+i)*.12:-p.rig.rotation.z*.39,11,dt);
+ p.tail.rotation.z=Math.sin(p.phase*1.5+i)*(.12+p.gait*.32);
+ for(let j=0;j<2;j++){
+   const limb=p.arms[j], foot=p.feet[j], phase=j?sway:opposite;
+   const armX=p.throwPose>0?-1.78+(1-p.throwPose/.33)*1.1:p.held?-1.30:p.holder||p.fall?-1.15+Math.sin(elapsed*18+j*3)*.56:(!grounded?-.58:phase*.82*p.gait);
+   limb.rotation.x=ease(limb.rotation.x,j===1&&p.swing>0?-1.88:armX,21,dt);
+   limb.rotation.z=ease(limb.rotation.z,(j?1:-1)*(p.held?.15:p.fall?.6:.12+.14*p.gait),12,dt);
+   foot.position.z=ease(foot.position.z,.12+phase*.29*p.gait+(grounded?0:j?.12:-.07),24,dt);
+   foot.position.y=ease(foot.position.y,.21+Math.max(0,phase)*.24*p.gait+(grounded?0:.11),24,dt);
+   foot.rotation.x=ease(foot.rotation.x,phase*.45*p.gait+(grounded?0:.18),20,dt);
+ }
+ p.shade.position.set(xx,.059,zz);
+ const sh=clamp(1-p.y*.24,.45,1);
+ p.shade.scale.set(.66*sh,.94,.52*sh);
+ p.pointer.position.y=2.73+Math.sin(elapsed*5)*.10;
 }
 const look=new T.Vector3();
 function render(dt){
@@ -355,8 +404,8 @@ function render(dt){
  if(w&&h&&(w!==view.w||h!==view.h)){view.w=w;view.h=h;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  const portrait=w/h<.82;
  const demo=state==='menu';
- const damp=shake>0?Math.sin(elapsed*88)*shake*.8:0;
- const fit=Math.max(1,.59/Math.max(.25,camera.aspect));
+ const damp=!quiet.matches&&shake>0?Math.sin(elapsed*88)*shake*.8:0;
+ const fit=Math.max(1,.655/Math.max(.25,camera.aspect));
  const camY=demo?(portrait?15:9.4):(portrait?24*fit:18);
  const camZ=demo?(portrait?23:18):(portrait?35*fit:23);
  camera.position.set(damp,camY,camZ);
