@@ -23,7 +23,7 @@ main{padding:22px 0 34px}
 .winhead{min-height:31px;padding:5px 9px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(#546457,#282f29 55%,#303d33);border-bottom:1px solid #7a8c76;box-shadow:inset 0 1px #bbcdb057}
 .winhead h2{font-size:14px;letter-spacing:.01em;color:#edf4d6;text-shadow:0 1px #070d09}.winhead .num{color:#d6e1b4;white-space:nowrap}
 .games{padding:8px;display:grid;gap:7px}.card{position:relative;display:grid;align-items:center;grid-template-columns:112px minmax(0,1fr) auto;gap:11px;min-height:108px;text-decoration:none;background:linear-gradient(100deg,#2c3932,#19241f);border:1px solid #606d5e;box-shadow:var(--rts-out);padding:5px 9px 5px 5px}
-.card[data-mode=maple]{--team:#acf175}.card[data-mode=rtd]{--team:#efd078}.card[data-mode=flower]{--team:#8cdfff}
+.card[data-mode=maple]{--team:#acf175}.card[data-mode=rtd]{--team:#efd078}.card[data-mode=flower]{--team:#8cdfff}.card[data-mode=paw]{--team:#ffba8f}.card[data-mode=paw] .art:after{display:none}
 .card:hover,.card.is-active,.card:focus-visible{border-color:var(--team);background:linear-gradient(110deg,#415645,#23332a)}
 .card::after{content:"";position:absolute;inset:1px auto 1px 1px;width:2px;background:var(--team);opacity:.8}
 .art{position:relative;overflow:hidden;height:89px;border:1px solid #748070;isolation:isolate;background:#0e1817}
@@ -54,9 +54,9 @@ main{padding:22px 0 34px}
 <body class="rts-page rts-lobby">
 <header class="top"><div class="wrap bar-row"><div class="logo"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2z" fill="#223328" stroke="#8fa379"/><path d="M6 6h4v4H6zm8 0h4v4h-4zM6 14h4v4H6zm8 0h4v4h-4z" fill="#b4e884"/><path d="M10 10h4v4h-4z" fill="#f4d38b"/></svg>방구석 오락실</div><span class="terminal">LOCAL CONSOLE</span></div></header>
 <main class="wrap">
-<section class="hero"><div><p class="eyebrow">CUSTOM MAP TERMINAL</p><h1>유즈맵 관제소</h1><p>전장 3개 · PC / 모바일 · 설치 없이 플레이</p></div><p class="terminal">통신 연결 정상</p></section>
+<section class="hero"><div><p class="eyebrow">CUSTOM MAP TERMINAL</p><h1>유즈맵 관제소</h1><p>전장 4개 · PC / 모바일 · 설치 없이 플레이</p></div><p class="terminal">통신 연결 정상</p></section>
 <div class="console-grid">
-<section class="maplist" aria-labelledby="game-list"><div class="winhead"><h2 id="game-list">전장 목록</h2><span class="num">MAPS / 03</span></div>
+<section class="maplist" aria-labelledby="game-list"><div class="winhead"><h2 id="game-list">전장 목록</h2><span class="num">MAPS / 04</span></div>
 <div class="games">
 <a class="card is-active" data-mode="maple" href="./index.html?v=classic-rts" aria-label="방구석 운빨 디펜스 플레이">
 <div class="art"><img class="terrain" src="./rts-maple-terrain.webp" alt="" decoding="async"><img class="ship" src="./maple-v2-preview.webp" alt="" decoding="async"><span class="badge">01</span></div>
@@ -70,6 +70,10 @@ main{padding:22px 0 34px}
 <div class="art"><img class="terrain" src="./rts-stars-terrain.webp" alt="" decoding="async"><img class="ship" src="./stars-v2-pilot-0.webp" alt="" decoding="async"><span class="badge">03</span></div>
 <div class="copy"><h3>하떨별 Flower</h3><p class="desc">기체를 골라 적 편대를 피해 생존</p><span class="best" id="flower-best" hidden></span></div><span class="row-play" aria-hidden="true">▶</span>
 </a>
+<a class="card" data-mode="paw" href="./paw-rumble/" aria-label="포우 럼블 플레이">
+<div class="art"><img class="terrain" src="./paw-rumble/arena.webp" alt="" decoding="async"><span class="badge">04</span></div>
+<div class="copy"><h3>포우 럼블</h3><p class="desc">3D 동물 난투 · 혼자 또는 한 PC에서 2인</p></div><span class="row-play" aria-hidden="true">▶</span>
+</a>
 </div></section>
 <aside class="mission" aria-labelledby="mission-title"><div class="winhead"><h2 id="mission-title">작전 브리핑</h2><span class="num" id="mission-mode">DEFENSE / 7.2</span></div>
 <figure class="mission-art"><img class="terrain" id="mission-terrain" src="./rts-maple-terrain.webp" alt=""><img class="ship" id="mission-ship" src="./maple-v2-preview.webp" alt=""><figcaption class="sector" id="mission-sector">MAP 01 / 달이끼 숲길</figcaption></figure>
@@ -77,13 +81,14 @@ main{padding:22px 0 34px}
 <a class="play-go button-like" id="mission-go" href="./index.html?v=classic-rts">▶ 이 전장 플레이</a>
 </aside>
 </div>
-<footer class="foot"><p>세 게임은 유즈맵을 바탕으로 재구성한 1인용 웹판입니다. 최고 기록은 이 브라우저에 저장됩니다.</p><p class="num">BANGGUSEOK ARCADE / CUSTOM SCENARIO</p></footer>
+<footer class="foot"><p>유즈맵 세 편과 오리지널 3D 난투를 플레이하세요. 유즈맵 최고 기록은 이 브라우저에 저장됩니다.</p><p class="num">BANGGUSEOK ARCADE / CUSTOM SCENARIO</p></footer>
 </main>
 <script>
 const maps={
  maple:['DEFENSE / 7.2','MAP 01 / 달이끼 숲길','유닛을 소환해 길목을 막고, 자원을 모아 병력을 강화하세요.'],
  rtd:['NORMAL / 1.84','MAP 02 / 황야 방어선','빈 칸에 랜덤 타워를 짓고 같은 종류끼리 합성하세요.'],
- flower:['SURVIVAL / FLOWER','MAP 03 / 궤도 정거장','세 기체 중 하나로 출격해 미네랄을 모으고 끝까지 살아남으세요.']
+ flower:['SURVIVAL / FLOWER','MAP 03 / 궤도 정거장','세 기체 중 하나로 출격해 미네랄을 모으고 끝까지 살아남으세요.'],
+ paw:['3D / BRAWL','MAP 04 / 노을 옥상','펀치, 잡기, 돌진으로 상대를 경기장 밖으로 떨어뜨리세요. 모바일 1인 / PC 로컬 2인 지원.']
 };
 const cards=[...document.querySelectorAll('.card')], get=id=>document.getElementById(id);
 function inspectCard(a){
@@ -93,7 +98,7 @@ function inspectCard(a){
  get('mission-name').textContent=a.querySelector('h3').textContent;
  get('mission-go').href=a.href;
  get('mission-terrain').src=a.querySelector('.terrain').src;
- const ship=get('mission-ship');ship.src=a.querySelector('.ship').src;ship.classList.toggle('flight',a.dataset.mode==='flower');
+ const ship=get('mission-ship'), source=a.querySelector('.ship');ship.hidden=!source;if(source)ship.src=source.src;ship.classList.toggle('flight',a.dataset.mode==='flower');
 }
 for(const [n,a] of cards.entries()) {
  a.addEventListener('mouseenter',()=>inspectCard(a));
